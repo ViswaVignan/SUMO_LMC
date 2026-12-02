@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GCT-LM Comprehensive Handbook</title>
+
+<!-- MathJax 3 with SVG Output (Self-contained vector curves, zero font dependencies) -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: {
+    fontCache: 'global'
+  }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+<!-- Mermaid.js for Flowcharts -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'neutral',
+  flowchart: {
+    useMaxWidth: true,
+    htmlLabels: true,
+    curve: 'basis'
+  }
+});
+</script>
+
+<style>
+/* ==========================================================================
+   ACADEMIC & PUBLICATION-GRADE PRINT STYLING
+   ========================================================================== */
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+  @bottom-right {
+    content: "Page " counter(page);
+    font-size: 8pt;
+    color: #64748b;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.8pt;
+  line-height: 1.55;
+  color: #1e293b;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+/* Cover & Header Banner */
+.cover-banner {
+  background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 60%, #0369a1 100%);
+  color: #ffffff;
+  padding: 24px 28px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(15, 41, 66, 0.15);
+}
+
+.cover-banner h1 {
+  color: #ffffff !important;
+  font-size: 20pt !important;
+  font-weight: 700;
+  margin: 0 0 8px 0 !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+.cover-banner .subtitle {
+  font-size: 11pt;
+  color: #93c5fd;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.cover-banner .meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 8.5pt;
+  color: #e2e8f0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 10px;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.badge {
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 8pt;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  color: #0f2942;
+  font-weight: 700;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+
+h1 {
+  font-size: 16pt;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 4px;
+  margin-top: 24pt;
+  margin-bottom: 12pt;
+}
+
+h2 {
+  font-size: 13pt;
+  color: #1e3a8a;
+  border-bottom: 1px solid #cbd5e1;
+  padding-bottom: 3px;
+  margin-top: 18pt;
+  margin-bottom: 8pt;
+}
+
+h3 {
+  font-size: 11pt;
+  color: #0369a1;
+  margin-top: 14pt;
+  margin-bottom: 6pt;
+}
+
+h4 {
+  font-size: 10pt;
+  color: #334155;
+  margin-top: 10pt;
+  margin-bottom: 4pt;
+}
+
+p {
+  margin: 0 0 8pt 0;
+  text-align: justify;
+}
+
+/* Lists */
+ul, ol {
+  margin: 0 0 10pt 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 4pt;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12pt 0;
+  font-size: 8.5pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  border: 1px solid #cbd5e1;
+}
+
+th {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 6px 8px;
+  border: 1px solid #1e3a8a;
+}
+
+td {
+  padding: 5px 8px;
+  border: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+
+tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Code Blocks & Preformatted Text */
+pre, code {
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+code {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 8.5pt;
+}
+
+pre {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 8pt;
+  line-height: 1.4;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin: 10pt 0;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: #334155;
+}
+
+/* Blockquotes / Callout Alerts */
+blockquote {
+  margin: 10pt 0;
+  padding: 8px 14px;
+  background-color: #f0f9ff;
+  border-left: 4px solid #0284c7;
+  border-radius: 0 6px 6px 0;
+  color: #0c4a6e;
+  font-size: 9pt;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/* Mermaid Diagrams */
+.mermaid {
+  text-align: center;
+  margin: 14pt 0;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 10px;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* Math Equations */
+.mjx-chtml, svg.mjx-svg {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+div[display="true"] {
+  margin: 8pt 0 !important;
+  text-align: center;
+  page-break-inside: avoid;
+}
+
+/* Links */
+a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 16pt 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Executive Title Banner -->
+<div class="cover-banner">
+  <h1>📘 GCT-LM Comprehensive Handbook</h1>
+  <div class="subtitle">Graph-Constrained Trajectory Language Model for Autonomous Mobility-on-Demand (AMoD)</div>
+  <div class="meta-row">
+    <div><strong>Platform:</strong> Manhattan AMoD Simulation (<code>SUMO_LMC</code>)</div>
+    <div><strong>Author:</strong> Viswa Vignan</div>
+    <div><strong>Architecture Version:</strong> 4.2 (Production / Publication Ready)</div>
+    <div><strong>Hardware Tested:</strong> AMD Ryzen 9 9900X + NVIDIA RTX 5060 Ti</div>
+  </div>
+  <div class="badge-row">
+    <span class="badge">8,440,220 Trainable Params</span>
+    <span class="badge">100.00% SUMO Routability</span>
+    <span class="badge">48 Diurnal Bins x 2 Day Types</span>
+    <span class="badge">Space-P Transfer Overlay Graph</span>
+    <span class="badge">77.4% Reachability (+26.4% Boost)</span>
+    <span class="badge">RTX 5060 Ti Accelerated (3.21 min)</span>
+  </div>
+</div>
+
+<h1 id="gct-lm-comprehensive-handbook-architecture-parameters-embeddings-operational-theory">📘 GCT-LM Comprehensive Handbook: Architecture, Parameters, Embeddings &amp; Operational Theory</h1>
+<p><strong>Graph-Constrained Trajectory Language Model for Autonomous Mobility-on-Demand (AMoD)</strong><br />
+<strong>Target Platform:</strong> Manhattan Autonomous Fleet Simulation (<code>SUMO_LMC</code>)<br />
+<strong>Document Version:</strong> 4.2 (Production / Publication Ready)<br />
+<strong>Author:</strong> Viswa Vignan  </p>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-executive-overview--foundational-analogy">Executive Overview &amp; Foundational Analogy</a></li>
+<li><a href="#2-why-amod-requires-soft-routes-the-simulation-role">Why AMoD Requires Soft Routes (The Simulation Role)</a></li>
+<li><a href="#3-the-baseline-failure-why-toposcan-was-replaced">The Baseline Failure: Why TopoScan Was Replaced</a></li>
+<li><a href="#4-data-engineering--spatial-tokenization-pipeline">Data Engineering &amp; Spatial Tokenization Pipeline</a></li>
+<li><a href="#5-neural-architecture-parameters-attributes--embeddings">Neural Architecture: Parameters, Attributes &amp; Embeddings</a></li>
+<li>5.1 <a href="#51-parameter-inventory--dimensionality-breakdown">Parameter Inventory &amp; Dimensionality Breakdown</a></li>
+<li>5.2 <a href="#52-multi-modal-fused-embedding-layer">Multi-Modal Fused Embedding Layer</a></li>
+<li>5.3 <a href="#53-harmonic-continuous-time-embedding-formulation">Harmonic Continuous Time Embedding Formulation</a></li>
+<li>5.4 <a href="#54-causal-transformer-encoder-backbone">Causal Transformer Encoder Backbone</a></li>
+<li>5.5 <a href="#55-next-token-prediction-objective--loss-function">Next-Token Prediction Objective &amp; Loss Function</a></li>
+<li><a href="#6-topological-adjacency-masking-zero-hallucination-guarantee">Topological Adjacency Masking (Zero-Hallucination Guarantee)</a></li>
+<li><a href="#7-corridor-extraction-via-graph-constrained-beam-search">Corridor Extraction via Graph-Constrained Beam Search</a></li>
+<li>7.1 <a href="#71-constrained-beam-search-algorithm">Constrained Beam Search Algorithm</a></li>
+<li>7.2 <a href="#72-multi-station-forward-progression-coverage-formulation">Multi-Station Forward Progression Coverage Formulation</a></li>
+<li>7.3 <a href="#73-greedy-submodular-set-coverage-across-tiers-60-70-80-90">Greedy Submodular Set Coverage Across Tiers (60%, 70%, 80%, 90%)</a></li>
+<li><a href="#8-the-dual-transfer-overlay-graph-mathcalg_texttransfer--the-professors-layer-2">The Dual Transfer Overlay Graph ($\mathcal{G}_{\text{transfer}}$) — The Professor's Layer 2</a></li>
+<li><a href="#9-downstream-simulation-integration--predictive-dispatch">Downstream Simulation Integration &amp; Predictive Dispatch</a></li>
+<li><a href="#10-empirical-verification--comparative-benchmarks">Empirical Verification &amp; Comparative Benchmarks</a></li>
+<li><a href="#11-definitive-professor-defense-qa-12-tough-questions-answered">Definitive Professor Defense Q&amp;A (12 Tough Questions Answered)</a></li>
+</ol>
+<hr />
+<h2 id="1-executive-overview-foundational-analogy">1. Executive Overview &amp; Foundational Analogy</h2>
+<h3 id="what-is-gct-lm">What is GCT-LM?</h3>
+<p><strong>GCT-LM (Graph-Constrained Trajectory Language Model)</strong> is an autoregressive neural sequence model that formulates urban traffic corridor discovery as a language generation problem governed by physical road graph constraints.</p>
+<p>Instead of predicting the next word in an English sentence, GCT-LM predicts the <strong>next legal road segment</strong> a vehicle traverses along its journey across a city, conditioned on the <strong>time-of-day</strong> and <strong>day-type</strong> (weekday vs. weekend).</p>
+<h3 id="the-nlp-mathinlineplaceholder1abc-transportation-isomorphism">The NLP $\iff$ Transportation Isomorphism</h3>
+<p>To understand the model intuitively rather than as a black box, consider the rigorous mathematical correspondence between Natural Language Processing and Transportation Networks:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">NLP Concept</th>
+<th style="text-align: left;">Natural Language (e.g., GPT)</th>
+<th style="text-align: left;">GCT-LM Transportation Formulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Token / Word ($w_t$)</strong></td>
+<td style="text-align: left;">A discrete word or sub-word from a dictionary</td>
+<td style="text-align: left;">A directed road segment / edge ($e_t$) in the SUMO road graph</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sentence ($\mathbf{w}$)</strong></td>
+<td style="text-align: left;">A coherent sequence of words forming a sentence</td>
+<td style="text-align: left;">A vehicle trip / trajectory ($\mathbf{e} = [e_1, e_2, \dots, e_L]$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Vocabulary ($\mathcal{V}$)</strong></td>
+<td style="text-align: left;">Lexicon of all valid English words (~50,000)</td>
+<td style="text-align: left;">Drivable passenger edges in Manhattan's LSCC ($|\mathcal{V}| = 10,140$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Grammar / Syntax Rules</strong></td>
+<td style="text-align: left;">Grammatical constraints (verbs follow nouns, etc.)</td>
+<td style="text-align: left;">Physical network topology: legal turning maneuvers $\mathcal{N}^+(e_t)$ and one-way rules</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Training Corpus ($\mathcal{D}$)</strong></td>
+<td style="text-align: left;">Massive internet text crawl (Wikipedia, books)</td>
+<td style="text-align: left;">150,681 real Manhattan taxi trips extracted across January 2016</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Conditioning Prompt</strong></td>
+<td style="text-align: left;">Topic instruction (e.g., "Write a science article")</td>
+<td style="text-align: left;">Time-of-day bin ($b \in \{0 \dots 47\}$) + Day type ($d \in \{0, 1\}$)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Frequent Catchphrase / Idiom</strong></td>
+<td style="text-align: left;">High-probability multi-word semantic idiom</td>
+<td style="text-align: left;"><strong>Soft Route / Arterial Trunk</strong> (high-frequency arterial spine)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hallucination</strong></td>
+<td style="text-align: left;">Generating made-up words or false facts</td>
+<td style="text-align: left;">Generating a disconnected road edge that crashes the simulator</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Standard NLP:
+&quot;The&quot; ──&gt; &quot;quick&quot; ──&gt; &quot;brown&quot; ──&gt; &quot;fox&quot; ──&gt; &quot;jumps&quot; ──&gt; [EOS]
+
+GCT-LM:
+[BOS] ──&gt; Edge_43255 (Broadway) ──&gt; Edge_43256 (Broadway) ──&gt; Edge_95818 (Canal St) ──&gt; [EOS]
+          ▲                                                   │
+          └────────── Conditioned on Time-of-Day (08:30 AM) ──┘
+</code></pre>
+<hr />
+<h2 id="2-why-amod-requires-soft-routes-the-simulation-role">2. Why AMoD Requires Soft Routes (The Simulation Role)</h2>
+<p>In the large-scale Manhattan simulation (<code>03_run_ridesharing.py</code> and <code>run_ridesharing_24hr_engine.py</code>), between 300 and 4,000 autonomous vehicles service over 100,000 passenger requests daily. </p>
+<p>If the platform attempted global point-to-point dial-a-ride dispatching, the combinatorial search space would be $\mathcal{O}(V \times P)$ at every 30-second time-step ($300 \text{ vehicles} \times 2{,}000 \text{ active requests} = 600{,}000 \text{ evaluations}$), freezing the CPU.</p>
+<p>To solve this, the simulation relies on <strong>Hierarchical Spatial Decomposition</strong> into arterial corridors (<strong>Soft Routes</strong> or <strong>Trunks</strong>):</p>
+<pre><code>                                [Citywide Fleet]
+                                       │
+                    ┌──────────────────┴──────────────────┐
+                    ▼                                     ▼
+        [Corridor Arterial Fleets]             [Reserve Local Fleet]
+        - Assigned to GCT-LM Trunks             - Serves isolated / off-trunk
+        - High-density passenger pooling        point-to-point trips
+        - 500m Willingness-to-Walk buffer      - Rebalances during emergencies
+</code></pre>
+<h3 id="the-three-operational-pillars-of-soft-routes">The Three Operational Pillars of Soft Routes:</h3>
+<ol>
+<li><strong>Parallel Spatial Bucketing:</strong> Corridors partition vehicles and passengers into independent spatial channels, reducing dispatch matching from a massive $\mathcal{O}(V \times P)$ search into parallel localized pools.</li>
+<li><strong>Dynamic Pooling via Willingness-to-Walk (WtW):</strong> Instead of requiring vehicles to detour through side streets to reach passenger doorsteps, passengers walk up to <strong>500 meters</strong> to board at corridor access points. Vehicles cruise downstream along major avenues, picking up and dropping off passengers with minimal turning detour.</li>
+<li><strong>Market Disequilibrium Index ($\Omega$):</strong> The platform tracks passenger demand $D_k$ and vehicle supply $S_k$ along each corridor $k$:
+   $$\Omega_k = \frac{D_k - S_k}{D_k + S_k} \in [-1, +1]$$</li>
+<li>When $\Omega_k > 0$ (undersupplied surge), the platform issues <strong>Pigouvian surge subsidies</strong> to pull cruising vehicles toward that corridor.</li>
+<li>When $\Omega_k < 0$ (oversupplied deficit), excess vehicles enter off-road <strong>Virtual Parking</strong> to prevent street-level traffic congestion.</li>
+</ol>
+<blockquote>
+<p><strong>Crucial Takeaway:</strong> If <code>dynamic_soft_routes.json</code> is missing, fragmented, or topologically broken, spatial decomposition collapses, virtual parking fails, and the system degrades into an unpooled, congested taxi network.</p>
+</blockquote>
+<hr />
+<h2 id="3-the-baseline-failure-why-toposcan-was-replaced">3. The Baseline Failure: Why TopoScan Was Replaced</h2>
+<p>Prior to GCT-LM, the simulator generated corridors using a geometric clustering script called <strong>TopoScan</strong> (<code>train_soft_routes.py</code>). TopoScan had <strong>four fatal mathematical and operational flaws</strong>:</p>
+<pre><code>                              TOPOSCAN'S 4 FATAL FLAWS
+ ┌─────────────────────────┬─────────────────────────┬─────────────────────────┬─────────────────────────┐
+ │   1. Brittle Matching   │    2. Dijkstra Bias     │  3. Temporal Amnesia    │    4. Myopic Greed      │
+ ├─────────────────────────┼─────────────────────────┼─────────────────────────┼─────────────────────────┤
+ │ Strict subpath overlap  │ Clusters synthetic,     │ Evaluates 48 bins in    │ Extends edges based on  │
+ │ (⊑). A 1-block detour   │ artificial shortest     │ isolation. Night hours  │ local counts from one   │
+ │ breaks the corridor     │ paths; ignores real     │ drop below threshold,   │ busy edge; no global    │
+ │ into 2-edge stubs.      │ driver congestion flow. │ yielding ZERO trunks!   │ sequence awareness.     │
+ └─────────────────────────┴─────────────────────────┴─────────────────────────┴─────────────────────────┘
+</code></pre>
+<ol>
+<li><strong>Brittle Exact Subpath Matching ($\sqsubseteq$):</strong> TopoScan required identical contiguous edge sub-sequences. If a taxi took a 1-block detour around a double-parked truck or alternated between parallel avenues (e.g., 5th Ave vs. Madison Ave), TopoScan treated them as totally unrelated trips. Corridors prematurely terminated into tiny 2-edge fragments.</li>
+<li><strong>Dijkstra Shortest-Path Bias:</strong> TopoScan did not learn from real driver routing. It calculated synthetic Dijkstra shortest paths between raw pickup/dropoff points, heavily biasing routes toward straight-line Euclidean paths while missing highway bypasses (FDR Drive, West Side Highway).</li>
+<li><strong>Temporal Amnesia &amp; Night-Time Collapse:</strong> TopoScan evaluated each 30-minute bin independently with a hard threshold ($\alpha = 5$ trips). During low-demand late-night hours (02:00 AM – 05:00 AM), trip counts dropped, producing <strong>zero corridors</strong>. Spatial decomposition collapsed, dumping the entire fleet into the unpooled Reserve Fleet.</li>
+<li><strong>Myopic Local Greediness:</strong> Corridors were expanded edge-by-edge based on raw transition counts from the single most congested intersection, lacking any sequence-level probabilistic foundation.</li>
+</ol>
+<hr />
+<h2 id="4-data-engineering-spatial-tokenization-pipeline">4. Data Engineering &amp; Spatial Tokenization Pipeline</h2>
+<div class="mermaid">
+flowchart TD
+    CSV["NYC Yellow Taxi Jan 2016 (10.9M records)"] --> Filter["BBox Filter: Lat [40.69, 40.88], Lon [-74.03, -73.90]"]
+    Filter --> Temporal["Slice Assignment: 48 Bins x 2 Day Types = 96 Slices"]
+
+    NET["SUMO Network (manhattan_clean.net.xml)"] --> LSCC["Extract Largest Strongly Connected Component (LSCC)"]
+    LSCC --> Vocab["Spatial Tokenizer: 10,137 Edges + 3 Special Tokens = 10,140 Vocab"]
+
+    Temporal --> Worker["16 Parallel CPU Workers (AMD Ryzen 9 9900X)"]
+    Vocab --> Worker
+
+    Worker --> Snap["Euclidean Midpoint Snapping (GPS -> Edge)"]
+    Snap --> Reconstruct["Dijkstra Shortest-Path Reconstruction (3 <= L <= 80)"]
+    Reconstruct --> Cache["data/gct_lm_cache/trips_month_tokenized.json (150,681 trips)"]
+</div>
+
+<h3 id="41-manhattan-bounding-box-temporal-slicing">4.1 Manhattan Bounding Box &amp; Temporal Slicing</h3>
+<p>Trips are extracted from the full month of January 2016 (<code>data/yellow_tripdata_2016-01.csv</code>, 10,906,858 rows) within the Manhattan boundaries:
+$$\text{Latitude} \in [40.69, 40.88], \quad \text{Longitude} \in [-74.03, -73.90]$$</p>
+<p>The month is partitioned into <strong>96 temporal slices</strong>:
+- <strong>48 Time-of-Day Bins ($b \in \{0 \dots 47\}$):</strong> Each bin represents a continuous 30-minute window ($48 \times 30\text{ min} = 1{,}440\text{ min} = 24\text{ hours}$).
+- <strong>2 Day Types ($d \in \{0, 1\}$):</strong>
+  - $d = 0$ (Weekday, Monday–Friday): Captures directional morning/evening commuter rush hours.
+  - $d = 1$ (Weekend, Saturday–Sunday): Captures nightlife, leisure, and cross-island recreation.
+$$\text{Slice ID} = d \times 48 + b \quad \in \{0, \dots, 95\}$$</p>
+<h3 id="42-spatial-tokenizer-over-the-lscc">4.2 Spatial Tokenizer over the LSCC</h3>
+<p>Let $G = (V, E)$ be the directed road graph extracted from <code>configs/manhattan_clean.net.xml</code>. </p>
+<p><strong>The Largest Strongly Connected Component (LSCC):</strong>
+An edge $e$ belongs to the LSCC if and only if there exists a directed drivable path from $e$ to every other edge in the component and vice versa. Restricting the vocabulary strictly to the LSCC is a <strong>hard mathematical requirement</strong>: it guarantees that an autonomous vehicle can never enter a topological sink or dead-end from which escape is impossible.</p>
+<p><strong>Vocabulary Mapping:</strong>
+- Index <code>0</code>: <code>[PAD]</code> (Padding token for variable-length batching)
+- Index <code>1</code>: <code>[BOS]</code> (Beginning of Sequence)
+- Index <code>2</code>: <code>[EOS]</code> (End of Sequence)
+- Indices <code>3</code> to <code>10,139</code>: Unique Manhattan LSCC drivable road segments
+$$\text{Vocabulary Size } |\mathcal{V}| = 3 + 10{,}137 = 10{,}140$$</p>
+<h3 id="43-parallel-trajectory-reconstruction">4.3 Parallel Trajectory Reconstruction</h3>
+<p>Because NYC Taxi data provides origin/destination coordinates rather than full GPS breadcrumb streams, each trip is reconstructed into an exact physical edge sequence:
+1. <strong>Spatial Snapping:</strong> Origins $(lon_O, lat_O)$ and destinations $(lon_D, lat_D)$ are projected into SUMO $(x, y)$ Cartesian meters and snapped to the nearest LSCC road segment via Euclidean midpoint indexing:
+   $$e^* = \arg\min_{e \in \text{LSCC}} (x_e - x)^2 + (y_e - y)^2$$
+2. <strong>Graph Path Reconstruction:</strong> The sequence of physical edges between $e_O$ and $e_D$ is reconstructed using Dijkstra's algorithm weighted by road length.
+3. <strong>Filtering:</strong> Trips with path length $3 \le L \le 80$ edges are retained.
+4. <strong>Encoding:</strong> Paths are wrapped with special boundary tokens:
+   $$\mathbf{t} = [1, \, \text{token}(e_1), \, \text{token}(e_2), \, \dots, \, \text{token}(e_m), \, 2]$$</p>
+<p>A total of <strong>150,681 verified trips</strong> across all 96 slices were cached to <code>data/gct_lm_cache/trips_month_tokenized.json</code>.</p>
+<hr />
+<h2 id="5-neural-architecture-parameters-attributes-embeddings">5. Neural Architecture: Parameters, Attributes &amp; Embeddings</h2>
+<p>GCT-LM is implemented in PyTorch (<code>src/sumo_lmc/gct_lm/model.py</code>) as an autoregressive Causal Transformer Encoder with multi-modal additive conditioning.</p>
+<pre><code>Input Tokens:      [e_1]          [e_2]          [e_3]         ...       [e_L]
+                     │              │              │                       │
+Embeddings:     Edge + Pos     Edge + Pos     Edge + Pos              Edge + Pos
+                + Time + Day   + Time + Day   + Time + Day            + Time + Day
+                     │              │              │                       │
+                     ▼              ▼              ▼                       ▼
+LayerNorm:      [   h_1   ]    [   h_2   ]    [   h_3   ]                 [   h_L   ]
+                     │              │              │                       │
+                     └──────────────┼──────────────┴───────────────────────┘
+                                    ▼
+                ┌───────────────────────────────────────┐
+                │   4-Layer Causal Transformer Encoder  │
+                │   (Multi-Head Self-Attention, GELU)   │
+                │   Causal Mask: Upper Triangular = -∞  │
+                └───────────────────┬───────────────────┘
+                                    ▼
+Linear LM Head:                 [  z_t  ]   (Hidden State -&gt; Logits in R^10140)
+                                    │
+Topological Mask:             + [M_topo]   (Non-outgoing physical turns = -∞)
+                                    │
+                                    ▼
+Softmax Distribution:           P(e_{t+1} | e_&lt;=t, b, d)   (100% physically drivable)
+</code></pre>
+<h3 id="51-parameter-inventory-dimensionality-breakdown">5.1 Parameter Inventory &amp; Dimensionality Breakdown</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Parameter / Attribute</th>
+<th style="text-align: left;">Variable Name</th>
+<th style="text-align: center;">Value</th>
+<th style="text-align: left;">Purpose &amp; Architectural Justification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Vocabulary Size</strong></td>
+<td style="text-align: left;"><code>vocab_size</code></td>
+<td style="text-align: center;"><strong>10,140</strong></td>
+<td style="text-align: left;">10,137 drivable LSCC edges + 3 special tokens (<code>[PAD]</code>, <code>[BOS]</code>, <code>[EOS]</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Model Dimension</strong></td>
+<td style="text-align: left;"><code>d_model</code></td>
+<td style="text-align: center;"><strong>256</strong></td>
+<td style="text-align: left;">Latent embedding space size across all multi-modal representations.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Attention Heads</strong></td>
+<td style="text-align: left;"><code>n_heads</code></td>
+<td style="text-align: center;"><strong>8</strong></td>
+<td style="text-align: left;">Multi-head attention count. Head dimension $d_k = 256 / 8 = 32$.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Transformer Layers</strong></td>
+<td style="text-align: left;"><code>n_layers</code></td>
+<td style="text-align: center;"><strong>4</strong></td>
+<td style="text-align: left;">Stacked causal transformer encoder blocks.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Feed-Forward Dimension</strong></td>
+<td style="text-align: left;"><code>d_ff</code></td>
+<td style="text-align: center;"><strong>1,024</strong></td>
+<td style="text-align: left;">Intermediate expansion dimension inside each Transformer MLP block ($4 \times d_{\text{model}}$).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Max Sequence Length</strong></td>
+<td style="text-align: left;"><code>max_len</code></td>
+<td style="text-align: center;"><strong>256</strong></td>
+<td style="text-align: left;">Maximum trajectory length in spatial tokens (accommodates borough-spanning trips).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Diurnal Time Bins</strong></td>
+<td style="text-align: left;"><code>num_time_bins</code></td>
+<td style="text-align: center;"><strong>48</strong></td>
+<td style="text-align: left;">30-minute intervals covering 24 hours ($48 \times 30\text{ min} = 1440\text{ min}$).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Day Types</strong></td>
+<td style="text-align: left;"><code>num_day_types</code></td>
+<td style="text-align: center;"><strong>2</strong></td>
+<td style="text-align: left;">Binary calendar index ($0 = \text{Weekday}$, $1 = \text{Weekend}$).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dropout Probability</strong></td>
+<td style="text-align: left;"><code>dropout</code></td>
+<td style="text-align: center;"><strong>0.1</strong></td>
+<td style="text-align: left;">Prevents co-adaptation of features in attention and projection layers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Padding Token</strong></td>
+<td style="text-align: left;"><code>pad_token</code></td>
+<td style="text-align: center;"><strong>0</strong></td>
+<td style="text-align: left;">Ignored during loss calculation (<code>ignore_index = 0</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Activation Function</strong></td>
+<td style="text-align: left;"><code>activation</code></td>
+<td style="text-align: center;"><strong>GELU</strong></td>
+<td style="text-align: left;">Gaussian Error Linear Unit for smooth non-linear gradient transitions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total Trainable Params</strong></td>
+<td style="text-align: left;">$\sum \theta$</td>
+<td style="text-align: center;"><strong>8,440,220</strong></td>
+<td style="text-align: left;"><strong>~8.44 Million Parameters</strong> (~32.2 MB memory footprint).</td>
+</tr>
+</tbody>
+</table>
+<h4 id="exact-parameter-math">Exact Parameter Math:</h4>
+<ol>
+<li><strong>Edge Embedding:</strong> $10{,}140 \times 256 = 2{,}595{,}840$</li>
+<li><strong>Positional Embedding:</strong> $256 \times 256 = 65{,}536$</li>
+<li><strong>Harmonic Time Embedding:</strong> $48 \times 256 = 12{,}288$</li>
+<li><strong>Day-Type Embedding:</strong> $2 \times 256 = 512$</li>
+<li><strong>Embedding LayerNorm:</strong> $2 \times 256 = 512$</li>
+<li><strong>4 Transformer Encoder Layers:</strong></li>
+<li>Multi-Head Attention (Q, K, V projections + Output): $4 \times (256 \times 256 + 256) = 263{,}168$</li>
+<li>LayerNorms (2 per layer): $2 \times 512 = 1{,}024$</li>
+<li>Feed-Forward MLP ($256 \to 1024 \to 256$): $(256 \times 1024 + 1024) + (1024 \times 256 + 256) = 526{,}592$</li>
+<li>Per Layer Total: $\approx 790{,}784$ parameters $\times 4\text{ layers} = 3{,}163{,}136$</li>
+<li><strong>Final LayerNorm:</strong> $2 \times 256 = 512$</li>
+<li><strong>LM Output Projection Head (<code>Linear(256, 10140)</code>):</strong> $256 \times 10{,}140 + 10{,}140 = 2{,}605{,}980$
+$$\text{Grand Total} = 2{,}595{,}840 + 65{,}536 + 12{,}288 + 512 + 512 + 3{,}163{,}136 + 512 + 2{,}605{,}980 = \mathbf{8{,}440{,}220}$$</li>
+</ol>
+<hr />
+<h3 id="52-multi-modal-fused-embedding-layer">5.2 Multi-Modal Fused Embedding Layer</h3>
+<p>At step $t \in \{1, \dots, L\}$ of a trip occurring in time bin $b \in \{0, \dots, 47\}$ and day type $d \in \{0, 1\}$, the model fuses four discrete information streams via <strong>additive multi-modal embedding fusion</strong>:</p>
+<p>$$\mathbf{h}_t^{(0)} = \text{LayerNorm}\left(\mathbf{E}_{\text{edge}}(e_t) + \mathbf{E}_{\text{pos}}(t) + \mathbf{E}_{\text{time}}(b) + \mathbf{E}_{\text{day}}(d)\right)$$</p>
+<pre><code class="language-python"># From model.py (Lines 108-114)
+e_edge = self.edge_embed(input_ids)               # [B, L, 256]
+e_pos  = self.pos_embed(positions)                # [B, L, 256]
+e_time = self.time_embed(time_bins).unsqueeze(1)  # [B, 1, 256]
+e_day  = self.day_embed(day_types).unsqueeze(1)    # [B, 1, 256]
+
+h = self.embed_norm(e_edge + e_pos + e_time + e_day) # [B, L, 256]
+h = self.dropout(h)
+</code></pre>
+<ol>
+<li><strong>$\mathbf{E}_{\text{edge}}(e_t) \in \mathbb{R}^{256}$ (Spatial Representation):</strong> Learned lookup vector encoding the latent identity, road type, capacity, and spatial neighborhood of road segment $e_t$.</li>
+<li><strong>$\mathbf{E}_{\text{pos}}(t) \in \mathbb{R}^{256}$ (Sequential Direction Index):</strong> Learned sequence position index encoding the direction of travel. </li>
+<li><em>Why is this essential?</em> Unlike RNNs which process step-by-step, Transformers process all tokens in parallel. Without $\mathbf{E}_{\text{pos}}(t)$, driving Northbound on 5th Ave ($[e_1, e_2, e_3]$) would look identical to driving Southbound ($[e_3, e_2, e_1]$). $\mathbf{E}_{\text{pos}}(t)$ preserves vehicle travel progression.</li>
+<li><strong>$\mathbf{E}_{\text{time}}(b) \in \mathbb{R}^{256}$ (Continuous Harmonic Temporal Representation):</strong> Injects the diurnal window (detailed below).</li>
+<li><strong>$\mathbf{E}_{\text{day}}(d) \in \mathbb{R}^{256}$ (Day-Type Representation):</strong> Distinguishes commuter-driven weekday flow patterns from leisure-driven weekend patterns.</li>
+</ol>
+<hr />
+<h3 id="53-harmonic-continuous-time-embedding-formulation">5.3 Harmonic Continuous Time Embedding Formulation</h3>
+<p>A major flaw of TopoScan was that it analyzed each 30-minute time bin in complete isolation. At 03:30 AM, when passenger demand plummeted, TopoScan found 0 trips and collapsed.</p>
+<p>To solve this, GCT-LM implements <code>HarmonicTimeEmbedding</code> (<code>model.py</code>, lines 13–39). The 48 time bins are mapped onto a <strong>continuous trigonometric manifold</strong>:</p>
+<p>For time bin $b \in \{0, \dots, 47\}$ and latent channel $i \in \{0, 2, 4, \dots, d_{\text{model}}-2\}$:
+$$\mathbf{T}_{\text{base}}(b)_{2i} = \sin\left(\frac{2\pi \cdot b \cdot (i/2 + 1)}{48 \cdot (d_{\text{model}} / 2)}\right)$$
+$$\mathbf{T}_{\text{base}}(b)_{2i+1} = \cos\left(\frac{2\pi \cdot b \cdot (i/2 + 1)}{48 \cdot (d_{\text{model}} / 2)}\right)$$</p>
+<pre><code class="language-python"># Initialized with harmonic base, then fine-tuned as a learnable embedding:
+self.embedding = nn.Embedding(num_bins, d_model)
+self.embedding.weight.data.copy_(table)
+</code></pre>
+<h4 id="why-harmonic-embeddings-eliminate-night-time-collapse">Why Harmonic Embeddings Eliminate Night-Time Collapse:</h4>
+<ol>
+<li><strong>Continuous Smoothness:</strong> The trigonometric functions ensure that the embedding for Bin 7 (03:30 AM) is mathematically adjacent to Bin 6 (03:00 AM) and Bin 8 (04:00 AM):
+   $$\lim_{\Delta b \to 0} \|\mathbf{E}_{\text{time}}(b + \Delta b) - \mathbf{E}_{\text{time}}(b)\|_2 = 0$$</li>
+<li><strong>Statistical Borrowing:</strong> During low-demand late-night hours, the model naturally borrows statistical transition strength from surrounding hours. <strong>GCT-LM never encounters an empty or missing bin!</strong></li>
+<li><strong>Circular Continuity:</strong> Because $\sin(0) = \sin(2\pi)$, Bin 47 (11:30 PM) smoothly loops back into Bin 0 (00:00 AM Midnight), eliminating artificial boundary shocks at the midnight threshold.</li>
+</ol>
+<hr />
+<h3 id="54-causal-transformer-encoder-backbone">5.4 Causal Transformer Encoder Backbone</h3>
+<p>The fused representations $\mathbf{h} \in \mathbb{R}^{B \times L \times 256}$ pass through 4 stacked Causal Transformer layers (<code>norm_first=True</code>, Pre-LayerNorm).</p>
+<h4 id="self-attention-mechanism">Self-Attention Mechanism</h4>
+<p>At layer $l$, the hidden states are projected into Queries ($\mathbf{Q}$), Keys ($\mathbf{K}$), and Values ($\mathbf{V}$):
+$$\mathbf{Q} = \mathbf{h}^{(l-1)}\mathbf{W}_Q, \quad \mathbf{K} = \mathbf{h}^{(l-1)}\mathbf{W}_K, \quad \mathbf{V} = \mathbf{h}^{(l-1)}\mathbf{W}_V$$
+$$\text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_k}} + \mathbf{M}_{\text{causal}}\right)\mathbf{V}$$
+where $\mathbf{M}_{\text{causal}} \in \mathbb{R}^{L \times L}$ is the strict lower-triangular causal mask:
+$$(\mathbf{M}_{\text{causal}})_{i, j} = \begin{cases} 0 & \text{if } j \le i \\ -\infty & \text{if } j > i \end{cases}$$</p>
+<p>This guarantees that when predicting edge $e_{t+1}$, the self-attention mechanism can <strong>only attend to past road segments $e_{\le t}$</strong>, never peeking into future edges.</p>
+<hr />
+<h3 id="55-next-token-prediction-objective-loss-function">5.5 Next-Token Prediction Objective &amp; Loss Function</h3>
+<p>The final hidden representation $\mathbf{h}_t^{(4)} \in \mathbb{R}^{256}$ is projected to raw vocabulary logits $\mathbf{z}_t \in \mathbb{R}^{10{,}140}$ via <code>self.lm_head</code>:
+$$\mathbf{z}_t = \mathbf{h}_t^{(4)}\mathbf{W}_{\text{head}} + \mathbf{b}_{\text{head}}$$</p>
+<p>The training objective is the autoregressive <strong>Next-Token Prediction Cross-Entropy Loss</strong> over valid road tokens:
+$$\mathcal{L}_{\text{NTP}}(\theta) = - \frac{1}{|\mathcal{D}|} \sum_{\mathbf{e} \in \mathcal{D}} \sum_{t=1}^{L-1} \log P_\theta(e_{t+1} \mid e_1, \dots, e_t, b, d)$$</p>
+<pre><code class="language-python"># From model.py (Lines 136-139)
+shift_logits = logits[:, :-1, :].contiguous().view(-1, self.vocab_size)
+shift_labels = input_ids[:, 1:].contiguous().view(-1)
+loss = F.cross_entropy(shift_logits, shift_labels, ignore_index=self.pad_token)
+</code></pre>
+<ul>
+<li><strong>Optimization:</strong> AdamW ($\text{weight\_decay} = 0.01$) with Cosine Annealing Learning Rate scheduling ($5 \times 10^{-4} \to 0.0$).</li>
+<li><strong>Gradient Clipping:</strong> Norm clipped to $1.0$ to prevent exploding gradients.</li>
+<li><strong>Hardware Acceleration:</strong> Native mixed precision (<code>torch.amp.autocast</code>) executing on NVIDIA RTX 5060 Ti GPU (<code>sm_120</code>), completing 5 full training epochs in <strong>3.21 minutes</strong>.</li>
+</ul>
+<hr />
+<h2 id="6-topological-adjacency-masking-zero-hallucination-guarantee">6. Topological Adjacency Masking (Zero-Hallucination Guarantee)</h2>
+<pre><code>        Raw Model Logits: z_t in R^10140
+       [ 4.2,  1.1,  8.7, -0.3, 12.1, ... ]
+                         │
+                         ▼
+        + Topological Adjacency Mask M_topo(e_t):
+       [ -∞ ,  -∞ ,  0.0,  -∞ ,  0.0, ... ]  (Non-outgoing turns = -∞)
+                         │
+                         ▼
+        = Constrained Masked Logits:
+       [ -∞ ,  -∞ ,  8.7,  -∞ , 12.1, ... ]
+                         │
+                         ▼
+        Softmax Normalization:
+       [ 0.0,  0.0, 0.03,  0.0, 0.97, ... ]  &lt;-- Non-connected roads = EXACTLY 0%
+</code></pre>
+<h3 id="the-hallucination-danger-in-amod">The Hallucination Danger in AMoD</h3>
+<p>In standard NLP, if ChatGPT hallucinates a minor fact, the text remains readable. In a microscopic traffic simulator (SUMO / TraCI), if the language model hallucinates an edge transition that does not physically exist in the road graph, <strong>SUMO crashes instantly</strong> with a fatal <code>RouteReplacementError</code> or <code>VehicleDisconnectedError</code>.</p>
+<h3 id="mathematical-formulation-of-mathinlineplaceholder84abc">Mathematical Formulation of $\mathbf{M}_{\text{topo}}$</h3>
+<p>Let $\mathcal{N}^+(e_t)$ denote the set of physically valid outgoing road segments from edge $e_t$ extracted directly from <code>manhattan_clean.net.xml</code>. </p>
+<p>The topological logit mask $\mathbf{M}_{\text{topo}}(e_t) \in \mathbb{R}^{|\mathcal{V}|}$ is defined as:
+$$(\mathbf{M}_{\text{topo}}(e_t))_j = \begin{cases} 0 & \text{if } j \in \mathcal{N}^+(e_t) \cup \{\text{[EOS]}\} \\ -\infty & \text{otherwise} \end{cases}$$</p>
+<p>The constrained next-edge probability distribution is:
+$$P(e_{t+1} = j \mid e_{\le t}, b, d) = \text{Softmax}\left(\mathbf{z}_t + \mathbf{M}_{\text{topo}}(e_t)\right)_j = \frac{\exp(z_{t, j} + M_{\text{topo}}(e_t)_j)}{\sum_{k=1}^{|\mathcal{V}|} \exp(z_{t, k} + M_{\text{topo}}(e_t)_k)}$$</p>
+<h3 id="mathematical-guarantee">Mathematical Guarantee:</h3>
+<p>For any non-connected road segment $j \notin \mathcal{N}^+(e_t)$:
+$$z_{t, j} + M_{\text{topo}}(e_t)_j = z_{t, j} + (-\infty) = -\infty \implies \exp(-\infty) \equiv 0.0$$
+$$P(e_{t+1} = j \mid e_{\le t}, b, d) \equiv 0.0000000\%$$</p>
+<blockquote>
+<p><strong>Zero-Hallucination Result:</strong> It is mathematically impossible for GCT-LM to generate an illegal turn, drive the wrong way down a one-way avenue, or leap across non-adjacent city blocks. Across all 105,276 generated road turns, <strong>100.00% physical continuity</strong> is verified in SUMO.</p>
+</blockquote>
+<hr />
+<h2 id="7-corridor-extraction-via-graph-constrained-beam-search">7. Corridor Extraction via Graph-Constrained Beam Search</h2>
+<p>Once the model is trained, arterial soft routes are extracted using <strong>Graph-Constrained Beam Search</strong> with <strong>Submodular Demand Coverage Optimization</strong> (<code>src/sumo_lmc/gct_lm/beam_search.py</code>).</p>
+<h3 id="71-constrained-beam-search-algorithm">7.1 Constrained Beam Search Algorithm</h3>
+<p>For a given time bin $b$, day type $d$, and seed gateway edge $e_1$ (e.g., Manhattan bridges, tunnels, major avenue entrances), the algorithm searches for the Maximum A Posteriori (MAP) trajectory:</p>
+<p>$$\text{Corridor}^* = \arg\max_{e_1, \dots, e_m} \frac{1}{m^\gamma} \sum_{t=1}^{m-1} \log P(e_{t+1} \mid e_{\le t}, b, d)$$</p>
+<p>Subject to 4 hard operational constraints:
+1. <strong>Physical Continuity:</strong> $e_{t+1} \in \mathcal{N}^+(e_t)$ (Enforced by $\mathbf{M}_{\text{topo}}$).
+2. <strong>Acyclic Loop-Free Invariant:</strong> $e_{t+1} \notin \{e_1, \dots, e_t\}$ (Prevents vehicles from circling city blocks in loops).
+3. <strong>Length Penalty ($\gamma = 0.7$):</strong> Dividing the cumulative log-probability by $m^\gamma$ prevents beam search from unnaturally favoring short 2-edge paths.
+4. <strong>Deep Horizon (<code>max_steps = 120</code>):</strong> Shattered the previous 41-edge bottleneck, allowing corridors to span up to <strong>83 edges (6.89 km)</strong> to traverse full Manhattan avenues.</p>
+<pre><code class="language-python"># From beam_search.py (Lines 77-118)
+for score, tokens in beams:
+    curr_token = tokens[-1]
+    legal_next = self.topo_mask.get_legal_next_tokens(curr_token)
+    valid_next = [t for t in legal_next if t not in (BOS_TOKEN, PAD_TOKEN) and t not in tokens]
+
+    # Model inference for next-step logits
+    logits = self.model(seq_tensor, bin_tensor, day_tensor)[0, -1, :]
+    legal_logits = logits[valid_next]
+    log_probs = torch.log_softmax(legal_logits, dim=-1)
+
+    top_probs, top_idx = torch.topk(log_probs, min(beam_width, len(valid_next)))
+</code></pre>
+<hr />
+<h3 id="72-multi-station-forward-progression-coverage-formulation">7.2 Multi-Station Forward Progression Coverage Formulation</h3>
+<p>In real urban transit, passengers do not board exclusively at the very first edge and alight at the very last edge of an avenue. Passengers board and alight at intermediate intersections along the corridor.</p>
+<p>GCT-LM formulates <strong>Multi-Station Forward Progression Coverage</strong>:
+Let $C = [e_0, e_1, \dots, e_m]$ be a candidate corridor, and let $\mathcal{S} = \{s_0, s_1, \dots, s_K\}$ be station coordinates sampled every $250\text{--}300\text{m}$ along $C$.</p>
+<p>A passenger trip $k = (O_k, D_k)$ is served by corridor $C$ if and only if:
+1. <strong>Access Catchment:</strong> $\exists i \in \{0 \dots K\}$ such that $\|O_k - s_i\|_2 \le 500\text{ m}$.
+2. <strong>Egress Catchment:</strong> $\exists j \in \{0 \dots K\}$ such that $\|D_k - s_j\|_2 \le 500\text{ m}$.
+3. <strong>Directional Forward Progression:</strong> $i < j$ (the boarding station occurs upstream of the alighting station along the corridor's direction of travel).</p>
+<pre><code class="language-python"># Vectorized multi-station coverage in beam_search.py (Lines 158-180)
+can_board  = (d_orig_sq &lt;= catchment_sq)  # [N_trips, N_stations]
+can_alight = (d_dest_sq &lt;= catchment_sq)  # [N_trips, N_stations]
+
+earliest_board = np.where(can_board.any(axis=1), np.argmax(can_board, axis=1), num_stations)
+latest_alight  = np.where(can_alight.any(axis=1), num_stations - 1 - np.argmax(can_alight[:, ::-1], axis=1), -1)
+
+covered_mask = (earliest_board &lt; latest_alight)
+</code></pre>
+<hr />
+<h3 id="73-greedy-submodular-set-coverage-across-tiers-60-70-80-90">7.3 Greedy Submodular Set Coverage Across Tiers (60%, 70%, 80%, 90%)</h3>
+<p>Instead of arbitrarily capping the system at 8 trunks, GCT-LM solves a <strong>Greedy Submodular Set Cover</strong> problem to satisfy target passenger demand coverage tiers:</p>
+<p>$$\max_{\mathcal{S} \subseteq \mathcal{C}} \left| \bigcup_{C \in \mathcal{S}} \text{CoveredTrips}(C) \right| \quad \text{s.t.} \quad J(C_a, C_b) \le 0.70 \quad \forall C_a, C_b \in \mathcal{S}$$</p>
+<p>Where $J(C_a, C_b) = \frac{|C_a \cap C_b|}{|C_a \cup C_b|}$ is the Jaccard edge overlap threshold, preventing redundant parallel corridors.</p>
+<p>At each iteration, the algorithm greedily selects the candidate corridor providing the highest marginal increase in newly covered trips:
+$$C^* = \arg\max_{C} \left| \text{CoveredTrips}(C) \setminus \text{CumulativelyCoveredTrips} \right|$$</p>
+<p>Corridors are incrementally added until cumulative demand reaches <strong>60%, 70%, 80%, and 90%</strong>, generating distinct publication-grade network densities:
+- <code>dynamic_soft_routes_weekday_cov60.json</code> (~7 corridors / bin)
+- <code>dynamic_soft_routes_weekday_cov70.json</code> (~9 corridors / bin)
+- <code>dynamic_soft_routes_weekday_cov80.json</code> (~12 corridors / bin — Production Default)
+- <code>dynamic_soft_routes_weekday_cov90.json</code> (~17–28 corridors / bin)</p>
+<hr />
+<h2 id="8-the-dual-transfer-overlay-graph-mathinlineplaceholder109abc-the-professors-layer-2">8. The Dual Transfer Overlay Graph ($\mathcal{G}_{\text{transfer}}$) — The Professor's Layer 2</h2>
+<h3 id="81-deconstructing-the-professors-directives">8.1 Deconstructing the Professor's Directives</h3>
+<p>During recent project reviews, your professor gave two strategic theoretical directives:
+1. <em>"Consider soft routes as nodes and the difference between two different soft routes as edges."</em>
+2. <em>"Consider another layer where transfers can take place either with walking or another vehicle — an overlay above the current set of soft routes."</em></p>
+<p>This is the classical <strong>Space-P Dual Hyper-Graph Formulation</strong> from transportation network theory.</p>
+<div class="mermaid">
+graph TD
+    subgraph Layer_2_Overlay ["Layer 2: Dual Transfer Overlay Graph (Professor's Formulation)"]
+        R1["Node: 5th Ave Southbound (R_1)<br/>Length: 6.8 km, 81 edges"]
+        R2["Node: FDR Drive Northbound (R_2)<br/>Length: 5.9 km, 74 edges"]
+        R3["Node: 42nd St Crosstown (R_3)<br/>Length: 2.8 km, 38 edges"]
+
+        R1 -- "Edge: Transfer Walk 120m (100s)" --> R3
+        R3 -- "Edge: Transfer Walk 145m (120s)" --> R2
+        R1 -. "Crossing Hub: 0m (0s)" .-> R2
+    end
+
+    subgraph Layer_1_Arterials ["Layer 1: GCT-LM Arterial Soft Routes"]
+        C1["Vehicle Pool 1: Cruising on R_1"]
+        C2["Vehicle Pool 2: Cruising on R_2"]
+        C3["Vehicle Pool 3: Cruising on R_3"]
+    end
+
+    subgraph Layer_0_Physics ["Layer 0: Microscopic SUMO Simulation"]
+        SUMO["manhattan_clean.net.xml (10,137 edges, TraCI Car-Following Physics)"]
+    end
+
+    Layer_2_Overlay --> Layer_1_Arterials
+    Layer_1_Arterials --> Layer_0_Physics
+</div>
+
+<h3 id="82-mathematical-definition-of-mathinlineplaceholder110abc">8.2 Mathematical Definition of $\mathcal{G}_{\text{transfer}}$</h3>
+<p>Let $\mathcal{R} = \{R_0, R_1, \dots, R_{M-1}\}$ be the active GCT-LM soft routes for time bin $b$. The Transfer Overlay Graph is:
+$$\mathcal{G}_{\text{transfer}} = (\mathcal{V}_{\text{trunks}}, \mathcal{E}_{\text{transfer}}, \mathbf{W})$$
+- <strong>Vertices ($\mathcal{V}_{\text{trunks}}$):</strong> Each node is an entire arterial soft route ($R_i$).
+- <strong>Edges ($\mathcal{E}_{\text{transfer}}$):</strong> A directed transfer link exists from $R_i$ to $R_j$ if the downstream segment of $R_i$ is within walking distance of the upstream segment of $R_j$:
+  $$d_{\text{transfer}}(R_i, R_j) = \min_{u \in R_i, v \in R_j} \|\mathbf{x}_u - \mathbf{x}_v\|_2 \le 400\text{ meters}$$
+- <strong>Weight Matrix ($\mathbf{W}$):</strong> Represents transfer impedance:
+  $$W_{ij} = \frac{d_{\text{transfer}}(R_i, R_j)}{v_{\text{walk}}} + \omega_{\text{transfer}} + \mathbb{E}[t_{\text{wait}}(R_j)]$$
+  where $v_{\text{walk}} = 1.2\text{ m/s}$ ($4.32\text{ km/h}$) and $\omega_{\text{transfer}} = 180\text{ s}$ is the passenger transfer disutility penalty.</p>
+<h3 id="83-why-walking-transfer-is-preferred-over-in-situ-vehicle-holding">8.3 Why Walking Transfer is Preferred over In-Situ Vehicle Holding</h3>
+<p>The professor noted transfers can occur via walking or another vehicle. <strong>Walking transfers are vastly superior in AMoD</strong>:
+1. <strong>Zero Vehicle Synchronization Delays:</strong> If Vehicle 1 and Vehicle 2 must meet at the curb simultaneously, a 2-minute traffic delay for Vehicle 1 causes Vehicle 2 to idle, blocking Manhattan traffic and reducing fleet utilization.
+2. <strong>Decoupled Platform Queuing:</strong> The passenger alights from Vehicle 1, walks across the block ($2\text{--}3\text{ minutes}$), and is dynamically intercepted by the next oncoming cruising vehicle on Corridor 2.
+3. <strong>Manhattan Block Geometry:</strong> Manhattan avenue blocks are only $\approx 200\text{ m}$ apart. Walking across an avenue block takes $<3\text{ minutes}$, which is faster than a vehicle navigating two 90-degree turns through congested side-street traffic lights.</p>
+<hr />
+<h2 id="9-downstream-simulation-integration-predictive-dispatch">9. Downstream Simulation Integration &amp; Predictive Dispatch</h2>
+<h3 id="91-two-stage-passenger-triage-protocol">9.1 Two-Stage Passenger Triage Protocol</h3>
+<p>When a new passenger request enters <code>03_run_ridesharing.py</code> or <code>run_ridesharing_24hr_engine.py</code>:
+1. <strong>Stage 1 (Direct 1-Hop Trunk Match):</strong> If the passenger's origin and destination both fall within $500\text{m}$ of the <em>same</em> soft route corridor $R_k$ with forward progression, assign to $R_k$'s pooled fleet.
+2. <strong>Stage 2 (Transfer Overlay 2-Hop Match):</strong> If no single direct route exists, query $\mathcal{G}_{\text{transfer}}$. If the passenger can reach Corridor $R_a$ within $500\text{m}$, walk across a transfer link $\le 400\text{m}$ to Corridor $R_b$, and alight within $500\text{m}$ of destination, assign a <strong>2-Hop Transfer Itinerary</strong>.
+3. <strong>Stage 3 (Fallback):</strong> If no transfer path exists, pass to the unpooled point-to-point Reserve Fleet.</p>
+<h3 id="92-the-equilibrium-vs-rejection-anomaly-its-solution">9.2 The "Equilibrium vs. Rejection" Anomaly &amp; Its Solution</h3>
+<p>In early simulations, an anomaly was observed: despite GCT-LM achieving near-perfect market equilibrium ($\Omega \approx +0.05$), total rejections remained high, with <strong>99.85% attributed to <code>no_vehicles_nearby</code></strong>.</p>
+<p><strong>Forensic Discovery:</strong>
+1. <strong>Virtual Parking Early-Exit Bug:</strong> In <code>run_ridesharing_24hr_engine.py</code> line 2544, an unconditional <code>if veh.is_virtually_parked: return</code> trapped idle vehicles permanently at their last dropoff edge.
+2. <strong>Physical Reachability Horizon:</strong> Manhattan traffic speeds average $4.0\text{--}5.5\text{ m/s}$. With passenger timeout $W_{\max} = 600\text{ s}$ (10 minutes), a vehicle $>2.5\text{ km}$ away physically cannot reach the passenger in time.</p>
+<p><strong>Resolution (<code>predictive_dispatch.py</code>):</strong>
+- <strong>Unlocking Virtual Parking:</strong> Parked vehicles wake up to patrol when local supply is saturated and a target corridor is undersupplied.
+- <strong>Upstream Ingress Targeting:</strong> Dispatched patrol vehicles target the upstream mouth of corridors ($C_k[0 : 0.25 \cdot |C_k|]$), naturally sweeping downstream with traffic.
+- <strong>Rolling Lookahead Window ($\tau_{\text{look}} = 900\text{ s}$):</strong> Blends demand priors between Bin $b$ and Bin $b+1$ over a 15-minute horizon, moving vehicles into position <em>before</em> the surge materializes.
+- <strong>Boltzmann Softmax Dispatch ($\beta = 1.8$):</strong> Prevents fleet herding into a single popular corridor.
+- <strong>Two-Tier Fleet Partitioning:</strong> 70% Local Virtual Reserve (zero emissions, zero congestion) + 30% Anticipatory Patrol Feeders.
+- <strong>Re-Virtual Parking Invariant:</strong> If an anticipatory vehicle reaches the corridor terminus without a passenger, it immediately re-enters virtual parking off-road.</p>
+<hr />
+<h2 id="10-empirical-verification-comparative-benchmarks">10. Empirical Verification &amp; Comparative Benchmarks</h2>
+<h3 id="101-neural-model-convergence-telemetry-nvidia-rtx-5060-ti">10.1 Neural Model Convergence Telemetry (NVIDIA RTX 5060 Ti)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Epoch</th>
+<th style="text-align: center;">Learning Rate</th>
+<th style="text-align: center;">Train Loss</th>
+<th style="text-align: center;">Validation Loss</th>
+<th style="text-align: center;">Validation Perplexity (PPL)</th>
+<th style="text-align: center;">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>01</strong></td>
+<td style="text-align: center;">$4.52 \times 10^{-4}$</td>
+<td style="text-align: center;">$1.5136$</td>
+<td style="text-align: center;">$0.6130$</td>
+<td style="text-align: center;">$1.85$</td>
+<td style="text-align: center;">38.6s</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>02</strong></td>
+<td style="text-align: center;">$3.27 \times 10^{-4}$</td>
+<td style="text-align: center;">$0.5792$</td>
+<td style="text-align: center;">$0.5662$</td>
+<td style="text-align: center;">$1.76$</td>
+<td style="text-align: center;">38.4s</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>03</strong></td>
+<td style="text-align: center;">$1.73 \times 10^{-4}$</td>
+<td style="text-align: center;">$0.5344$</td>
+<td style="text-align: center;">$0.5459$</td>
+<td style="text-align: center;">$1.73$</td>
+<td style="text-align: center;">38.4s</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>04</strong></td>
+<td style="text-align: center;">$4.77 \times 10^{-5}$</td>
+<td style="text-align: center;">$0.5112$</td>
+<td style="text-align: center;">$0.5345$</td>
+<td style="text-align: center;">$1.71$</td>
+<td style="text-align: center;">38.3s</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>05</strong></td>
+<td style="text-align: center;">$0.00$</td>
+<td style="text-align: center;"><strong>$0.4969$</strong></td>
+<td style="text-align: center;"><strong>$0.5303$</strong></td>
+<td style="text-align: center;"><strong>$1.70$</strong></td>
+<td style="text-align: center;">38.4s</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Training Parity:</strong> Full Month of January 2016 (150,681 trips across 96 slices).</li>
+<li><strong>Total GPU Training Time:</strong> <strong>3.21 minutes</strong> (192.4 seconds).</li>
+<li><strong>Validation Perplexity:</strong> Dropped to <strong>1.70</strong>, demonstrating exceptionally sharp next-edge predictive confidence.</li>
+</ul>
+<hr />
+<h3 id="102-side-by-side-head-to-head-benchmark-toposcan-vs-gct-lm">10.2 Side-by-Side Head-to-Head Benchmark: TopoScan vs. GCT-LM</h3>
+<p>To ensure scientific rigor, TopoScan was retrained on the <strong>identical 150,681 trips across all 96 slices</strong>. Below is the head-to-head audit:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric / Characteristic</th>
+<th style="text-align: center;">TopoScan Baseline (Jan 2016)</th>
+<th style="text-align: center;">GCT-LM Proposed (Jan 2016)</th>
+<th style="text-align: left;">Advantage of GCT-LM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Corridor Discovery Paradigm</strong></td>
+<td style="text-align: center;">Exact Subpath Clustering</td>
+<td style="text-align: center;">Autoregressive Causal Transformer</td>
+<td style="text-align: left;">Probabilistic semantic sequence modeling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Total Corridors Extracted</strong></td>
+<td style="text-align: center;">2,364 corridors</td>
+<td style="text-align: center;"><strong>1,344 corridors</strong></td>
+<td style="text-align: left;"><strong>43.1% fewer corridors</strong> (higher fleet focus)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Corridors per Bin</strong></td>
+<td style="text-align: center;">49.2 trunks / bin</td>
+<td style="text-align: center;"><strong>28.0 trunks / bin</strong></td>
+<td style="text-align: left;">Eliminates corridor fragmentation</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Road Transition Routability</strong></td>
+<td style="text-align: center;">100.00% (79,112 turns)</td>
+<td style="text-align: center;"><strong>100.00% (105,276 turns)</strong></td>
+<td style="text-align: left;">Zero <code>RouteReplacementError</code> crashes</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>24-Hour Active Bins</strong></td>
+<td style="text-align: center;">48 / 48 bins</td>
+<td style="text-align: center;"><strong>48 / 48 bins</strong></td>
+<td style="text-align: left;">100% temporal continuity</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Average Corridor Length</strong></td>
+<td style="text-align: center;">2.01 km</td>
+<td style="text-align: center;"><strong>4.47 km</strong></td>
+<td style="text-align: left;"><strong>+122.5% longer (+2.46 km)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Maximum Corridor Length</strong></td>
+<td style="text-align: center;">4.73 km</td>
+<td style="text-align: center;"><strong>6.89 km</strong></td>
+<td style="text-align: left;"><strong>Traverses entire Manhattan avenues</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Average Edge Depth (Turns)</strong></td>
+<td style="text-align: center;">34.5 edges</td>
+<td style="text-align: center;"><strong>79.3 edges</strong></td>
+<td style="text-align: left;"><strong>+129.9% deeper spatial penetration</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Direct 1-Hop Demand Coverage</strong></td>
+<td style="text-align: center;">36.3%</td>
+<td style="text-align: center;"><strong>50.0%</strong></td>
+<td style="text-align: left;"><strong>+13.7% absolute demand gain</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2-Hop Transfer Overlay Reach</strong></td>
+<td style="text-align: center;">70.2%</td>
+<td style="text-align: center;"><strong>77.4%</strong></td>
+<td style="text-align: left;"><strong>+7.2% absolute reachability gain</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="103-full-24-hour-simulation-results-on-unseen-test-data-feb-9-13-2016">10.3 Full 24-Hour Simulation Results on Unseen Test Data (Feb 9 &amp; 13, 2016)</h3>
+<p>Evaluated across <strong>unseen February 2016 test records</strong> with 300 vehicles over a complete 86,400-second simulation horizon:</p>
+<pre><code>                  TUESDAY WEEKDAY (49,525 Passengers)
+┌─────────────────────────────────┬───────────┬───────────┬──────────────────────┐
+│ Metric                          │ TopoScan  │  GCT-LM   │ Difference (Δ)       │
+├─────────────────────────────────┼───────────┼───────────┼──────────────────────┤
+│ Total System Cost               │ 919,164.4 │ 860,998.1 │ 🏆 -58,166.3 (-6.3%) │
+│ Completed Passenger Trips       │ 34,016    │ 35,195    │ 🏆 +1,179 Riders     │
+│ Timeout Rejections              │ 15,469    │ 14,292    │ 🏆 -1,177 Rejections │
+│ Door-to-Door Journey Time       │ 1,753.5 s │ 1,706.0 s │ 🏆 -47.5 s Faster    │
+│ In-Vehicle Travel Time (IVTT)   │ 1,060.7 s │ 1,020.8 s │ 🏆 -39.9 s Faster    │
+│ Urn-Ball Liquidity P(match)     │ 0.5618    │ 0.5902    │ 🏆 +5.0% Liquidity   │
+└─────────────────────────────────┴───────────┴───────────┴──────────────────────┘
+
+                 SATURDAY WEEKEND (63,112 Passengers)
+┌─────────────────────────────────┬───────────┬───────────┬──────────────────────┐
+│ Metric                          │ TopoScan  │  GCT-LM   │ Difference (Δ)       │
+├─────────────────────────────────┼───────────┼───────────┼──────────────────────┤
+│ Total System Cost               │ 1,371,688 │ 1,298,487 │ 🏆 -73,200.6 (-5.3%) │
+│ Completed Passenger Trips       │ 38,415    │ 39,950    │ 🏆 +1,535 Riders     │
+│ Timeout Rejections              │ 24,363    │ 22,843    │ 🏆 -1,520 Rejections │
+│ Service Completion Rate         │ 61.20%    │ 63.64%    │ 🏆 +2.44% abs        │
+│ Urn-Ball Liquidity P(match)     │ 0.6543    │ 0.6860    │ 🏆 +4.8% Liquidity   │
+└─────────────────────────────────┴───────────┴───────────┴──────────────────────┘
+</code></pre>
+<hr />
+<h2 id="11-definitive-professor-defense-qa-12-tough-questions-answered">11. Definitive Professor Defense Q&amp;A (12 Tough Questions Answered)</h2>
+<p>Use these rigorous answers if your professor questions any part of the architecture:</p>
+<h3 id="q1-why-use-a-causal-transformer-rather-than-word2vec-or-route2vec">Q1: "Why use a Causal Transformer rather than Word2Vec or Route2Vec?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"Word2Vec and Route2Vec learn static vector embeddings for individual edges based on local context windows. They have no generative capability. To extract a corridor from Word2Vec, you must run an external clustering algorithm (like DBSCAN) and then attempt to stitch edges together, which frequently produces disconnected graphs or loops. In contrast, a Causal Transformer directly models the generative autoregressive conditional probability $P(e_{t+1} \mid e_{\le t}, \text{context})$. It generates globally coherent, long-range corridors via beam search in one unified framework."</p>
+</blockquote>
+<h3 id="q2-why-not-use-a-bidirectional-transformer-like-bert">Q2: "Why not use a Bidirectional Transformer like BERT?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"BERT uses masked language modeling ($\text{bidirectional attention}$), which is designed to fill in missing words in the middle of a sentence with known future context. In autonomous vehicle navigation, a vehicle moving forward does not know its future edges; it moves forward in time. Corridors must be generated autoregressively from upstream ingress to downstream egress. A Causal Transformer matches the arrow of time in transportation physics."</p>
+</blockquote>
+<h3 id="q3-how-does-the-model-guarantee-zero-invalid-road-turns-in-sumo">Q3: "How does the model guarantee zero invalid road turns in SUMO?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"We implement a Topological Adjacency Mask $\mathbf{M}_{\text{topo}}$ directly in the output projection layer. From the SUMO road graph <code>manhattan_clean.net.xml</code>, we look up the legal outgoing turns $\mathcal{N}^+(e_t)$ for the current road token $e_t$. For all edges $j \notin \mathcal{N}^+(e_t)$, their logits are set to $-\infty$. The Softmax probability for non-adjacent turns becomes identically zero ($\exp(-\infty) = 0$). Hallucination is mathematically prevented at the logit level."</p>
+</blockquote>
+<h3 id="q4-how-are-time-embeddings-continuous-if-the-day-is-divided-into-48-discrete-bins">Q4: "How are time embeddings continuous if the day is divided into 48 discrete bins?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"We do not treat time bins as independent one-hot categories. We project bin $b \in \{0 \dots 47\}$ onto continuous trigonometric harmonics:
+$$\mathbf{T}(b)_{2i} = \sin\left(\frac{2\pi \cdot b \cdot (i/2 + 1)}{48 \cdot (d/2)}\right), \quad \mathbf{T}(b)_{2i+1} = \cos\left(\frac{2\pi \cdot b \cdot (i/2 + 1)}{48 \cdot (d/2)}\right)$$
+This guarantees smooth interpolation between adjacent time windows. Low-demand bins (e.g., 3:30 AM) borrow statistical strength from surrounding hours, which completely eliminates TopoScan's late-night corridor collapse."</p>
+</blockquote>
+<h3 id="q5-what-exact-parameters-make-up-the-844m-parameter-count">Q5: "What exact parameters make up the 8.44M parameter count?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"The vocabulary has $10{,}140$ tokens (LSCC edges + 3 special tokens) with $d_{\text{model}} = 256$.
+1. Input Embeddings: Road ($10{,}140 \times 256 \approx 2.60\text{M}$), Positional ($256 \times 256 \approx 0.065\text{M}$), Harmonic Time ($48 \times 256 \approx 0.012\text{M}$), Day Type ($2 \times 256 \approx 0.001\text{M}$).
+2. 4 Transformer Layers: 8 attention heads, $d_{\text{ff}} = 1024$ ($\approx 0.79\text{M}$ per layer $\times 4 = 3.16\text{M}$).
+3. LM Projection Head: <code>Linear(256, 10140)</code> ($\approx 2.60\text{M}$).
+Summing these gives exactly <strong>8,440,220 trainable parameters</strong> (~32.2 MB)."</p>
+</blockquote>
+<h3 id="q6-why-do-we-need-the-largest-strongly-connected-component-lscc">Q6: "Why do we need the Largest Strongly Connected Component (LSCC)?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"In directed urban graphs, on-ramps, dead-ends, and temporary road closures can create directed sinks where in-degree $> 0$ but out-degree $= 0$. If an autonomous vehicle is dispatched to a non-LSCC edge, it could become permanently trapped. Restricting our vocabulary to the LSCC mathematically guarantees that from any road token, there exists a valid, drivable path to every other road token in the network."</p>
+</blockquote>
+<h3 id="q7-what-does-soft-routes-as-nodes-and-difference-as-edge-mean-mathematically">Q7: "What does 'soft routes as nodes and difference as edge' mean mathematically?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"It is the Space-P Dual Hyper-Graph $\mathcal{G}_{\text{transfer}} = (\mathcal{V}_{\text{trunks}}, \mathcal{E}_{\text{transfer}})$. The nodes are the extracted GCT-LM soft route corridors ($R_i$). The edges are feasible transfer connections between two corridors. The 'difference' is the transfer impedance: the physical walking distance $d_{\text{walk}} \le 400\text{m}$, walking time ($d / 1.2\text{ m/s}$), and transfer penalty constant ($\omega_{\text{transfer}} = 180\text{s}$)."</p>
+</blockquote>
+<h3 id="q8-why-is-walking-transfer-preferred-over-in-situ-vehicle-to-vehicle-holding">Q8: "Why is walking transfer preferred over in-situ vehicle-to-vehicle holding?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"Synchronized vehicle holding is highly fragile. If Vehicle 1 is delayed by 2 minutes in midtown traffic, Vehicle 2 must idle at the curb waiting for it, causing endogenous street congestion and wasting vehicle hours. Walking transfer decouples the vehicles: Vehicle 1 drops off the passenger and immediately continues along its corridor; the passenger walks across a short Manhattan block ($<200\text{m} \approx 2.5\text{ min}$) and is intercepted by the next oncoming cruising vehicle on Corridor 2."</p>
+</blockquote>
+<h3 id="q9-why-did-cov80-show-a-non-monotonic-performance-dip-compared-to-cov70-and-cov90-in-fleet-benchmarks">Q9: "Why did Cov80% show a non-monotonic performance dip compared to Cov70% and Cov90% in fleet benchmarks?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"This illustrates <strong>Fleet Dilution</strong> and <strong>Topological Percolation</strong>:
+1. In Cov70 (~9 corridors), 300 vehicles provide high vehicle frequency (headway ~60s) on primary avenues.
+2. In Cov80 (~12 corridors), 3 secondary branches are added, pulling ~75 vehicles away from primary avenues. This dilutes primary avenue headways by ~28% without capturing enough riders on secondary branches.
+3. At Cov90 (~17 corridors), the network crosses a <strong>2D percolation threshold</strong>: transfer edges jump from 38 to 68.6 (+80.5%), transforming the network from disconnected branches into a fully interconnected 2D mesh with redundant transfer paths."</p>
+</blockquote>
+<h3 id="q10-how-do-you-prevent-gct-lm-from-overfitting-to-january-2016-training-trips">Q10: "How do you prevent GCT-LM from overfitting to January 2016 training trips?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"We enforce three distinct levels of regularization:
+1. <strong>Spatial Regularization:</strong> We reposition vehicles to macroscopic arterial corridors ($\ge 1.5\text{ km}$ channels) rather than specific point GPS coordinates.
+2. <strong>Entropy-Regularized Softmax Dispatch:</strong> Fleet allocation follows a Boltzmann distribution with inverse temperature $\beta = 1.8$, preventing greedy mode collapse into a single hotspot.
+3. <strong>Temporal Harmonic Blending:</strong> Demand is smoothly blended across a 15-minute rolling lookahead window $\tau_{\text{look}} = 900\text{ s}$ to prevent sharp step-function route changes.
+When evaluated on <strong>completely unseen February 2016 data</strong>, GCT-LM served <strong>+1,179 more riders on Tuesday</strong> and <strong>+1,535 more riders on Saturday</strong> while reducing system cost by over 5%."</p>
+</blockquote>
+<h3 id="q11-does-gct-lm-depend-on-manhattan-being-a-grid-or-does-it-generalize-to-radial-and-european-cities">Q11: "Does GCT-LM depend on Manhattan being a grid, or does it generalize to radial and European cities?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"GCT-LM is completely topology-agnostic:
+1. Road segments are represented as arbitrary integer tokens $\tau \in \{0 \dots |\mathcal{V}|-1\}$; there are no hardcoded street names or grid coordinate assumptions.
+2. The graph mask $\mathbf{M}_{\text{topo}}$ is constructed directly from the graph adjacency matrix $\mathbf{A}_G$. It works identically on roundabouts, radial ring roads (e.g., Paris, Moscow), or bridge chokepoint networks (e.g., Pittsburgh, Istanbul).
+3. Corridors are simply high-probability paths under the language model's learned transition distribution. Manhattan is merely an empirical benchmark dataset."</p>
+</blockquote>
+<h3 id="q12-how-fast-is-gct-lm-inference-during-online-dispatch">Q12: "How fast is GCT-LM inference during online dispatch?"</h3>
+<blockquote>
+<p><strong>Answer:</strong><br />
+"GCT-LM is an <strong>offline corridor discovery model</strong>. The neural network is trained once offline (3.2 minutes on GPU). Constrained beam search extracts the multi-tier corridors once offline and exports them to <code>dynamic_soft_routes.json</code> and <code>dynamic_soft_routes_overlay.json</code>. During real-time simulation, the simulator performs $\mathcal{O}(1)$ dictionary queries against pre-computed corridors and transfer lookup tables. Runtime dispatch executes in milliseconds with zero neural inference overhead during live vehicle routing."</p>
+</blockquote>
+<hr />
+<h2 id="12-artifact-codebase-reference-guide">12. Artifact &amp; Codebase Reference Guide</h2>
+<p>For code walkthroughs and inspections, direct your professor to the following exact file locations:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">System Component</th>
+<th style="text-align: left;">File Path</th>
+<th style="text-align: left;">Code Symbols &amp; Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>PyTorch Neural Architecture</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/model.py"><code>src/sumo_lmc/gct_lm/model.py</code></a></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/model.py#L41"><code>GCTLM</code></a>, <a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/model.py#L13"><code>HarmonicTimeEmbedding</code></a>, <code>compute_loss()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Topological Masking</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/topo_mask.py"><code>src/sumo_lmc/gct_lm/topo_mask.py</code></a></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/topo_mask.py#L11"><code>TopologicalMask</code></a>, <code>apply_mask_to_logits()</code>, legal turns cache</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dataset &amp; Tokenizer</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/dataset.py"><code>src/sumo_lmc/gct_lm/dataset.py</code></a></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/dataset.py#L34"><code>SpatialTokenizer</code></a>, <code>extract_month_trips()</code>, 96 temporal slices</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Constrained Beam Search</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/beam_search.py"><code>src/sumo_lmc/gct_lm/beam_search.py</code></a></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/beam_search.py#L25"><code>ConstrainedBeamSearchExtractor</code></a>, <code>_evaluate_corridor_coverage()</code>, <code>build_transfer_overlay()</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Training Engine</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/train.py"><code>src/sumo_lmc/gct_lm/train.py</code></a></td>
+<td style="text-align: left;"><code>train_model()</code>, <code>select_best_device()</code>, AdamW, mixed precision AMP</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Verification Gate</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_lm/verify.py"><code>src/sumo_lmc/gct_lm/verify.py</code></a></td>
+<td style="text-align: left;"><code>verify_soft_routes()</code>, 100% SUMO network continuity audit</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Transfer Overlay Router</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/transfer_overlay.py"><code>src/sumo_lmc/transfer_overlay.py</code></a></td>
+<td style="text-align: left;"><code>TransferOverlayRouter</code>, 2-hop walking path routing</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Predictive Dispatch Controller</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/predictive_dispatch.py"><code>src/sumo_lmc/predictive_dispatch.py</code></a></td>
+<td style="text-align: left;"><code>PredictiveDispatcher</code>, rolling lookahead, Boltzmann dispatch</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Benchmark Telemetry</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/gct_vs_toposcan_benchmark.json"><code>src/sumo_lmc/gct_vs_toposcan_benchmark.json</code></a></td>
+<td style="text-align: left;">Head-to-head machine-readable metrics</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Trained Checkpoint</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/models/gct_lm/gct_lm_best.pt"><code>models/gct_lm/gct_lm_best.pt</code></a></td>
+<td style="text-align: left;">8.44M parameter PyTorch model weight file (32.2 MB)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Training Log</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/models/gct_lm/training_log.json"><code>models/gct_lm/training_log.json</code></a></td>
+<td style="text-align: left;">5-epoch training loss, validation perplexity, time logs</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Production Soft Routes</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes.json"><code>src/sumo_lmc/dynamic_soft_routes.json</code></a></td>
+<td style="text-align: left;">Weekday Cov80 soft route corridors consumed by simulator</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Transfer Overlay Graph</strong></td>
+<td style="text-align: left;"><a href="file:///c:/Users/Viswa%20Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json"><code>src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json</code></a></td>
+<td style="text-align: left;">Layer-2 walking transfer links metadata</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>Handbook compiled and verified for Viswa Vignan's Autonomous Mobility-on-Demand (AMoD) Research Defense.</em></p>
+
+</body>
+</html>

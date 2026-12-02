@@ -5,12 +5,17 @@ venv/
 .venv/
 .env
 
-# Logs and simulation traces
+# Logs and simulation traces (large traces & root logs are packaged in GitHub Releases)
 *.log
+!experiments/eval_*/**/*.log
+!experiments/tools/*.log
 *simulation_logs*.txt
 simulation_logs_*.txt
 *.xml
 !configs/*.xml
+
+# Compressed GitHub Release staging/download cache (restored via scripts/restore_simulation_artifacts.py)
+release_archives/
 
 # Large simulation states and generated large JSONs (>50MB)
 *simulation_state*.json

@@ -44,6 +44,7 @@ import sumolib
 
 if "SUMO_HOME" in os.environ:
     sys.path.append(os.path.join(os.environ["SUMO_HOME"], "tools"))
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../src")))
 
 USE_GUI = False
 
@@ -56,6 +57,8 @@ else:
 STATE_FILE = "../data/simulation_state.json"
 NET_FILE = "../configs/manhattan_clean.net.xml"
 _dynamic_soft_routes = {}
+_dynamic_transfer_overlay = {}
+_predictive_dispatcher = None
 _FALLBACK_SAFE_EDGE = None   # Populated at init from _far_edge_candidates; replaces hardcoded edge IDs
 
 # ── Virtual / Logical Passenger Model Toggle ─────────────────────────────────
@@ -1396,6 +1399,40 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             except Exception:
                 pass
 
+        if not matched_any and _dynamic_transfer_overlay:
+            # Query Transfer Overlay for 2-hop cross-softroute transfer
+            bin_overlay = _dynamic_transfer_overlay.get(current_bin, {})
+            transfer_edges = bin_overlay.get("transfer_edges", [])
+            cand_origins = [tidx for tidx, (ax, ay) in _trunk_access_coords.items()
+                            if (px - ax) ** 2 + (py - ay) ** 2 <= catchment_sq]
+            cand_dests = [tidx for tidx, (egx, egy) in _trunk_egress_coords.items()
+                          if (dx - egx) ** 2 + (dy - egy) ** 2 <= catchment_sq]
+            
+            best_transfer = None
+            min_walk = float("inf")
+            for t_orig in cand_origins:
+                for t_dest in cand_dests:
+                    if t_orig == t_dest:
+                        continue
+                    for t_edge in transfer_edges:
+                        if t_edge["from_trunk"] == t_orig and t_edge["to_trunk"] == t_dest:
+                            if t_edge["walk_distance_m"] < min_walk:
+                                min_walk = t_edge["walk_distance_m"]
+                                best_transfer = (t_orig, t_dest, t_edge)
+                                
+            if best_transfer is not None:
+                t_orig, t_dest, t_edge = best_transfer
+                trunk_passengers.setdefault(t_orig, []).append(p)
+                p.raw["transfer_plan"] = {
+                    "hop1_trunk": t_orig,
+                    "hop2_trunk": t_dest,
+                    "transfer_egress": t_edge["from_edge"],
+                    "transfer_access": t_edge["to_edge"],
+                    "walk_distance_m": t_edge["walk_distance_m"],
+                    "walk_time_s": t_edge["walk_time_s"]
+                }
+                matched_any = True
+
         if not matched_any:
             fallback_passengers.append(p)
 
@@ -2484,7 +2521,8 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                          live_vids_set: Optional[Set[str]] = None,
                          idle_grid: Optional[Dict[Tuple[int,int], int]] = None):
     if getattr(veh, 'is_virtually_parked', False):
-        return
+        if veh.assigned_passengers or veh.onboard_passengers or getattr(veh, 'park_waiting_pids', None):
+            return
     if live_vids_set is not None:
         if veh.vid not in live_vids_set:
             return
@@ -2555,6 +2593,12 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                       f"{len(pending_dropoffs)} dropoffs")
 
             else:
+                # ── Re-Virtual Parking Invariant ──────────────────────────────────
+                # If vehicle was executing an anticipatory patrol and finished without riders:
+                if _predictive_dispatcher is not None and getattr(veh, 'is_anticipatory_patrol', False):
+                    if _predictive_dispatcher.handle_patrol_arrival(veh, current_edge, sim_time, traci):
+                        return
+
                 # ── Congruent Density-Based Parking & Rebalancing ─────────────────
                 # Core value: Maintain vehicle density congruent to request density (soft routes)
                 # without excessive deadheading.
@@ -2595,6 +2639,7 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     # and prevent gridlock, while keeping it in the python dispatcher.
                     veh.is_virtually_parked = True
                     veh.park_edge = current_edge
+                    veh.park_timestamp = sim_time
                     try: traci.vehicle.remove(veh.vid)
                     except Exception: pass
                     veh.immortality_until = sim_time + 10.0
@@ -2603,9 +2648,7 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     return
 
                 # Area is over-saturated (or we are stuck in a dead zone).
-                # V3: Disperse vehicle using Market Disequilibrium Index (Ω).
-                # Instead of random trunk choice, send to the MOST STRESSED trunk
-                # (highest Ω), achieving Wardrop User Equilibrium.
+                # Disperse vehicle using Market Disequilibrium Index (Ω) + Upstream Ingress Targeting.
                 new_route = None
                 if active_trunks:
                     best_trunk_idx = None
@@ -2622,7 +2665,10 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     
                     if best_trunk_idx is not None and best_omega > -0.5:
                         trunk = active_trunks[best_trunk_idx]
-                        target_edge = random.choice(trunk)
+                        ingress_depth = max(2, len(trunk) // 4)
+                        target_edge = random.choice(trunk[:ingress_depth])
+                        terminus_edge = trunk[-1]
+                        waypoints = [target_edge] if target_edge == terminus_edge else [target_edge, terminus_edge]
                         if target_edge != current_edge:
                             try:
                                 if getattr(veh, 'is_virtually_parked', False):
@@ -2632,7 +2678,11 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                                         traci.route.add(r_id, [veh.park_edge])
                                         traci.vehicle.add(veh.vid, r_id, depart="now", departPos="free", departSpeed="max", departLane="best")
                                     except Exception: pass
-                                set_vehicle_route(veh.vid, [target_edge], is_patrol=True)
+                                set_vehicle_route(veh.vid, waypoints, is_patrol=True)
+                                new_route = list(traci.vehicle.getRoute(veh.vid))
+                                veh.is_parked = False # Reset parking state
+                            except Exception:
+                                pass
                                 new_route = list(traci.vehicle.getRoute(veh.vid))
                                 veh.is_parked = False # Reset parking state
                             except Exception:
@@ -3196,13 +3246,46 @@ def main():
             
     print(f"  [INIT] Identified {len(_high_demand_edges)} high-demand rebalancing edges.")
 
-    global _dynamic_soft_routes
+    global _dynamic_soft_routes, _dynamic_transfer_overlay
+    routes_path = "../src/sumo_lmc/dynamic_soft_routes.json"
+    if not os.path.exists(routes_path):
+        routes_path = "src/sumo_lmc/dynamic_soft_routes.json"
     try:
-        with open("../src/sumo_lmc/dynamic_soft_routes.json", "r") as f:
+        with open(routes_path, "r") as f:
             _dynamic_soft_routes = json.load(f)
         print(f"  [INIT] Loaded dynamic soft routes for {len(_dynamic_soft_routes)} time bins.")
     except Exception as e:
-        log_detail(f"  [WARN] Could not load ../src/sumo_lmc/dynamic_soft_routes.json: {e}")
+        log_detail(f"  [WARN] Could not load dynamic soft routes: {e}")
+
+    overlay_path = "../src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json"
+    if not os.path.exists(overlay_path):
+        overlay_path = "src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json"
+    try:
+        with open(overlay_path, "r") as f:
+            _dynamic_transfer_overlay = json.load(f)
+        print(f"  [INIT] Loaded dynamic transfer overlay for {len(_dynamic_transfer_overlay)} time bins.")
+    except Exception as e:
+        log_detail(f"  [WARN] Could not load transfer overlay: {e}")
+
+    # Initialize Generalisable Predictive Dispatcher
+    global _predictive_dispatcher
+    _predictive_dispatcher = None
+    try:
+        from sumo_lmc.predictive_dispatch import PredictiveDispatcher, get_or_create_demand_priors
+        demand_priors = get_or_create_demand_priors(net, _dynamic_soft_routes, is_weekend=False)
+        _predictive_dispatcher = PredictiveDispatcher(
+            net=net,
+            routes_dict=_dynamic_soft_routes,
+            demand_priors_dict=demand_priors,
+            beta=1.8,
+            lookahead_s=900.0,
+            reserve_ratio=0.70,
+            max_mobilize_ratio=0.30,
+            min_park_duration_s=180.0
+        )
+        print(f"  [INIT] Initialized PredictiveDispatcher (lookahead=900s, beta=1.8, reserve=70%).")
+    except Exception as e:
+        log_detail(f"  [WARN] Could not initialize PredictiveDispatcher: {e}")
 
 
     print("\n  [INIT] Finding far-edge candidates for route stitching...")
@@ -3555,6 +3638,20 @@ def main():
         for vid, veh in vehicles.items():
             maybe_extend_vehicle(net, real_edges, veh, current_time, passengers_by_id,
                                  live_vids_set=live_vids_now, idle_grid=idle_grid)
+
+        # ----- Predictive Anticipatory Dispatch -----
+        if _predictive_dispatcher is not None:
+            n_disp = _predictive_dispatcher.evaluate_anticipatory_dispatch(
+                sim_time=current_time,
+                vehicles=vehicles,
+                passengers_by_id=passengers_by_id,
+                idle_grid=idle_grid,
+                traci_module=traci,
+                set_vehicle_route_fn=set_vehicle_route,
+                step_interval_s=60.0
+            )
+            if n_disp > 0:
+                log_detail(f"  [PRED-DISP] t={current_time:.0f}s: Dispatched {n_disp} vehicles to anticipatory corridors.")
 
         _t3 = _time.time()
         print(f"  [TIMING] immortality: {_t3-_t2:.1f}s", flush=True)

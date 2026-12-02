@@ -1,0 +1,39 @@
+********************************************************************************
+  🚀 MASTER END-TO-END AMoD EVALUATION PIPELINE
+  Start Time: 2026-11-12 23:57:16
+  Physical Cores: 12 Zen 5 Cores | Concurrency: Up to 12 Workers
+  Master Log: C:\Users\Viswa Vignan\Documents\RideSharing\experiments\tools\master_pipeline.log
+********************************************************************************
+
+================================================================================
+  ▶ STARTING: Phase 1: 10% Demand k=4 Matrix (12 Scenarios, 12 Concurrent Workers)
+  Command: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -u C:\Users\Viswa Vignan\Documents\RideSharing\experiments/eval_subset_and_coverage\run_matrix_24.py --parallel 12 --k 4
+================================================================================
+********************************************************************************
+  🚀 MASTER END-TO-END AMoD EVALUATION PIPELINE
+  Start Time: 2026-11-13 19:04:31
+  Physical Cores: 12 Zen 5 Cores | Concurrency: Up to 12 Workers
+  Master Log: C:\Users\Viswa Vignan\Documents\RideSharing\experiments\tools\master_pipeline.log
+********************************************************************************
+
+================================================================================
+  ▶ STARTING: Phase 1: 10% Demand k=4 Matrix (12 Scenarios, 12 Concurrent Workers)
+  Command: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -u C:\Users\Viswa Vignan\Documents\RideSharing\experiments/eval_subset_and_coverage\run_matrix_24.py --parallel 12 --k 4
+================================================================================
+
+[✔ FINISHED] Phase 1: 10% Demand k=4 Matrix (12 Scenarios, 12 Concurrent Workers) in 945.5 minutes (exit code: 0)
+[+] Recompiled SUBSET_AND_COVERAGE_COMPARISON.md
+
+================================================================================
+  ▶ STARTING: Phase 2: 100% Demand Fleet 4,000 Matrix (11 Scenarios, 11 Concurrent Workers)
+  Command: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -u C:\Users\Viswa Vignan\Documents\RideSharing\experiments/eval_100pct_fleet4000\run_matrix_100pct.py --parallel 11
+================================================================================
+
+[✔ FINISHED] Phase 2: 100% Demand Fleet 4,000 Matrix (11 Scenarios, 11 Concurrent Workers) in 8563.5 minutes (exit code: 0)
+[+] Recompiled FLEET4000_100PCT_COMPARISON.md
+[+] Updated master SIMULATIONS_PAST_4_DAYS.md
+
+********************************************************************************
+  🏁 ALL SIMULATIONS COMPLETED SUCCESSFULLY in 158.48 hours!
+  End Time: 2026-11-20 09:33:28
+********************************************************************************

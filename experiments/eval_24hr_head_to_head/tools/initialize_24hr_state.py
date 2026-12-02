@@ -291,8 +291,10 @@ def main():
     
     vehicles = generate_fleet(net, node_coords, scc_nodes, adj_drive)
     
-    # 1. Tuesday State
-    tues_csv = os.path.join(DATA_DIR, "filtered_trips_tuesday_2016-01-12.csv")
+    # 1. Tuesday State (Unseen February 9, 2016)
+    tues_csv = os.path.join(DATA_DIR, "filtered_trips_tuesday_2016-02-09.csv")
+    if not os.path.exists(tues_csv):
+        tues_csv = os.path.join(DATA_DIR, "filtered_trips_tuesday_2016-01-12.csv")
     tues_passengers = process_day("Tuesday", tues_csv, net, node_coords, adj_walk, adj_drive, scc_nodes, kd_tree, kd_nodes)
     tues_state = {
         "simulation_parameters": SIM_PARAMS,
@@ -304,11 +306,25 @@ def main():
         json.dump(tues_state, f)
     print(f"Saved: {tues_json} ({os.path.getsize(tues_json)/(1024**2):.1f} MB)")
     
+    # Also save directly into experiment directory for immediate seamless execution
+    tues_exp_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../tuesday/simulation_state_tuesday.json"))
+    with open(tues_exp_json, "w") as f:
+        json.dump(tues_state, f)
+    tues_nlp_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../tuesday/nlp_gct_lm/simulation_state_nlp.json"))
+    with open(tues_nlp_json, "w") as f:
+        json.dump(tues_state, f)
+    tues_topo_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../tuesday/toposcan/simulation_state_toposcan.json"))
+    with open(tues_topo_json, "w") as f:
+        json.dump(tues_state, f)
+    print(f"Copied to Tuesday experiment dirs: {tues_exp_json}, {tues_nlp_json}, {tues_topo_json}")
+
     # Free memory
     del tues_passengers, tues_state
     
-    # 2. Saturday State
-    sat_csv = os.path.join(DATA_DIR, "filtered_trips_saturday_2016-01-16.csv")
+    # 2. Saturday State (Unseen February 13, 2016)
+    sat_csv = os.path.join(DATA_DIR, "filtered_trips_saturday_2016-02-13.csv")
+    if not os.path.exists(sat_csv):
+        sat_csv = os.path.join(DATA_DIR, "filtered_trips_saturday_2016-01-16.csv")
     sat_passengers = process_day("Saturday", sat_csv, net, node_coords, adj_walk, adj_drive, scc_nodes, kd_tree, kd_nodes)
     sat_state = {
         "simulation_parameters": SIM_PARAMS,
@@ -319,6 +335,18 @@ def main():
     with open(sat_json, "w") as f:
         json.dump(sat_state, f)
     print(f"Saved: {sat_json} ({os.path.getsize(sat_json)/(1024**2):.1f} MB)")
+
+    # Also save directly into experiment directory for immediate seamless execution
+    sat_exp_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../saturday/simulation_state_saturday.json"))
+    with open(sat_exp_json, "w") as f:
+        json.dump(sat_state, f)
+    sat_nlp_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../saturday/nlp_gct_lm/simulation_state_nlp.json"))
+    with open(sat_nlp_json, "w") as f:
+        json.dump(sat_state, f)
+    sat_topo_json = os.path.abspath(os.path.join(SCRIPT_DIR, "../saturday/toposcan/simulation_state_toposcan.json"))
+    with open(sat_topo_json, "w") as f:
+        json.dump(sat_state, f)
+    print(f"Copied to Saturday experiment dirs: {sat_exp_json}, {sat_nlp_json}, {sat_topo_json}")
 
     print("\nAll 24-hour state files successfully initialized!")
 

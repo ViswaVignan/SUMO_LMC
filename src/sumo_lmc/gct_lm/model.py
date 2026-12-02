@@ -1,7 +1,8 @@
 """
 model.py - Graph-Constrained Trajectory Language Model (GCT-LM) Architecture
-PyTorch implementation of the Causal Transformer with multi-modal embeddings
-(Edge ID + Harmonic Time Bin + Positional) and topological projection constraints.
+PyTorch implementation of the Causal Transformer with multi-modal embeddings:
+(Edge ID + Harmonic Time Bin + Positional + Day Type [Weekday/Weekend])
+and topological projection constraints.
 """
 
 import math
@@ -41,6 +42,8 @@ class GCTLM(nn.Module):
     """
     Graph-Constrained Trajectory Language Model
     Autoregressive causal transformer for urban arterial corridor generation.
+    Supports multi-modal conditioning on road segment, sequence position,
+    continuous harmonic time-of-day (48 bins), and day-type (weekday vs weekend).
     """
     def __init__(
         self,
@@ -49,8 +52,9 @@ class GCTLM(nn.Module):
         n_heads: int = 8,
         n_layers: int = 4,
         d_ff: int = 1024,
-        max_len: int = 128,
+        max_len: int = 256,
         num_time_bins: int = 48,
+        num_day_types: int = 2,
         dropout: float = 0.1,
         pad_token: int = 0
     ):
@@ -64,6 +68,7 @@ class GCTLM(nn.Module):
         self.edge_embed = nn.Embedding(vocab_size, d_model, padding_idx=pad_token)
         self.pos_embed = nn.Embedding(max_len, d_model)
         self.time_embed = HarmonicTimeEmbedding(num_bins=num_time_bins, d_model=d_model)
+        self.day_embed = nn.Embedding(num_day_types, d_model)  # 0 = Weekday, 1 = Weekend
         
         self.embed_norm = nn.LayerNorm(d_model)
         self.dropout = nn.Dropout(dropout)
@@ -84,23 +89,28 @@ class GCTLM(nn.Module):
         # 3. Output Projection Head
         self.lm_head = nn.Linear(d_model, vocab_size, bias=True)
 
-    def forward(self, input_ids, time_bins):
+    def forward(self, input_ids, time_bins, day_types=None):
         """
         input_ids: [B, L] token sequences
         time_bins: [B] time-of-day bin indices (0..47)
+        day_types: [B] day-type indices (0 = Weekday, 1 = Weekend). Defaults to 0.
         """
         B, L = input_ids.shape
         device = input_ids.device
         
+        if day_types is None:
+            day_types = torch.zeros_like(time_bins)
+            
         # Positions [0..L-1]
         positions = torch.arange(0, L, device=device).unsqueeze(0).expand(B, L)
         
-        # Multi-modal additive fusion: h = E_edge + E_time + E_pos
+        # Multi-modal additive fusion: h = E_edge + E_pos + E_time + E_day
         e_edge = self.edge_embed(input_ids)               # [B, L, d]
         e_pos = self.pos_embed(positions)                 # [B, L, d]
         e_time = self.time_embed(time_bins).unsqueeze(1)  # [B, 1, d]
+        e_day = self.day_embed(day_types).unsqueeze(1)    # [B, 1, d]
         
-        h = self.embed_norm(e_edge + e_pos + e_time)
+        h = self.embed_norm(e_edge + e_pos + e_time + e_day)
         h = self.dropout(h)
         
         # Causal mask: upper triangular = -inf
@@ -116,11 +126,11 @@ class GCTLM(nn.Module):
         logits = self.lm_head(hidden)
         return logits
 
-    def compute_loss(self, input_ids, time_bins):
+    def compute_loss(self, input_ids, time_bins, day_types=None):
         """
         Computes Next-Token Prediction cross-entropy loss.
         """
-        logits = self(input_ids, time_bins)  # [B, L, V]
+        logits = self(input_ids, time_bins, day_types)  # [B, L, V]
         
         # Shift inputs and targets: predict token t+1 from t
         shift_logits = logits[:, :-1, :].contiguous().view(-1, self.vocab_size)

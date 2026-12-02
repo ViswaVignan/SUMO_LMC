@@ -57,15 +57,20 @@ import argparse
 _parser = argparse.ArgumentParser(description="24-Hour Last Mile Simulation Engine")
 _parser.add_argument("--state-file", default=None, help="Path to simulation_state.json")
 _parser.add_argument("--soft-routes-file", default=None, help="Path to dynamic_soft_routes.json")
+_parser.add_argument("--overlay-file", default=None, help="Path to dynamic_soft_routes_overlay.json")
 _parser.add_argument("--results-dir", default=None, help="Directory to save results")
 _parser.add_argument("--prefix", default="nlp", help="Model prefix (nlp or toposcan)")
 _parser.add_argument("--day", default="Tuesday", help="Day name (Tuesday or Saturday)")
 _parser.add_argument("--horizon", type=int, default=None, help="Override simulation horizon (s)")
-_parser.add_argument("--fleet-size", type=int, default=None, help="Override fleet size (e.g. 300 for 10% capacity)")
+_parser.add_argument("--fleet-size", type=int, default=None, help="Override fleet size (e.g. 300 for 10 percent capacity)")
+_parser.add_argument("--dispatch-mode", default="boltzmann", choices=["boltzmann", "greedy_first"], help="Dispatch strategy: boltzmann or greedy_first")
+_parser.add_argument("--no-predictive-dispatch", action="store_true", help="Disable predictive dispatch (pure reactive ablation)")
+_parser.add_argument("--max-subset-size", type=int, default=2, choices=[1, 2, 3, 4], help="Maximum pooling subset size k (default: 2)")
 _args, _ = _parser.parse_known_args()
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "../../.."))
+sys.path.append(os.path.join(PROJECT_ROOT, "src"))
 
 MODEL_PREFIX = _args.prefix
 DAY_NAME = _args.day
@@ -80,6 +85,8 @@ RESULTS_DIR = os.path.abspath(_args.results_dir) if _args.results_dir else os.pa
 os.makedirs(RESULTS_DIR, exist_ok=True)
 
 _dynamic_soft_routes = {}
+_dynamic_transfer_overlay = {}
+_predictive_dispatcher = None
 _FALLBACK_SAFE_EDGE = None   # Populated at init from _far_edge_candidates; replaces hardcoded edge IDs
 
 # ── Virtual / Logical Passenger Model Toggle ─────────────────────────────────
@@ -201,7 +208,8 @@ RANDOM_SEED = 42
 #   k=4, choices=3  →  3^8 * 24 = 157,464 nodes per subset  ✗  hangs
 N_SUBSETS_DEFAULT      = 100     # enough diversity without blowing up
 MAX_STOP_CHOICES_PER_TYPE = 2   # 2 pickup + 2 dropoff choices per passenger
-MAX_EXACT_SUBSET_SIZE  = 4     # groups of up to 4 to maximize fleet efficiency and capacity
+MAX_EXACT_SUBSET_SIZE  = _args.max_subset_size if hasattr(_args, "max_subset_size") and _args.max_subset_size is not None else 2
+print(f"[CONFIG] Engine MAX_EXACT_SUBSET_SIZE set to: {MAX_EXACT_SUBSET_SIZE}")
 
 random.seed(RANDOM_SEED)
 
@@ -1415,11 +1423,48 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                 if matched_trunks:
                     for tidx in matched_trunks:
                         trunk_passengers.setdefault(tidx, []).append(p)
+                    p.raw["routing_mode"] = "direct"
                     matched_any = True
             except Exception:
                 pass
 
+        if not matched_any and _dynamic_transfer_overlay:
+            # Query Transfer Overlay for 2-hop cross-softroute transfer
+            bin_overlay = _dynamic_transfer_overlay.get(current_bin, {})
+            transfer_edges = bin_overlay.get("transfer_edges", [])
+            cand_origins = [tidx for tidx, (ax, ay) in _trunk_access_coords.items()
+                            if (px - ax) ** 2 + (py - ay) ** 2 <= catchment_sq]
+            cand_dests = [tidx for tidx, (egx, egy) in _trunk_egress_coords.items()
+                          if (dx - egx) ** 2 + (dy - egy) ** 2 <= catchment_sq]
+            
+            best_transfer = None
+            min_walk = float("inf")
+            for t_orig in cand_origins:
+                for t_dest in cand_dests:
+                    if t_orig == t_dest:
+                        continue
+                    for t_edge in transfer_edges:
+                        if t_edge["from_trunk"] == t_orig and t_edge["to_trunk"] == t_dest:
+                            if t_edge["walk_distance_m"] < min_walk:
+                                min_walk = t_edge["walk_distance_m"]
+                                best_transfer = (t_orig, t_dest, t_edge)
+                                
+            if best_transfer is not None:
+                t_orig, t_dest, t_edge = best_transfer
+                trunk_passengers.setdefault(t_orig, []).append(p)
+                p.raw["transfer_plan"] = {
+                    "hop1_trunk": t_orig,
+                    "hop2_trunk": t_dest,
+                    "transfer_egress": t_edge.get("from_edge", ""),
+                    "transfer_access": t_edge.get("to_edge", ""),
+                    "walk_distance_m": t_edge.get("walk_distance_m", 0.0),
+                    "walk_time_s": t_edge.get("walk_time_s", 0.0)
+                }
+                p.raw["routing_mode"] = "transfer_1hop"
+                matched_any = True
+
         if not matched_any:
+            p.raw["routing_mode"] = "fallback"
             fallback_passengers.append(p)
 
     # Demand: count passengers per trunk (from catchment-based triage)
@@ -1519,9 +1564,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
             cand_list.sort(key=_sort_key)
 
-            search_capacity = remaining_cap
-            if not veh.assigned_passengers and not veh.onboard_passengers:
-                search_capacity = min(2, remaining_cap)
+            search_capacity = min(MAX_EXACT_SUBSET_SIZE, remaining_cap)
 
             top_n = max(1, 6 * search_capacity)
             candidate_pool = [cp for _, cp in cand_list[:top_n]]
@@ -2507,7 +2550,8 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                          live_vids_set: Optional[Set[str]] = None,
                          idle_grid: Optional[Dict[Tuple[int,int], int]] = None):
     if getattr(veh, 'is_virtually_parked', False):
-        return
+        if veh.assigned_passengers or veh.onboard_passengers or getattr(veh, 'park_waiting_pids', None):
+            return
     if live_vids_set is not None:
         if veh.vid not in live_vids_set:
             return
@@ -2578,6 +2622,12 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                       f"{len(pending_dropoffs)} dropoffs")
 
             else:
+                # ── Re-Virtual Parking Invariant ──────────────────────────────────
+                # If vehicle was executing an anticipatory patrol and finished without riders:
+                if _predictive_dispatcher is not None and getattr(veh, 'is_anticipatory_patrol', False):
+                    if _predictive_dispatcher.handle_patrol_arrival(veh, current_edge, sim_time, traci):
+                        return
+
                 # ── Congruent Density-Based Parking & Rebalancing ─────────────────
                 # Core value: Maintain vehicle density congruent to request density (soft routes)
                 # without excessive deadheading.
@@ -2618,6 +2668,7 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     # and prevent gridlock, while keeping it in the python dispatcher.
                     veh.is_virtually_parked = True
                     veh.park_edge = current_edge
+                    veh.park_timestamp = sim_time
                     try: traci.vehicle.remove(veh.vid)
                     except Exception: pass
                     veh.immortality_until = sim_time + 10.0
@@ -2626,9 +2677,7 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     return
 
                 # Area is over-saturated (or we are stuck in a dead zone).
-                # V3: Disperse vehicle using Market Disequilibrium Index (Ω).
-                # Instead of random trunk choice, send to the MOST STRESSED trunk
-                # (highest Ω), achieving Wardrop User Equilibrium.
+                # Disperse vehicle using Market Disequilibrium Index (Ω) + Upstream Ingress Targeting.
                 new_route = None
                 if active_trunks:
                     best_trunk_idx = None
@@ -2645,7 +2694,10 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                     
                     if best_trunk_idx is not None and best_omega > -0.5:
                         trunk = active_trunks[best_trunk_idx]
-                        target_edge = random.choice(trunk)
+                        ingress_depth = max(2, len(trunk) // 4)
+                        target_edge = random.choice(trunk[:ingress_depth])
+                        terminus_edge = trunk[-1]
+                        waypoints = [target_edge] if target_edge == terminus_edge else [target_edge, terminus_edge]
                         if target_edge != current_edge:
                             try:
                                 if getattr(veh, 'is_virtually_parked', False):
@@ -2655,7 +2707,11 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
                                         traci.route.add(r_id, [veh.park_edge])
                                         traci.vehicle.add(veh.vid, r_id, depart="now", departPos="free", departSpeed="max", departLane="best")
                                     except Exception: pass
-                                set_vehicle_route(veh.vid, [target_edge], is_patrol=True)
+                                set_vehicle_route(veh.vid, waypoints, is_patrol=True)
+                                new_route = list(traci.vehicle.getRoute(veh.vid))
+                                veh.is_parked = False # Reset parking state
+                            except Exception:
+                                pass
                                 new_route = list(traci.vehicle.getRoute(veh.vid))
                                 veh.is_parked = False # Reset parking state
                             except Exception:
@@ -3002,6 +3058,7 @@ class TimeBinMetricsTracker:
         self.headers = [
             "bin_idx", "time_slot", "day", "model",
             "requested_pax", "assigned_pax", "boarded_pax", "completed_pax",
+            "direct_completed", "transfer_1hop_completed", "fallback_completed",
             "rejected_pax", "evacuated_pax", "service_rate_pct", "rejection_rate_pct",
             "mean_pickup_wait_s", "median_pickup_wait_s", "p95_pickup_wait_s",
             "mean_assign_latency_s", "mean_in_veh_time_s", "mean_walk_dist_m",
@@ -3023,6 +3080,7 @@ class TimeBinMetricsTracker:
             "bin_idx": bin_idx,
             "time_slot": slot_str,
             "req_count": 0, "assn_count": 0, "board_count": 0, "drop_count": 0,
+            "direct_count": 0, "transfer_count": 0, "fallback_count": 0,
             "rej_count": 0, "evac_count": 0,
             "waits": [], "trips": [], "latencies": [], "walks": [], "detours": [],
             "fleet_steps": {"serve": 0, "disp": 0, "patrol": 0, "park": 0},
@@ -3057,9 +3115,17 @@ class TimeBinMetricsTracker:
 
         for pid in step_dropped:
             p = passengers_by_id.get(pid)
-            if p and p.t_boarded is not None:
-                t_deb = p.t_deboarded if p.t_deboarded is not None else current_time
-                acc["trips"].append(t_deb - p.t_boarded)
+            if p:
+                mode = p.raw.get("routing_mode", "direct")
+                if mode == "direct":
+                    acc["direct_count"] += 1
+                elif mode == "transfer_1hop":
+                    acc["transfer_count"] += 1
+                elif mode == "fallback":
+                    acc["fallback_count"] += 1
+                if p.t_boarded is not None:
+                    t_deb = p.t_deboarded if p.t_deboarded is not None else current_time
+                    acc["trips"].append(t_deb - p.t_boarded)
 
         for vid, best in assignments:
             for p in best.get("subset", []):
@@ -3149,6 +3215,9 @@ class TimeBinMetricsTracker:
             "assigned_pax": acc["assn_count"],
             "boarded_pax": acc["board_count"],
             "completed_pax": comp,
+            "direct_completed": acc["direct_count"],
+            "transfer_1hop_completed": acc["transfer_count"],
+            "fallback_completed": acc["fallback_count"],
             "rejected_pax": rej,
             "evacuated_pax": acc["evac_count"],
             "service_rate_pct": svc_rate,
@@ -3341,6 +3410,18 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats):
             for r, count in reasons.items():
                 f.write(f"    - {r}: {count}\n")
                 
+        # Hop / Routing Mode Breakdown for completed passengers
+        n_direct = sum(1 for p in passengers if p.completed and p.raw.get("routing_mode") == "direct")
+        n_transfer = sum(1 for p in passengers if p.completed and p.raw.get("routing_mode") == "transfer_1hop")
+        n_fallback = sum(1 for p in passengers if p.completed and p.raw.get("routing_mode") == "fallback")
+        n_other = max(0, completed - (n_direct + n_transfer + n_fallback))
+        f.write(f"- Routing Mode & Hop Breakdown (Completed):\n")
+        f.write(f"  - Direct Single-Trunk (0 Transfers): {n_direct} ({n_direct / max(1, completed) * 100:.1f}%)\n")
+        f.write(f"  - Overlay Transfer (1 Transfer): {n_transfer} ({n_transfer / max(1, completed) * 100:.1f}%)\n")
+        f.write(f"  - Fallback / Off-Corridor: {n_fallback} ({n_fallback / max(1, completed) * 100:.1f}%)\n")
+        if n_other > 0:
+            f.write(f"  - Other / Legacy: {n_other} ({n_other / max(1, completed) * 100:.1f}%)\n")
+
         f.write(f"- Passengers pending: {pending}\n")
         if waits:
             f.write(f"- Average waiting time: {sum(waits)/len(waits):.1f} s\n")
@@ -3398,6 +3479,13 @@ def main():
         veh._respawn_time = 0.01  # Prevent premature respawn during initial depart queue
         vehicles[v["id"]] = veh
 
+    # Free raw JSON container dictionaries to reduce process RAM footprint
+    del state["passengers"]
+    del state["vehicles"]
+    del state
+    import gc
+    gc.collect()
+
     print(f"  loaded {len(passengers)} passengers, {len(vehicles)} vehicles")
     print(f"  delta_t={delta_t}s, horizon={horizon}s, weights={weights}")
 
@@ -3430,13 +3518,60 @@ def main():
             
     print(f"  [INIT] Identified {len(_high_demand_edges)} high-demand rebalancing edges.")
 
-    global _dynamic_soft_routes
+    global _dynamic_soft_routes, _dynamic_transfer_overlay
     try:
         with open(SOFT_ROUTES_FILE, "r") as f:
             _dynamic_soft_routes = json.load(f)
         print(f"  [INIT] Loaded dynamic soft routes for {len(_dynamic_soft_routes)} time bins from '{SOFT_ROUTES_FILE}'.")
     except Exception as e:
         log_detail(f"  [WARN] Could not load {SOFT_ROUTES_FILE}: {e}")
+
+    is_weekend_day = (DAY_NAME.lower() in ["saturday", "sunday", "weekend"])
+    is_topo = ("toposcan" in MODEL_PREFIX.lower() or "toposcan" in SOFT_ROUTES_FILE.lower())
+
+    # Smart overlay file resolution
+    if _args.overlay_file and os.path.exists(_args.overlay_file):
+        overlay_file = os.path.abspath(_args.overlay_file)
+    else:
+        # Check local directory first
+        local_overlay = os.path.join(os.path.dirname(SOFT_ROUTES_FILE), "dynamic_soft_routes_overlay.json")
+        if os.path.exists(local_overlay):
+            overlay_file = local_overlay
+        else:
+            model_tag = "toposcan_" if is_topo else ""
+            day_tag = "weekend" if is_weekend_day else "weekday"
+            overlay_file = os.path.join(PROJECT_ROOT, f"src/sumo_lmc/dynamic_soft_routes_{model_tag}{day_tag}_overlay.json")
+
+    try:
+        with open(overlay_file, "r") as f:
+            _dynamic_transfer_overlay = json.load(f)
+        print(f"  [INIT] Loaded dynamic transfer overlay for {len(_dynamic_transfer_overlay)} time bins from '{overlay_file}'.")
+    except Exception as e:
+        log_detail(f"  [WARN] Could not load transfer overlay {overlay_file}: {e}")
+
+    # Initialize Generalisable Predictive Dispatcher
+    global _predictive_dispatcher
+    _predictive_dispatcher = None
+    if getattr(_args, 'no_predictive_dispatch', False):
+        print("  [INIT] Predictive dispatch DISABLED by flag (pure reactive ablation mode).")
+    else:
+        try:
+            from sumo_lmc.predictive_dispatch import PredictiveDispatcher, get_or_create_demand_priors
+            demand_priors = get_or_create_demand_priors(net, _dynamic_soft_routes, is_weekend=is_weekend_day, model_prefix=MODEL_PREFIX)
+            _predictive_dispatcher = PredictiveDispatcher(
+                net=net,
+                routes_dict=_dynamic_soft_routes,
+                demand_priors_dict=demand_priors,
+                beta=1.8,
+                lookahead_s=900.0,
+                reserve_ratio=0.70,
+                max_mobilize_ratio=0.30,
+                min_park_duration_s=180.0,
+                dispatch_mode=_args.dispatch_mode
+            )
+            print(f"  [INIT] Initialized PredictiveDispatcher (mode={_args.dispatch_mode}, lookahead=900s, beta=1.8, reserve=70%, model={MODEL_PREFIX}).")
+        except Exception as e:
+            log_detail(f"  [WARN] Could not initialize PredictiveDispatcher: {e}")
 
 
     print("\n  [INIT] Finding far-edge candidates for route stitching...")
@@ -3461,8 +3596,7 @@ def main():
 
     # spawn vehicles
     print(f"\n[SPAWN] adding {len(vehicles)} vehicles to SUMO aligned with demand trunks...")
-    for v in state["vehicles"]:
-        vid = v["id"]
+    for vid in vehicles:
         try:
             # Spawn the vehicle uniformly across the historical high-demand trunks
             safe_edge = random.choice(top_edges) if top_edges else random.choice(real_edges)
@@ -3796,6 +3930,20 @@ def main():
         for vid, veh in vehicles.items():
             maybe_extend_vehicle(net, real_edges, veh, current_time, passengers_by_id,
                                  live_vids_set=live_vids_now, idle_grid=idle_grid)
+
+        # ----- Predictive Anticipatory Dispatch -----
+        if _predictive_dispatcher is not None:
+            n_disp = _predictive_dispatcher.evaluate_anticipatory_dispatch(
+                sim_time=current_time,
+                vehicles=vehicles,
+                passengers_by_id=passengers_by_id,
+                idle_grid=idle_grid,
+                traci_module=traci,
+                set_vehicle_route_fn=set_vehicle_route,
+                step_interval_s=60.0
+            )
+            if n_disp > 0:
+                log_detail(f"  [PRED-DISP] t={current_time:.0f}s: Dispatched {n_disp} vehicles to anticipatory corridors.")
 
         _t3 = _time.time()
         print(f"  [TIMING] immortality: {_t3-_t2:.1f}s", flush=True)

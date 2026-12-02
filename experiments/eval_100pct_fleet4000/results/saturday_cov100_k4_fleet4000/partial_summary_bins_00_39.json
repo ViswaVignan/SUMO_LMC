@@ -1,0 +1,42 @@
+{
+  "saturday_cov100_k4_bins_00_39": {
+    "num_bins": 40,
+    "requested_pax": 316446,
+    "assigned_pax": 291046,
+    "completed_pax": 274868,
+    "rejected_pax": 31861,
+    "service_rate_pct": 86.86,
+    "direct_completed": 220045,
+    "direct_pct": 80.05,
+    "transfer_1hop_completed": 2570,
+    "transfer_pct": 0.93,
+    "fallback_completed": 52253,
+    "fallback_pct": 19.01,
+    "mean_pickup_wait_s": 484.9,
+    "mean_in_veh_time_s": 1140.3,
+    "mean_occupancy": 2.1,
+    "mean_omega": -0.451,
+    "mean_p_match": 0.3358,
+    "total_cost": 2786834.08
+  },
+  "saturday_cov100_k3_bins_00_39": {
+    "num_bins": 40,
+    "requested_pax": 316446,
+    "assigned_pax": 290025,
+    "completed_pax": 274436,
+    "rejected_pax": 32481,
+    "service_rate_pct": 86.72,
+    "direct_completed": 219671,
+    "direct_pct": 80.04,
+    "transfer_1hop_completed": 2552,
+    "transfer_pct": 0.93,
+    "fallback_completed": 52213,
+    "fallback_pct": 19.03,
+    "mean_pickup_wait_s": 479.9,
+    "mean_in_veh_time_s": 1135.6,
+    "mean_occupancy": 2.11,
+    "mean_omega": -0.4424,
+    "mean_p_match": 0.3414,
+    "total_cost": 2818861.27
+  }
+}

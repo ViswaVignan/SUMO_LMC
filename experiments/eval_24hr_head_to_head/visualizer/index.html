@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Manhattan Dynamic Soft Routes Visualizer | GCT-LM vs. TopoScan</title>
-  <meta name="description" content="Interactive 24-hour head-to-head visualization of GCT-LM Trajectory Language Model soft routes versus TopoScan heuristic clustering across Manhattan, NYC.">
+  <meta name="description" content="Interactive 24-hour side-by-side head-to-head visualization of GCT-LM Causal Transformer soft routes versus TopoScan heuristic baseline across Manhattan, NYC.">
 
   <!-- Google Fonts: Outfit & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- App Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -26,15 +26,34 @@
       <div class="brand-icon">🚕</div>
       <div class="brand-title">
         <span>Manhattan Dynamic Soft Routes</span>
-        <span class="brand-badge">Trained Models (48 Bins)</span>
+        <span class="brand-badge" id="header-badge">Full Month (Jan 2016)</span>
       </div>
     </div>
 
     <div class="header-controls">
+      <!-- Day Type Selector (Weekday vs Weekend) -->
+      <div class="pill-group" id="day-selector">
+        <button class="pill-btn active" data-day="weekday" id="btn-day-weekday">📅 Weekday</button>
+        <button class="pill-btn" data-day="weekend" id="btn-day-weekend">🎉 Weekend</button>
+      </div>
+
+      <!-- Demand Coverage Tier Selector -->
+      <div class="pill-group" id="cov-selector">
+        <button class="pill-btn" data-cov="cov60" title="Core Spines (60% Demand)">60%</button>
+        <button class="pill-btn" data-cov="cov70" title="Extended Arterials (70% Demand)">70%</button>
+        <button class="pill-btn active" data-cov="cov80" title="Standard Production Tier (80% Demand)">80% (Std)</button>
+        <button class="pill-btn" data-cov="cov90" title="Dense Coverage (90% Demand)">90%</button>
+      </div>
+
+      <!-- Dual Transfer Overlay Toggle -->
+      <div class="pill-group">
+        <button class="pill-btn" id="btn-toggle-overlay" title="Toggle The Professor's Dual Transfer Overlay Graph (Walking Links <= 400m)">🚶 Transfer Overlay</button>
+      </div>
+
       <!-- View Mode Selector -->
       <div class="pill-group" id="view-mode-selector">
         <button class="pill-btn active" data-view="split" id="view-split">Split Sync</button>
-        <button class="pill-btn" data-view="nlp" id="view-nlp">NLP Only</button>
+        <button class="pill-btn" data-view="nlp" id="view-nlp">GCT-LM Only</button>
         <button class="pill-btn" data-view="topo" id="view-topo">TopoScan Only</button>
       </div>
 
@@ -54,26 +73,26 @@
 
   <!-- Main Workspace: Dual Map Layout -->
   <main class="main-workspace" id="workspace">
-    <!-- Left Map: GCT-LM (Proposed NLP) -->
+    <!-- Left Map: GCT-LM (Proposed Causal Transformer) -->
     <section class="map-container split-left" id="container-nlp">
       <div class="map-badge-header">
         <div class="badge-model-title">
           <span class="nlp-badge-dot"></span>
-          <span>GCT-LM (Proposed NLP)</span>
+          <span>GCT-LM (Proposed Causal Transformer)</span>
         </div>
-        <div class="badge-subtitle" id="nlp-badge-sub">8 Arterial Sequence Corridors</div>
+        <div class="badge-subtitle" id="nlp-badge-sub">28 Arterial Corridors • Avg 4.47 km</div>
       </div>
       <div class="map-wrapper" id="map-nlp"></div>
     </section>
 
-    <!-- Right Map: TopoScan Baseline -->
+    <!-- Right Map: TopoScan Retrained Baseline -->
     <section class="map-container split-right" id="container-topo">
       <div class="map-badge-header">
         <div class="badge-model-title">
           <span class="topo-badge-dot"></span>
-          <span>TopoScan Baseline</span>
+          <span>TopoScan Baseline (Retrained)</span>
         </div>
-        <div class="badge-subtitle" id="topo-badge-sub">2,331 Geometric Clusters</div>
+        <div class="badge-subtitle" id="topo-badge-sub">49 Heuristic Clusters • Avg 2.01 km</div>
       </div>
       <div class="map-wrapper" id="map-topo"></div>
     </section>
@@ -81,14 +100,14 @@
     <!-- Floating HUD Panel (Telemetry & Trunk Inspector) -->
     <aside class="floating-panel" id="hud-panel">
       <div class="panel-header">
-        <span class="panel-title" id="hud-header-title">Model Structure & Metrics</span>
+        <span class="panel-title" id="hud-header-title">Head-to-Head Telemetry</span>
         <button class="pill-btn" id="btn-toggle-hud" style="font-size: 11px; padding: 2px 8px;">Collapse</button>
       </div>
 
-      <!-- KPI Grid comparing NLP vs TopoScan for this bin -->
+      <!-- KPI Grid comparing GCT-LM vs TopoScan for this bin -->
       <div class="hud-kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Active Trunks</div>
+          <div class="kpi-label">Active Corridors</div>
           <div class="kpi-values">
             <span class="kpi-nlp" id="kpi-nlp-count">--</span>
             <span class="kpi-topo" id="kpi-topo-count">--</span>
@@ -96,7 +115,23 @@
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label">Mean Route Length</div>
+          <div class="kpi-label">Mean Length</div>
+          <div class="kpi-values">
+            <span class="kpi-nlp" id="kpi-nlp-len">--</span>
+            <span class="kpi-topo" id="kpi-topo-len">--</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Max Length</div>
+          <div class="kpi-values">
+            <span class="kpi-nlp" id="kpi-nlp-maxlen">--</span>
+            <span class="kpi-topo" id="kpi-topo-maxlen">--</span>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Mean Edge Depth</div>
           <div class="kpi-values">
             <span class="kpi-nlp" id="kpi-nlp-edges">--</span>
             <span class="kpi-topo" id="kpi-topo-edges">--</span>
@@ -104,18 +139,18 @@
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label">Corridor Type</div>
+          <div class="kpi-label">1-Hop Direct Cov.</div>
           <div class="kpi-values">
-            <span class="kpi-nlp" id="kpi-nlp-structure">--</span>
-            <span class="kpi-topo" id="kpi-topo-structure">--</span>
+            <span class="kpi-nlp" id="kpi-nlp-cov">50.0%</span>
+            <span class="kpi-topo" id="kpi-topo-cov">36.3%</span>
           </div>
         </div>
 
         <div class="kpi-card">
-          <div class="kpi-label">Spatial Scope</div>
+          <div class="kpi-label">Transfer Reachability</div>
           <div class="kpi-values">
-            <span class="kpi-nlp" id="kpi-nlp-scope">--</span>
-            <span class="kpi-topo" id="kpi-topo-scope">--</span>
+            <span class="kpi-nlp" id="kpi-nlp-reach">77.4%</span>
+            <span class="kpi-topo" id="kpi-topo-reach">70.2%</span>
           </div>
         </div>
       </div>
@@ -123,15 +158,15 @@
       <!-- TopoScan Display Density Selector -->
       <div class="density-selector">
         <span style="color: var(--text-muted);">Topo Density:</span>
+        <button class="density-btn" data-limit="25">Top 25</button>
         <button class="density-btn active" data-limit="50">Top 50</button>
         <button class="density-btn" data-limit="100">Top 100</button>
-        <button class="density-btn" data-limit="200">Top 200</button>
         <button class="density-btn" data-limit="0">All</button>
       </div>
 
-      <!-- GCT-LM 8 Arterial Corridors List -->
+      <!-- GCT-LM Arterial Corridors List -->
       <div class="panel-header" style="margin-top: 6px;">
-        <span class="panel-title" style="font-size: 12px; color: var(--accent-cyan);">Active GCT-LM Arterials</span>
+        <span class="panel-title" style="font-size: 12px; color: var(--accent-cyan);" id="trunk-list-title">Active GCT-LM Arterials</span>
       </div>
       <div class="trunk-list" id="nlp-trunk-list">
         <!-- Rendered dynamically by JS -->
@@ -158,10 +193,10 @@
       <div class="scrubber-ticks">
         <span>00:00</span>
         <span>04:00</span>
-        <span>08:00 (Morning)</span>
+        <span>08:00 (Rush)</span>
         <span>12:00</span>
         <span>16:00</span>
-        <span>19:00 (Rush)</span>
+        <span>19:00 (Evening)</span>
         <span>23:30</span>
       </div>
     </div>
@@ -176,6 +211,6 @@
   </footer>
 
   <!-- App Frontend Script -->
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

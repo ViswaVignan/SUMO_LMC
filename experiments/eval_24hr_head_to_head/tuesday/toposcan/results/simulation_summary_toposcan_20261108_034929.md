@@ -1,0 +1,214 @@
+# Simulation Summary
+
+- Total system cost: 919164.424
+- Passengers assigned: 34034
+- Passengers completed (dropped off): 34016
+- Passengers rejected (timeout): 15469
+- Passengers evacuated (failed mid-ride): 11
+  - Rejection Reasons:
+    - no_vehicles_nearby: 15458
+    - deadlock_timeout_onboard: 11
+- Passengers pending: 33
+- Average waiting time: 647.3 s
+- Average in-vehicle travel time (pure IVTT): 1060.7 s
+- Average total journey time (door-to-door): 1753.5 s
+
+## Vehicle utilization
+
+- v1: assigned=0, onboard=0, completed=3, delta_used=0.000
+- v2: assigned=0, onboard=0, completed=136, delta_used=0.000
+- v3: assigned=0, onboard=0, completed=8, delta_used=0.000
+- v4: assigned=0, onboard=0, completed=74, delta_used=0.000
+- v5: assigned=0, onboard=0, completed=12, delta_used=0.000
+- v8: assigned=0, onboard=0, completed=128, delta_used=997.720
+- v11: assigned=0, onboard=0, completed=137, delta_used=0.000
+- v12: assigned=0, onboard=0, completed=151, delta_used=0.000
+- v13: assigned=0, onboard=0, completed=129, delta_used=874.420
+- v14: assigned=0, onboard=0, completed=156, delta_used=0.000
+- v15: assigned=0, onboard=0, completed=141, delta_used=0.000
+- v22: assigned=0, onboard=1, completed=137, delta_used=508.890
+- v23: assigned=0, onboard=0, completed=15, delta_used=0.000
+- v24: assigned=0, onboard=0, completed=132, delta_used=0.000
+- v25: assigned=0, onboard=0, completed=154, delta_used=0.000
+- v26: assigned=0, onboard=0, completed=87, delta_used=0.000
+- v28: assigned=0, onboard=0, completed=129, delta_used=0.000
+- v29: assigned=0, onboard=0, completed=144, delta_used=977.200
+- v30: assigned=0, onboard=0, completed=139, delta_used=0.000
+- v34: assigned=0, onboard=0, completed=102, delta_used=0.000
+- v36: assigned=0, onboard=0, completed=124, delta_used=955.800
+- v37: assigned=0, onboard=0, completed=122, delta_used=0.000
+- v38: assigned=0, onboard=0, completed=105, delta_used=0.000
+- v41: assigned=0, onboard=0, completed=135, delta_used=0.000
+- v42: assigned=0, onboard=0, completed=142, delta_used=0.000
+- v43: assigned=0, onboard=0, completed=59, delta_used=0.000
+- v44: assigned=0, onboard=0, completed=152, delta_used=0.000
+- v45: assigned=0, onboard=0, completed=18, delta_used=0.000
+- v46: assigned=0, onboard=0, completed=129, delta_used=0.000
+- v49: assigned=0, onboard=0, completed=73, delta_used=364.470
+- v50: assigned=0, onboard=0, completed=117, delta_used=548.790
+- v53: assigned=0, onboard=0, completed=137, delta_used=0.000
+- v54: assigned=0, onboard=0, completed=6, delta_used=0.000
+- v55: assigned=0, onboard=0, completed=45, delta_used=0.000
+- v57: assigned=0, onboard=0, completed=147, delta_used=0.000
+- v59: assigned=0, onboard=0, completed=131, delta_used=0.000
+- v60: assigned=0, onboard=0, completed=132, delta_used=917.740
+- v62: assigned=0, onboard=0, completed=159, delta_used=0.000
+- v63: assigned=0, onboard=0, completed=127, delta_used=0.000
+- v66: assigned=0, onboard=0, completed=132, delta_used=809.710
+- v67: assigned=0, onboard=0, completed=129, delta_used=0.000
+- v68: assigned=0, onboard=0, completed=91, delta_used=0.000
+- v69: assigned=0, onboard=0, completed=147, delta_used=0.000
+- v70: assigned=0, onboard=0, completed=131, delta_used=448.780
+- v72: assigned=0, onboard=0, completed=130, delta_used=0.000
+- v73: assigned=0, onboard=0, completed=125, delta_used=0.000
+- v74: assigned=0, onboard=0, completed=52, delta_used=0.000
+- v78: assigned=0, onboard=0, completed=7, delta_used=0.000
+- v80: assigned=0, onboard=0, completed=130, delta_used=0.000
+- v82: assigned=0, onboard=0, completed=144, delta_used=0.000
+- v83: assigned=0, onboard=0, completed=139, delta_used=566.730
+- v84: assigned=0, onboard=0, completed=83, delta_used=0.000
+- v87: assigned=0, onboard=0, completed=71, delta_used=114.110
+- v90: assigned=0, onboard=0, completed=13, delta_used=325.610
+- v91: assigned=0, onboard=0, completed=147, delta_used=0.000
+- v92: assigned=0, onboard=0, completed=67, delta_used=0.000
+- v97: assigned=0, onboard=0, completed=133, delta_used=988.140
+- v98: assigned=0, onboard=0, completed=12, delta_used=0.000
+- v100: assigned=0, onboard=0, completed=66, delta_used=801.450
+- v101: assigned=0, onboard=0, completed=136, delta_used=554.580
+- v104: assigned=0, onboard=0, completed=127, delta_used=0.000
+- v105: assigned=0, onboard=0, completed=143, delta_used=41.300
+- v108: assigned=0, onboard=0, completed=146, delta_used=0.000
+- v109: assigned=0, onboard=0, completed=1, delta_used=0.000
+- v111: assigned=0, onboard=0, completed=158, delta_used=0.000
+- v114: assigned=0, onboard=0, completed=115, delta_used=0.000
+- v115: assigned=0, onboard=0, completed=134, delta_used=355.280
+- v118: assigned=0, onboard=2, completed=133, delta_used=893.230
+- v119: assigned=0, onboard=0, completed=147, delta_used=0.000
+- v122: assigned=0, onboard=0, completed=129, delta_used=687.880
+- v125: assigned=0, onboard=0, completed=3, delta_used=0.000
+- v126: assigned=0, onboard=0, completed=112, delta_used=0.000
+- v129: assigned=0, onboard=0, completed=2, delta_used=0.000
+- v131: assigned=0, onboard=0, completed=125, delta_used=0.000
+- v133: assigned=0, onboard=0, completed=100, delta_used=0.000
+- v135: assigned=0, onboard=0, completed=58, delta_used=0.000
+- v136: assigned=0, onboard=0, completed=119, delta_used=0.000
+- v137: assigned=0, onboard=0, completed=106, delta_used=0.000
+- v139: assigned=0, onboard=0, completed=78, delta_used=0.000
+- v141: assigned=0, onboard=0, completed=122, delta_used=0.000
+- v142: assigned=0, onboard=0, completed=4, delta_used=0.000
+- v144: assigned=0, onboard=0, completed=138, delta_used=0.000
+- v145: assigned=0, onboard=0, completed=110, delta_used=0.000
+- v146: assigned=0, onboard=0, completed=73, delta_used=964.660
+- v147: assigned=0, onboard=0, completed=133, delta_used=697.770
+- v149: assigned=0, onboard=0, completed=136, delta_used=0.000
+- v150: assigned=0, onboard=0, completed=133, delta_used=0.000
+- v151: assigned=0, onboard=0, completed=94, delta_used=0.000
+- v154: assigned=0, onboard=0, completed=133, delta_used=0.000
+- v155: assigned=0, onboard=0, completed=156, delta_used=0.000
+- v156: assigned=0, onboard=0, completed=115, delta_used=0.000
+- v157: assigned=0, onboard=1, completed=127, delta_used=0.000
+- v158: assigned=0, onboard=0, completed=1, delta_used=0.000
+- v159: assigned=0, onboard=0, completed=118, delta_used=0.000
+- v161: assigned=0, onboard=0, completed=142, delta_used=557.070
+- v162: assigned=0, onboard=0, completed=134, delta_used=0.000
+- v163: assigned=0, onboard=0, completed=126, delta_used=0.000
+- v164: assigned=0, onboard=0, completed=91, delta_used=0.000
+- v165: assigned=0, onboard=0, completed=132, delta_used=0.000
+- v167: assigned=0, onboard=0, completed=8, delta_used=0.000
+- v170: assigned=0, onboard=0, completed=80, delta_used=0.000
+- v172: assigned=0, onboard=0, completed=127, delta_used=0.000
+- v173: assigned=0, onboard=0, completed=10, delta_used=0.000
+- v174: assigned=0, onboard=0, completed=2, delta_used=0.000
+- v175: assigned=0, onboard=0, completed=130, delta_used=0.000
+- v176: assigned=0, onboard=0, completed=109, delta_used=0.000
+- v177: assigned=0, onboard=0, completed=7, delta_used=0.000
+- v178: assigned=0, onboard=0, completed=141, delta_used=0.000
+- v179: assigned=0, onboard=0, completed=133, delta_used=626.430
+- v181: assigned=0, onboard=0, completed=121, delta_used=0.000
+- v182: assigned=0, onboard=0, completed=107, delta_used=0.000
+- v183: assigned=0, onboard=0, completed=144, delta_used=0.000
+- v184: assigned=0, onboard=0, completed=132, delta_used=883.800
+- v185: assigned=0, onboard=0, completed=123, delta_used=0.000
+- v186: assigned=0, onboard=0, completed=48, delta_used=0.000
+- v188: assigned=0, onboard=0, completed=132, delta_used=63.340
+- v189: assigned=0, onboard=0, completed=136, delta_used=199.620
+- v191: assigned=0, onboard=0, completed=144, delta_used=0.000
+- v193: assigned=0, onboard=0, completed=111, delta_used=557.560
+- v194: assigned=0, onboard=0, completed=123, delta_used=0.000
+- v197: assigned=0, onboard=0, completed=127, delta_used=0.000
+- v198: assigned=0, onboard=0, completed=132, delta_used=0.000
+- v200: assigned=0, onboard=0, completed=110, delta_used=123.650
+- v208: assigned=0, onboard=1, completed=138, delta_used=0.000
+- v210: assigned=0, onboard=0, completed=44, delta_used=719.170
+- v211: assigned=0, onboard=0, completed=129, delta_used=856.870
+- v212: assigned=0, onboard=0, completed=118, delta_used=0.000
+- v213: assigned=0, onboard=0, completed=124, delta_used=0.000
+- v215: assigned=0, onboard=0, completed=121, delta_used=0.000
+- v218: assigned=0, onboard=0, completed=146, delta_used=0.000
+- v220: assigned=0, onboard=0, completed=118, delta_used=0.000
+- v222: assigned=0, onboard=0, completed=124, delta_used=0.000
+- v225: assigned=0, onboard=0, completed=127, delta_used=728.050
+- v227: assigned=0, onboard=0, completed=123, delta_used=966.620
+- v230: assigned=0, onboard=0, completed=128, delta_used=0.000
+- v232: assigned=0, onboard=0, completed=121, delta_used=0.000
+- v233: assigned=0, onboard=0, completed=122, delta_used=0.000
+- v237: assigned=0, onboard=0, completed=138, delta_used=0.000
+- v238: assigned=0, onboard=0, completed=122, delta_used=0.000
+- v239: assigned=0, onboard=0, completed=24, delta_used=0.000
+- v240: assigned=0, onboard=0, completed=124, delta_used=0.000
+- v244: assigned=0, onboard=0, completed=126, delta_used=0.000
+- v246: assigned=0, onboard=0, completed=134, delta_used=521.510
+- v247: assigned=0, onboard=0, completed=134, delta_used=0.000
+- v248: assigned=0, onboard=0, completed=42, delta_used=0.000
+- v249: assigned=0, onboard=0, completed=134, delta_used=0.000
+- v251: assigned=0, onboard=0, completed=112, delta_used=0.000
+- v253: assigned=0, onboard=0, completed=144, delta_used=988.190
+- v254: assigned=0, onboard=0, completed=121, delta_used=0.000
+- v256: assigned=0, onboard=0, completed=99, delta_used=0.000
+- v258: assigned=0, onboard=0, completed=2, delta_used=0.000
+- v263: assigned=0, onboard=0, completed=126, delta_used=794.900
+- v264: assigned=0, onboard=0, completed=130, delta_used=683.200
+- v266: assigned=0, onboard=0, completed=116, delta_used=0.000
+- v267: assigned=0, onboard=0, completed=31, delta_used=292.220
+- v270: assigned=0, onboard=0, completed=98, delta_used=0.000
+- v272: assigned=0, onboard=0, completed=51, delta_used=0.000
+- v274: assigned=0, onboard=0, completed=130, delta_used=0.000
+- v278: assigned=0, onboard=0, completed=86, delta_used=586.270
+- v279: assigned=0, onboard=0, completed=71, delta_used=0.000
+- v280: assigned=0, onboard=0, completed=135, delta_used=0.000
+- v281: assigned=0, onboard=0, completed=88, delta_used=671.550
+- v284: assigned=0, onboard=0, completed=130, delta_used=0.000
+- v286: assigned=0, onboard=0, completed=13, delta_used=892.760
+- v287: assigned=0, onboard=2, completed=146, delta_used=400.380
+- v288: assigned=0, onboard=0, completed=143, delta_used=339.770
+- v290: assigned=0, onboard=0, completed=154, delta_used=0.000
+- v291: assigned=0, onboard=0, completed=3, delta_used=0.000
+- v293: assigned=0, onboard=0, completed=103, delta_used=953.710
+- v294: assigned=0, onboard=0, completed=141, delta_used=824.220
+- v295: assigned=0, onboard=0, completed=127, delta_used=0.000
+- v296: assigned=0, onboard=0, completed=9, delta_used=0.000
+- v297: assigned=0, onboard=0, completed=2, delta_used=0.000
+- v298: assigned=0, onboard=0, completed=128, delta_used=866.280
+
+## First 20 step statistics
+
+- t=30.0: new=4, active=6, rejected=0, assigned=6, boarded=0, dropped=0
+- t=60.0: new=7, active=7, rejected=0, assigned=7, boarded=0, dropped=0
+- t=90.0: new=19, active=19, rejected=0, assigned=19, boarded=2, dropped=0
+- t=120.0: new=7, active=7, rejected=0, assigned=7, boarded=1, dropped=0
+- t=150.0: new=14, active=14, rejected=0, assigned=14, boarded=1, dropped=0
+- t=180.0: new=4, active=4, rejected=0, assigned=4, boarded=0, dropped=0
+- t=210.0: new=9, active=9, rejected=0, assigned=9, boarded=7, dropped=0
+- t=240.0: new=2, active=2, rejected=0, assigned=2, boarded=2, dropped=0
+- t=270.0: new=11, active=11, rejected=0, assigned=11, boarded=1, dropped=0
+- t=300.0: new=10, active=10, rejected=0, assigned=8, boarded=6, dropped=0
+- t=330.0: new=5, active=7, rejected=0, assigned=6, boarded=6, dropped=0
+- t=360.0: new=8, active=9, rejected=0, assigned=8, boarded=0, dropped=0
+- t=390.0: new=6, active=7, rejected=0, assigned=6, boarded=11, dropped=0
+- t=420.0: new=8, active=9, rejected=0, assigned=8, boarded=4, dropped=0
+- t=450.0: new=7, active=8, rejected=0, assigned=7, boarded=2, dropped=0
+- t=480.0: new=1, active=2, rejected=0, assigned=1, boarded=7, dropped=2
+- t=510.0: new=18, active=19, rejected=0, assigned=16, boarded=5, dropped=4
+- t=540.0: new=11, active=14, rejected=0, assigned=7, boarded=7, dropped=0
+- t=570.0: new=3, active=10, rejected=0, assigned=4, boarded=9, dropped=0
+- t=600.0: new=4, active=10, rejected=0, assigned=6, boarded=8, dropped=4

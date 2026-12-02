@@ -1,0 +1,1080 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-02T20:01:39.777274+00:00",
+  "repository": "ViswaVignan/SUMO_LMC",
+  "release_tag": "sim-artifacts-2026-12",
+  "release_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/tag/sim-artifacts-2026-12",
+  "summary": {
+    "archive_count": 27,
+    "total_files": 171,
+    "total_raw_bytes": 79550131262,
+    "total_compressed_bytes": 1291361700,
+    "overall_compression_ratio": 61.6,
+    "max_archive_bytes": 101055448,
+    "compression_wall_seconds": 906.0
+  },
+  "archives": [
+    {
+      "archive_name": "eval_100pct_fleet4000_states_and_trips.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Initial simulation state JSONs and filtered trip CSVs for eval_100pct_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=9)",
+      "raw_bytes": 852139723,
+      "compressed_bytes": 37268504,
+      "compression_ratio": 22.86,
+      "sha256": "9cbac915f82e429166747eb2265f810a77ff1df033cd9c2286e2ce9c8d797ceb",
+      "file_count": 4,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_states_and_trips.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/data/filtered_trips_saturday_100pct.csv",
+          "raw_bytes": 38265538
+        },
+        {
+          "path": "experiments/eval_100pct_fleet4000/data/filtered_trips_tuesday_100pct.csv",
+          "raw_bytes": 31160451
+        },
+        {
+          "path": "experiments/eval_100pct_fleet4000/data/simulation_state_saturday_100pct.json",
+          "raw_bytes": 430802929
+        },
+        {
+          "path": "experiments/eval_100pct_fleet4000/data/simulation_state_tuesday_100pct.json",
+          "raw_bytes": 351910805
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov100_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov100_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3965235440,
+      "compressed_bytes": 51204984,
+      "compression_ratio": 77.44,
+      "sha256": "11bafaec81de031ed613a1300257dc5af12ba40f8ef4f4a5310c0c8937c18507",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov100_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov100_k3_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3965235440
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov100_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov100_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3182750752,
+      "compressed_bytes": 41621464,
+      "compression_ratio": 76.47,
+      "sha256": "4d46eea7667fdd6bf259ec3fc15ed71c8ee2b50d9d5b7d5c6112abeeca91d5ad",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov100_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov100_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3182750752
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov80_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov80_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3902423109,
+      "compressed_bytes": 49768816,
+      "compression_ratio": 78.41,
+      "sha256": "3fb851933c699d256514bf2fb27710e5e8cb69a382de6529c6c7cef74c595f43",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov80_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov80_k3_fleet4000/simulation_trace_nlp_20261109_193137.xml",
+          "raw_bytes": 3902423109
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov80_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov80_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3929530191,
+      "compressed_bytes": 49979844,
+      "compression_ratio": 78.62,
+      "sha256": "407cab0d0a05f6f7eb22fcd33d7f00eb1dfba2908449a918464c337157a7e175",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov80_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov80_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3929530191
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov90_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov90_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3948375619,
+      "compressed_bytes": 50630184,
+      "compression_ratio": 77.98,
+      "sha256": "001e485295aba65096501f19f8231215e9de5c6f747203e5868aeaf3becf14f9",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov90_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov90_k3_fleet4000/simulation_trace_nlp_20261110_214832.xml",
+          "raw_bytes": 3948375619
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov90_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov90_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3918631694,
+      "compressed_bytes": 50112860,
+      "compression_ratio": 78.2,
+      "sha256": "b8dcd64e6be37f96fadd7368dd42485349d984b9e6c3c3707d8c38263475c826",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov90_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov90_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3918631694
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov95_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov95_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3943744326,
+      "compressed_bytes": 50896580,
+      "compression_ratio": 77.49,
+      "sha256": "bf252d6761cdedd5cf3a4079e926afba502977ec891b2dc847f9abbdfa94f9d7",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov95_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov95_k3_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3943744326
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_saturday_cov95_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for saturday_cov95_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2290210073,
+      "compressed_bytes": 28794720,
+      "compression_ratio": 79.54,
+      "sha256": "2b8652db45440299a3aa125002eab4e36517b563c63111eacb679b50ee4633a9",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_saturday_cov95_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/saturday_cov95_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 2290210073
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov100_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov100_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3775248953,
+      "compressed_bytes": 46521064,
+      "compression_ratio": 81.15,
+      "sha256": "edb5489b68cbad2ec88add60f45b1e14f81e0ad83a02b9c30e52cec9eb8765a1",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov100_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov100_k3_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3775248953
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov100_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov100_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3756306276,
+      "compressed_bytes": 46490160,
+      "compression_ratio": 80.8,
+      "sha256": "93c63a8333016f41734b65f7b646dfd2ac7597ef5f89f3f3751d8891d77c5ac2",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov100_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov100_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3756306276
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov80_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov80_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3738435731,
+      "compressed_bytes": 45513904,
+      "compression_ratio": 82.14,
+      "sha256": "a8a910c0e84aeccc4f4a923115aa2053ae75b2c08a76ec6dbc6142d4060c221a",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov80_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov80_k3_fleet4000/simulation_trace_nlp_20261109_193137.xml",
+          "raw_bytes": 3738435731
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov80_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov80_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3694906322,
+      "compressed_bytes": 45008676,
+      "compression_ratio": 82.09,
+      "sha256": "928c8e1050a00b09826931b877167020e716981868f1897cf7000669d1a1dbd3",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov80_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov80_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3694906322
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov90_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov90_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3756287907,
+      "compressed_bytes": 45958312,
+      "compression_ratio": 81.73,
+      "sha256": "aa7cdea50d656dbcc991c45ece46156447ac7257c0aa686babb2c26fcefb6663",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov90_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov90_k3_fleet4000/simulation_trace_nlp_20261110_162318.xml",
+          "raw_bytes": 3756287907
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov90_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov90_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3742688704,
+      "compressed_bytes": 45721724,
+      "compression_ratio": 81.86,
+      "sha256": "6725668484c476d6b370a3a68deafd832ffe3a16a33984ef596b5e0ac909ea2a",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov90_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov90_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 3742688704
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov95_k3_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov95_k3_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 3733291207,
+      "compressed_bytes": 45930912,
+      "compression_ratio": 81.28,
+      "sha256": "01b1f5889e8b334ad64c403bd02eb2b86bd04436c6d26d16b767798cac3baac1",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov95_k3_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov95_k3_fleet4000/simulation_trace_nlp_20261111_145246.xml",
+          "raw_bytes": 3733291207
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_100pct_fleet4000_trace_tuesday_cov95_k4_fleet4000.tar.xz",
+      "category": "eval_100pct_fleet4000",
+      "description": "Full-scale 100% demand (4000 fleet) SUMO XML trace for tuesday_cov95_k4_fleet4000",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2838770704,
+      "compressed_bytes": 35665084,
+      "compression_ratio": 79.6,
+      "sha256": "c4d1ad42e5996a0a83e0d9e28441dc82dc00b7d0d05ae36a086712bb67688929",
+      "file_count": 1,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_100pct_fleet4000_trace_tuesday_cov95_k4_fleet4000.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_100pct_fleet4000/results/tuesday_cov95_k4_fleet4000/simulation_trace_nlp_20261114_105000.xml",
+          "raw_bytes": 2838770704
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_24hr_head_to_head_artifacts.tar.xz",
+      "category": "eval_24hr_head_to_head",
+      "description": "Large simulation traces, states, and logs for eval_24hr_head_to_head",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2291600563,
+      "compressed_bytes": 58894188,
+      "compression_ratio": 38.91,
+      "sha256": "59e009f90c81be59c0a55491c4deeafced53b61443d279372cddc223fd3d4727",
+      "file_count": 24,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_24hr_head_to_head_artifacts.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_24hr_head_to_head/data/filtered_trips_saturday_2016-02-13.csv",
+          "raw_bytes": 6512548
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/data/filtered_trips_tuesday_2016-02-09.csv",
+          "raw_bytes": 5101248
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/data/simulation_state_saturday.json",
+          "raw_bytes": 90872786
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/data/simulation_state_tuesday.json",
+          "raw_bytes": 71516662
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/nlp_gct_lm/results/simulation_trace_nlp_20261108_034929.xml",
+          "raw_bytes": 378144402
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/nlp_gct_lm/simulation_logs_20261108_034712.txt",
+          "raw_bytes": 216015
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/nlp_gct_lm/simulation_logs_20261108_034929.txt",
+          "raw_bytes": 43454832
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/nlp_gct_lm/simulation_state_nlp.json",
+          "raw_bytes": 90872786
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/simulation_state_saturday.json",
+          "raw_bytes": 90916590
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/toposcan/results/simulation_trace_toposcan_20261108_034929.xml",
+          "raw_bytes": 374059919
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/toposcan/simulation_logs_20261108_034712.txt",
+          "raw_bytes": 221406
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/toposcan/simulation_logs_20261108_034929.txt",
+          "raw_bytes": 41707984
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/saturday/toposcan/simulation_state_toposcan.json",
+          "raw_bytes": 90872786
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/nlp_gct_lm/results/simulation_trace_nlp_20261108_034929.xml",
+          "raw_bytes": 354597203
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/nlp_gct_lm/results/simulation_trace_nlp_20261108_120846.xml",
+          "raw_bytes": 6011152
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/nlp_gct_lm/simulation_logs_20261108_034712.txt",
+          "raw_bytes": 89229
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/nlp_gct_lm/simulation_logs_20261108_034929.txt",
+          "raw_bytes": 39123935
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/nlp_gct_lm/simulation_state_nlp.json",
+          "raw_bytes": 71516662
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/simulation_state_tuesday.json",
+          "raw_bytes": 71560466
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/toposcan/results/simulation_trace_toposcan_20261108_034929.xml",
+          "raw_bytes": 354923578
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/toposcan/simulation_logs_20261108_034640.txt",
+          "raw_bytes": 0
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/toposcan/simulation_logs_20261108_034712.txt",
+          "raw_bytes": 87029
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/toposcan/simulation_logs_20261108_034929.txt",
+          "raw_bytes": 37704683
+        },
+        {
+          "path": "experiments/eval_24hr_head_to_head/tuesday/toposcan/simulation_state_toposcan.json",
+          "raw_bytes": 71516662
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_coverage_tiers_artifacts.tar.xz",
+      "category": "eval_coverage_tiers",
+      "description": "Large simulation traces, states, and logs for eval_coverage_tiers",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2917120551,
+      "compressed_bytes": 50446804,
+      "compression_ratio": 57.83,
+      "sha256": "3672aae0a88601d219a27e75fb36f020e4e5a539765a13f8a40ea4af7be0fd48",
+      "file_count": 24,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_coverage_tiers_artifacts.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov60/simulation_trace_cov60_20261108_152959.xml",
+          "raw_bytes": 5068189
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov60/simulation_trace_cov60_20261108_181312.xml",
+          "raw_bytes": 359562442
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov70/simulation_trace_cov70_20261108_152959.xml",
+          "raw_bytes": 7887458
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov70/simulation_trace_cov70_20261108_181312.xml",
+          "raw_bytes": 364323271
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov80/simulation_trace_cov80_20261108_152959.xml",
+          "raw_bytes": 5803391
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov80/simulation_trace_cov80_20261108_181312.xml",
+          "raw_bytes": 356267221
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov90/simulation_trace_cov90_20261108_152959.xml",
+          "raw_bytes": 6042410
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/saturday_cov90/simulation_trace_cov90_20261108_181312.xml",
+          "raw_bytes": 364970732
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov60/simulation_trace_cov60_20261108_152909.xml",
+          "raw_bytes": 4160897
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov60/simulation_trace_cov60_20261108_153214.xml",
+          "raw_bytes": 18835212
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov60/simulation_trace_cov60_20261108_153644.xml",
+          "raw_bytes": 4199482
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov60/simulation_trace_cov60_20261108_153733.xml",
+          "raw_bytes": 339086960
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov70/simulation_trace_cov70_20261108_152909.xml",
+          "raw_bytes": 4201423
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov70/simulation_trace_cov70_20261108_153214.xml",
+          "raw_bytes": 2834494
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov70/simulation_trace_cov70_20261108_153644.xml",
+          "raw_bytes": 4240965
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov70/simulation_trace_cov70_20261108_153733.xml",
+          "raw_bytes": 348765183
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov80/simulation_trace_cov80_20261108_152909.xml",
+          "raw_bytes": 4221231
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov80/simulation_trace_cov80_20261108_153214.xml",
+          "raw_bytes": 2109972
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov80/simulation_trace_cov80_20261108_153644.xml",
+          "raw_bytes": 4261145
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov80/simulation_trace_cov80_20261108_153733.xml",
+          "raw_bytes": 345121495
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov90/simulation_trace_cov90_20261108_152909.xml",
+          "raw_bytes": 4267406
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov90/simulation_trace_cov90_20261108_153214.xml",
+          "raw_bytes": 2132594
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov90/simulation_trace_cov90_20261108_153644.xml",
+          "raw_bytes": 4744728
+        },
+        {
+          "path": "experiments/eval_coverage_tiers/results/tuesday_cov90/simulation_trace_cov90_20261108_153733.xml",
+          "raw_bytes": 354012250
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_dispatch_modes_artifacts.tar.xz",
+      "category": "eval_dispatch_modes",
+      "description": "Large simulation traces, states, and logs for eval_dispatch_modes",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 1481529628,
+      "compressed_bytes": 26758308,
+      "compression_ratio": 55.37,
+      "sha256": "bdbb2b0ef24ff7cc1e76f21e0272287ea39276a36d6dce4c03cb39124ea8e8bb",
+      "file_count": 8,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_dispatch_modes_artifacts.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_dispatch_modes/results/saturday_greedy_first/simulation_trace_greedy_first_20261108_121234.xml",
+          "raw_bytes": 6367573
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/saturday_greedy_first/simulation_trace_greedy_first_20261108_121608.xml",
+          "raw_bytes": 371931936
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/saturday_reactive_off/simulation_trace_reactive_off_20261108_121234.xml",
+          "raw_bytes": 6367573
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/saturday_reactive_off/simulation_trace_reactive_off_20261108_121608.xml",
+          "raw_bytes": 375684937
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/tuesday_greedy_first/simulation_trace_greedy_first_20261108_121234.xml",
+          "raw_bytes": 6011145
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/tuesday_greedy_first/simulation_trace_greedy_first_20261108_121608.xml",
+          "raw_bytes": 352142091
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/tuesday_reactive_off/simulation_trace_reactive_off_20261108_121234.xml",
+          "raw_bytes": 6011145
+        },
+        {
+          "path": "experiments/eval_dispatch_modes/results/tuesday_reactive_off/simulation_trace_reactive_off_20261108_121608.xml",
+          "raw_bytes": 357013228
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_fleet_sizes_artifacts.tar.xz",
+      "category": "eval_fleet_sizes",
+      "description": "Large simulation traces, states, and logs for eval_fleet_sizes",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2005202627,
+      "compressed_bytes": 33454456,
+      "compression_ratio": 59.94,
+      "sha256": "008e0745794b0bf6a878af59f94bae998498bf6d51ab433eeef4cef5c05c1e9f",
+      "file_count": 8,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_fleet_sizes_artifacts.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_fleet_sizes/results/saturday_fleet400/simulation_trace_fleet400_20261108_153108.xml",
+          "raw_bytes": 7235967
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/saturday_fleet400/simulation_trace_fleet400_20261108_205551.xml",
+          "raw_bytes": 460295914
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/saturday_fleet500/simulation_trace_fleet500_20261108_153108.xml",
+          "raw_bytes": 8268304
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/saturday_fleet500/simulation_trace_fleet500_20261108_205551.xml",
+          "raw_bytes": 546431969
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/tuesday_fleet400/simulation_trace_fleet400_20261108_153108.xml",
+          "raw_bytes": 5559064
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/tuesday_fleet400/simulation_trace_fleet400_20261108_205551.xml",
+          "raw_bytes": 443562383
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/tuesday_fleet500/simulation_trace_fleet500_20261108_153108.xml",
+          "raw_bytes": 10107982
+        },
+        {
+          "path": "experiments/eval_fleet_sizes/results/tuesday_fleet500/simulation_trace_fleet500_20261108_205551.xml",
+          "raw_bytes": 523741044
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_subset_and_coverage_traces_saturday_k3.tar.xz",
+      "category": "eval_subset_and_coverage",
+      "description": "SUMO XML traces for eval_subset_and_coverage (saturday_k3)",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2211698270,
+      "compressed_bytes": 40199400,
+      "compression_ratio": 55.02,
+      "sha256": "25b5d57f7e1cc3e342f8499022dec474ed689b499598b98f4d085b8528f82301",
+      "file_count": 6,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_subset_and_coverage_traces_saturday_k3.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov100_k3/simulation_trace_nlp_20261109_134325.xml",
+          "raw_bytes": 377104358
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov60_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 361931604
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov70_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 366468898
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov80_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 364711260
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov90_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 367708299
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov95_k3/simulation_trace_nlp_20261109_133252.xml",
+          "raw_bytes": 373773851
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_subset_and_coverage_traces_saturday_k4.tar.xz",
+      "category": "eval_subset_and_coverage",
+      "description": "SUMO XML traces for eval_subset_and_coverage (saturday_k4)",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2230407671,
+      "compressed_bytes": 39630644,
+      "compression_ratio": 56.28,
+      "sha256": "941a5b0dd1e15ca6023a6d4fc90abcbe56abc36f9f996a3b946eefe534268653",
+      "file_count": 6,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_subset_and_coverage_traces_saturday_k4.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov100_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 385767615
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov60_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 363057536
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov70_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 364850003
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov80_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 367625265
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov90_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 373149260
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/saturday_cov95_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 375957992
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_subset_and_coverage_traces_tuesday_k3.tar.xz",
+      "category": "eval_subset_and_coverage",
+      "description": "SUMO XML traces for eval_subset_and_coverage (tuesday_k3)",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2092930375,
+      "compressed_bytes": 37111400,
+      "compression_ratio": 56.4,
+      "sha256": "e9f6f267ed8f543b78ef3a90d504d4d8e347fbcb95fc238439b52536f9428325",
+      "file_count": 6,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_subset_and_coverage_traces_tuesday_k3.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov100_k3/simulation_trace_nlp_20261109_133808.xml",
+          "raw_bytes": 356256568
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov60_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 341898681
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov70_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 340510256
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov80_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 349240042
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov90_k3/simulation_trace_nlp_20261109_114957.xml",
+          "raw_bytes": 355226132
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov95_k3/simulation_trace_nlp_20261109_132506.xml",
+          "raw_bytes": 349798696
+        }
+      ]
+    },
+    {
+      "archive_name": "eval_subset_and_coverage_traces_tuesday_k4.tar.xz",
+      "category": "eval_subset_and_coverage",
+      "description": "SUMO XML traces for eval_subset_and_coverage (tuesday_k4)",
+      "compression": "tar.xz (LZMA2 preset=6)",
+      "raw_bytes": 2104234782,
+      "compressed_bytes": 36637696,
+      "compression_ratio": 57.43,
+      "sha256": "5e1d6b51b2965975c08b26fbad465fa62f32fe4bd8b483b642ced208f51f7525",
+      "file_count": 6,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/eval_subset_and_coverage_traces_tuesday_k4.tar.xz",
+      "files": [
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov100_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 361237964
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov60_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 347295315
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov70_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 340032754
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov80_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 349112386
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov90_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 351671582
+        },
+        {
+          "path": "experiments/eval_subset_and_coverage/results/tuesday_cov95_k4/simulation_trace_nlp_20261113_190433.xml",
+          "raw_bytes": 354884781
+        }
+      ]
+    },
+    {
+      "archive_name": "root_simulation_logs_part1.tar.xz",
+      "category": "root_simulation_logs",
+      "description": "Root-level simulation_logs_*.txt files (Part 1 of 2)",
+      "compression": "tar.xz (LZMA2 preset=9)",
+      "raw_bytes": 1620247352,
+      "compressed_bytes": 100085564,
+      "compression_ratio": 16.19,
+      "sha256": "e7f650b299b0546d622ce5b7e55afdc61ab50120f30dc0c11da42acf53c2cce8",
+      "file_count": 48,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/root_simulation_logs_part1.tar.xz",
+      "files": [
+        {
+          "path": "simulation_logs_20261108_034346.txt",
+          "raw_bytes": 130746
+        },
+        {
+          "path": "simulation_logs_20261108_034416.txt",
+          "raw_bytes": 314544
+        },
+        {
+          "path": "simulation_logs_20261108_034456.txt",
+          "raw_bytes": 130528
+        },
+        {
+          "path": "simulation_logs_20261108_120846.txt",
+          "raw_bytes": 70233
+        },
+        {
+          "path": "simulation_logs_20261108_121234.txt",
+          "raw_bytes": 168527
+        },
+        {
+          "path": "simulation_logs_20261108_121608.txt",
+          "raw_bytes": 42960704
+        },
+        {
+          "path": "simulation_logs_20261108_152909.txt",
+          "raw_bytes": 69855
+        },
+        {
+          "path": "simulation_logs_20261108_152959.txt",
+          "raw_bytes": 183911
+        },
+        {
+          "path": "simulation_logs_20261108_153108.txt",
+          "raw_bytes": 180309
+        },
+        {
+          "path": "simulation_logs_20261108_153214.txt",
+          "raw_bytes": 1769617
+        },
+        {
+          "path": "simulation_logs_20261108_153644.txt",
+          "raw_bytes": 111936
+        },
+        {
+          "path": "simulation_logs_20261108_153733.txt",
+          "raw_bytes": 38863904
+        },
+        {
+          "path": "simulation_logs_20261108_205551.txt",
+          "raw_bytes": 56483733
+        },
+        {
+          "path": "simulation_logs_20261109_112800.txt",
+          "raw_bytes": 839
+        },
+        {
+          "path": "simulation_logs_20261109_112808.txt",
+          "raw_bytes": 68300
+        },
+        {
+          "path": "simulation_logs_20261109_113003.txt",
+          "raw_bytes": 141496
+        },
+        {
+          "path": "simulation_logs_20261109_114344.txt",
+          "raw_bytes": 68300
+        },
+        {
+          "path": "simulation_logs_20261109_132506.txt",
+          "raw_bytes": 38267848
+        },
+        {
+          "path": "simulation_logs_20261109_133252.txt",
+          "raw_bytes": 42972873
+        },
+        {
+          "path": "simulation_logs_20261109_134325.txt",
+          "raw_bytes": 43337544
+        },
+        {
+          "path": "simulation_logs_20261109_134510.txt",
+          "raw_bytes": 37074531
+        },
+        {
+          "path": "simulation_logs_20261109_134555.txt",
+          "raw_bytes": 41122558
+        },
+        {
+          "path": "simulation_logs_20261109_135958.txt",
+          "raw_bytes": 41763347
+        },
+        {
+          "path": "simulation_logs_20261109_155944.txt",
+          "raw_bytes": 42235382
+        },
+        {
+          "path": "simulation_logs_20261109_163953.txt",
+          "raw_bytes": 39122909
+        },
+        {
+          "path": "simulation_logs_20261109_192112.txt",
+          "raw_bytes": 469
+        },
+        {
+          "path": "simulation_logs_20261109_192126.txt",
+          "raw_bytes": 469
+        },
+        {
+          "path": "simulation_logs_20261109_192141.txt",
+          "raw_bytes": 469
+        },
+        {
+          "path": "simulation_logs_20261109_192156.txt",
+          "raw_bytes": 469
+        },
+        {
+          "path": "simulation_logs_20261109_192211.txt",
+          "raw_bytes": 0
+        },
+        {
+          "path": "simulation_logs_20261109_192349.txt",
+          "raw_bytes": 883
+        },
+        {
+          "path": "simulation_logs_20261109_192611.txt",
+          "raw_bytes": 441
+        },
+        {
+          "path": "simulation_logs_20261109_192815.txt",
+          "raw_bytes": 58732
+        },
+        {
+          "path": "simulation_logs_20261110_162318.txt",
+          "raw_bytes": 345975422
+        },
+        {
+          "path": "simulation_logs_20261111_145246.txt",
+          "raw_bytes": 343517621
+        },
+        {
+          "path": "simulation_logs_20261112_235105.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235120.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235136.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235151.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235206.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235212.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235221.txt",
+          "raw_bytes": 494
+        },
+        {
+          "path": "simulation_logs_20261112_235251.txt",
+          "raw_bytes": 39400
+        },
+        {
+          "path": "simulation_logs_20261112_235515.txt",
+          "raw_bytes": 916
+        },
+        {
+          "path": "simulation_logs_20261112_235634.txt",
+          "raw_bytes": 4590
+        },
+        {
+          "path": "simulation_logs_20261112_235819.txt",
+          "raw_bytes": 37581543
+        },
+        {
+          "path": "simulation_logs_20261113_190433.txt",
+          "raw_bytes": 46540252
+        },
+        {
+          "path": "simulation_logs_20261114_105000.txt",
+          "raw_bytes": 378907744
+        }
+      ]
+    },
+    {
+      "archive_name": "root_simulation_logs_part2.tar.xz",
+      "category": "root_simulation_logs",
+      "description": "Root-level simulation_logs_*.txt files (Part 2 of 2)",
+      "compression": "tar.xz (LZMA2 preset=9)",
+      "raw_bytes": 1626182712,
+      "compressed_bytes": 101055448,
+      "compression_ratio": 16.09,
+      "sha256": "3520ac2d691819cf6627f1b337ef9b774938069d635191968f88b0cc9ceae66a",
+      "file_count": 15,
+      "download_url": "https://github.com/ViswaVignan/SUMO_LMC/releases/download/sim-artifacts-2026-12/root_simulation_logs_part2.tar.xz",
+      "files": [
+        {
+          "path": "simulation_logs_20261108_181312.txt",
+          "raw_bytes": 41836286
+        },
+        {
+          "path": "simulation_logs_20261109_114957.txt",
+          "raw_bytes": 42235382
+        },
+        {
+          "path": "simulation_logs_20261109_133808.txt",
+          "raw_bytes": 39002743
+        },
+        {
+          "path": "simulation_logs_20261109_135542.txt",
+          "raw_bytes": 37110694
+        },
+        {
+          "path": "simulation_logs_20261109_155011.txt",
+          "raw_bytes": 38427130
+        },
+        {
+          "path": "simulation_logs_20261109_155457.txt",
+          "raw_bytes": 41555462
+        },
+        {
+          "path": "simulation_logs_20261109_155914.txt",
+          "raw_bytes": 39396581
+        },
+        {
+          "path": "simulation_logs_20261109_161933.txt",
+          "raw_bytes": 38267848
+        },
+        {
+          "path": "simulation_logs_20261109_162034.txt",
+          "raw_bytes": 42972873
+        },
+        {
+          "path": "simulation_logs_20261109_164710.txt",
+          "raw_bytes": 43337544
+        },
+        {
+          "path": "simulation_logs_20261109_193137.txt",
+          "raw_bytes": 372496317
+        },
+        {
+          "path": "simulation_logs_20261110_214832.txt",
+          "raw_bytes": 377861924
+        },
+        {
+          "path": "simulation_logs_20261112_033221.txt",
+          "raw_bytes": 268045508
+        },
+        {
+          "path": "simulation_logs_20261112_134732.txt",
+          "raw_bytes": 193313877
+        },
+        {
+          "path": "simulation_logs_20261112_235716.txt",
+          "raw_bytes": 10322543
+        }
+      ]
+    }
+  ]
+}
