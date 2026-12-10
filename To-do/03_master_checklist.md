@@ -9,6 +9,7 @@ Every task below maps directly to the audit findings (`BH-1` through `BH-14` in 
 - [x] Create `paper/` workspace and update `.gitignore` for clean laptop $\leftrightarrow$ GitHub $\leftrightarrow$ Lab PC sync.
 - [x] Commit reorganization cleanly on `main`.
 - [x] Create `To-do/` documentation suite (`README.md`, `01_architecture_decisions.md`, `02_lab_pc_execution_spec.md`, `03_master_checklist.md`) and commit.
+- [x] Audit all November 2026 runs (`eval_24hr_head_to_head` runs, `eval_dispatch_modes`, `eval_coverage_tiers`, `eval_fleet_sizes`, `eval_subset_and_coverage`, `eval_100pct_fleet4000`, stale `dynamic_soft_routes*.json`), move to `archive/`, pack all 790 archived files (632.86 MB raw) into `archive/SUMO_LMC_legacy_archive_v1_to_v4.zip` (118.06 MB, CRC-32 & SHA-256 verified), and remove unpacked copies.
 - [ ] Push clean baseline to `origin/main` so Lab PC can pull.
 
 ---

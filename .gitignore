@@ -14,8 +14,10 @@ simulation_logs_*.txt
 *.xml
 !configs/*.xml
 
-# Compressed GitHub Release staging/download cache (restored via scripts/restore_simulation_artifacts.py)
+# Compressed GitHub Release staging/download cache & local legacy archive zip (>100 MB GitHub file limit)
 release_archives/
+archive/*.zip
+archive/*.tar.xz
 
 # Large simulation states and generated large JSONs (>50MB)
 *simulation_state*.json
