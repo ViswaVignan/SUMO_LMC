@@ -1,0 +1,1294 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ==============================================================================
+% MODERN EDITORIAL THEME: Warm Charcoal + Forest Emerald + Terracotta Copper
+% Zero classic Beamer blue. Built for Tectonic (XeTeX engine).
+% ==============================================================================
+\usepackage{fontspec}
+\setsansfont{Segoe UI}[
+    BoldFont={Segoe UI Semibold},
+    ItalicFont={Segoe UI Italic},
+    BoldItalicFont={Segoe UI Semibold Italic}
+]
+\usefonttheme[onlymath]{serif}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+
+% --- Color Palette ---
+\definecolor{Canvas}{HTML}{FAF9F6}
+\definecolor{HeroBg}{HTML}{1B2220}
+\definecolor{HeroCard}{HTML}{242E2B}
+\definecolor{Ink}{HTML}{1F2421}
+\definecolor{Muted}{HTML}{5C6660}
+\definecolor{Emerald}{HTML}{1B5E4B}
+\definecolor{EmeraldMid}{HTML}{2A7B64}
+\definecolor{EmeraldSoft}{HTML}{EAF3EF}
+\definecolor{Terracotta}{HTML}{C85A32}
+\definecolor{SandSoft}{HTML}{F5EFEA}
+\definecolor{RuleGray}{HTML}{D6DCD9}
+
+% --- Base Beamer Setup ---
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=Canvas}
+\setbeamercolor{normal text}{fg=Ink, bg=Canvas}
+\setbeamercolor{itemize item}{fg=Emerald}
+\setbeamercolor{itemize subitem}{fg=Terracotta}
+\setbeamercolor{enumerate item}{fg=Emerald}
+\setbeamerfont{itemize/enumerate body}{size=\footnotesize}
+\setbeamerfont{itemize/enumerate subbody}{size=\scriptsize}
+\setbeamertemplate{itemize items}[circle]
+
+\setbeamersize{text margin left=16pt, text margin right=16pt}
+
+% Tighten list spacing globally
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 1pt \parsep 0pt \itemsep 2pt}
+\def\@listii{\leftmargin\leftmarginii \topsep 1pt \parsep 0pt \itemsep 1.5pt}
+\makeatother
+
+% --- Custom Minimalist Frame Title ---
+\setbeamertemplate{frametitle}{%
+    \nointerlineskip%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=26pt,dp=5pt,leftskip=16pt,rightskip=16pt]{frametitle}%
+        \begin{tikzpicture}[baseline=(T.base)]
+            \node[inner sep=0pt, anchor=west] (T) {\parbox{\dimexpr\textwidth-10pt\relax}{\raggedright%
+                {\fontsize{13.5}{15}\selectfont\bfseries\color{Ink}\insertframetitle}%
+                \ifx\insertframesubtitle\@empty\else%
+                    \par\vspace{1pt}{\fontsize{8}{9.5}\selectfont\color{Muted}\insertframesubtitle}%
+                \fi%
+            }};
+            \fill[Terracotta] ([xshift=-7pt, yshift=1pt]T.north west) rectangle ([xshift=-4.5pt, yshift=-1pt]T.south west);
+        \end{tikzpicture}
+    \end{beamercolorbox}%
+    \vspace{-5pt}%
+    \noindent{\color{RuleGray}\rule{\textwidth}{0.6pt}}\par\vspace{2pt}%
+}
+
+% --- Custom Footline with Thin Emerald Progress Bar ---
+\newif\ifbackupframe
+\backupframefalse
+\setbeamertemplate{footline}{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=14pt,dp=0pt]{footline}%
+        \begin{tikzpicture}[baseline=0pt]
+            \useasboundingbox (0,0) rectangle (\paperwidth, 14pt);
+            \ifbackupframe
+                \def\prog{1}%
+            \else
+                \pgfmathsetmacro{\prog}{\insertframenumber/23}%
+            \fi
+            \fill[RuleGray] (0, 12.6pt) rectangle (\paperwidth, 13.8pt);
+            \fill[Emerald] (0, 12.6pt) rectangle (\prog*\paperwidth, 13.8pt);
+            \node[anchor=west, font=\fontsize{7}{8}\selectfont\color{Muted}] at (16pt, 5.5pt)
+                {Soft Route-Based Ridesharing for Last-Mile $\cdot$ GCT-LM};
+            \node[anchor=east, font=\fontsize{7}{8}\selectfont\bfseries\color{Emerald}] at (\paperwidth-16pt, 5.5pt)
+                {\ifbackupframe Backup B\the\numexpr\insertframenumber-23\relax\else\insertframenumber\,/\,23\fi};
+        \end{tikzpicture}
+    \end{beamercolorbox}%
+}
+
+% --- Reusable Editorial Card Environments ---
+\newtcolorbox{ecard}[2][Emerald]{%
+    enhanced,
+    colback=#2,
+    colframe=RuleGray,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=7pt, right=7pt, top=4.5pt, bottom=4.5pt,
+    borderline west={2.8pt}{0pt}{#1},
+    before skip=1.5pt, after skip=3pt
+}
+
+\newtcolorbox{kpicard}[2][Emerald]{%
+    enhanced,
+    colback=white,
+    colframe=RuleGray,
+    boxrule=0.5pt,
+    arc=3pt,
+    left=7pt, right=7pt, top=3.5pt, bottom=4pt,
+    borderline north={2.2pt}{0pt}{#1},
+    before skip=1.5pt, after skip=3pt,
+    title={#2},
+    coltitle=Muted,
+    fonttitle=\fontsize{7}{8}\selectfont\bfseries,
+    attach title to upper={\par\vspace{1pt}},
+    colbacktitle=white
+}
+
+\newcommand{\cardtitle}[2][Emerald]{%
+    {\raggedright\small\bfseries\color{#1}#2\par}\vspace{2.5pt}%
+}
+
+\newcommand{\pill}[2][Emerald]{%
+    \tikz[baseline=(X.base)] \node[fill=#1, text=white, rounded corners=2pt, inner xsep=4.5pt, inner ysep=1.5pt, font=\fontsize{7}{8}\selectfont\bfseries] (X) {#2};%
+}
+
+\newcommand{\softpill}[3][EmeraldSoft]{%
+    \tikz[baseline=(X.base)] \node[fill=#1, text=#2, draw=RuleGray, line width=0.4pt, rounded corners=2pt, inner xsep=4pt, inner ysep=1.5pt, font=\fontsize{7}{8}\selectfont\bfseries] (X) {#3};%
+}
+
+% --- Title Metadata ---
+\title{Soft Route-Based Ridesharing for Last-Mile}
+\author{Viswa Vignan}
+\date{December 2026}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: HERO TITLE SLIDE
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Emerald] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \fill[Terracotta] ([xshift=13pt]current page.south west) rectangle ([xshift=17pt]current page.north west);
+    \begin{scope}[opacity=0.14, shift={([xshift=-125pt, yshift=-8pt]current page.east)}]
+        \draw[EmeraldSoft, line width=1.4pt] (0,1.8) -- (1.4,0.8) -- (2.9,1.2) -- (3.8,0.0);
+        \draw[Terracotta, line width=1.4pt] (0.5,-1.5) -- (1.4,0.8) -- (2.2,-0.6) -- (3.8,-1.2);
+        \draw[EmeraldSoft, dashed, line width=1.0pt] (2.2,-0.6) -- (2.9,1.2);
+        \foreach \x/\y in {0/1.8, 1.4/0.8, 2.9/1.2, 3.8/0.0, 0.5/-1.5, 2.2/-0.6, 3.8/-1.2} {
+            \fill[white] (\x,\y) circle (3pt);
+        }
+    \end{scope}
+\end{tikzpicture}
+
+\vspace*{16pt}
+\hspace*{12pt}\begin{minipage}{0.86\textwidth}
+    \raggedright
+    {\small\color{EmeraldSoft} Last-Mile Ridesharing Research}
+
+    \vspace{16pt}
+    {\fontsize{23}{27}\selectfont\bfseries\color{white}
+    Soft Route-Based Ridesharing for Last-Mile\par}
+
+    \vspace{10pt}
+    {\fontsize{11.5}{15.5}\selectfont\color{EmeraldSoft}
+    Corridor Discovery using a Graph-Constrained Trajectory Model (GCT-LM) \& Transfer Graphs\par}
+
+    \vspace{20pt}
+    {\color{EmeraldMid}\rule{0.42\textwidth}{1.2pt}}
+
+    \vspace{12pt}
+    \begin{tabular}{@{}ll@{}}
+        {\color{Muted}\small Presenter:} & {\color{white}\small\bfseries Viswa Vignan} \\[3pt]
+        {\color{Muted}\small Under the Guidance of:} & {\color{EmeraldSoft}\small\bfseries Prof.\ Manish Chaturvedi} \\[3pt]
+        {\color{Muted}\small Date:} & {\color{EmeraldSoft}\small 07 December 2026}
+    \end{tabular}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: PRESENTATION ROADMAP (30-MINUTE ARC)
+% ==============================================================================
+\begin{frame}{Presentation Outline}
+\framesubtitle{Problem overview, corridor discovery with GCT-LM, transfer overlay, and SUMO evaluation}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{01 \hspace{4pt} \color{Ink}Overview, Data \& TopoScan}
+        \begin{itemize}\scriptsize
+            \item Concept of Soft Route ridesharing
+            \item System pipeline, data prep \& road graph
+            \item \textbf{TopoScan} baseline and its limitations
+        \end{itemize}
+    \end{ecard}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{03 \hspace{4pt} \color{Ink}Corridor Extraction \& Dispatch}
+        \begin{itemize}\scriptsize
+            \item \textbf{Constrained Beam Search} \& coverage tiers
+            \item \textbf{Layer-2 Transfer Graph} ($\le 400\text{ m}$ walk links)
+            \item Corridor pooling, supply balancing \& virtual parking
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{02 \hspace{4pt} \color{Ink}GCT-LM Model}
+        \begin{itemize}\scriptsize
+            \item Representing trips as road-edge sequences
+            \item Circular time encoding across 48 bins
+            \item Graph adjacency mask for valid road turns
+        \end{itemize}
+    \end{ecard}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{04 \hspace{4pt} \color{Ink}Experimental Results}
+        \begin{itemize}\scriptsize
+            \item Same-data comparison (150,681 Jan 2016 trips)
+            \item 24-hour SUMO comparison on Feb 9 \& 13
+            \item Sensitivity studies \& full-demand simulation
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+
+\begin{ecard}[Emerald]{white}
+    \centering\scriptsize\textbf{Main Takeaway:} Modeling trips as graph-constrained road sequences produces 2.2$\times$ longer corridors offline and serves more passengers without adding runtime ML overhead.
+\end{ecard}
+\end{frame}
+
+% ==============================================================================
+% SECTION 01 DIVIDER
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Terracotta] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \node[anchor=north east, font=\fontsize{110}{110}\selectfont\bfseries, color=HeroCard] at ([xshift=-22pt, yshift=-14pt]current page.north east) {01};
+\end{tikzpicture}
+
+\vspace*{45pt}
+\hspace*{16pt}\begin{minipage}{0.80\textwidth}
+    \raggedright
+    {\small\color{EmeraldSoft} Section 01}
+
+    \vspace{14pt}
+    {\fontsize{22}{26}\selectfont\bfseries\color{white}
+    Overview, Data \& TopoScan\par}
+
+    \vspace{12pt}
+    {\fontsize{11}{15.5}\selectfont\color{EmeraldSoft}
+    Soft-route ridesharing concept, problem setup, TopoScan baseline, and Manhattan trip preparation\par}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: PROJECT OVERVIEW (1/2) — PLAIN ENGLISH
+% ==============================================================================
+\begin{frame}{Project Overview (1/2): What Is Soft Route-Based Ridesharing?}
+\framesubtitle{Between fixed-route public transit and door-to-door taxis}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.46\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Motivation: Existing Last-Mile Options}
+        \begin{itemize}\footnotesize
+            \item \textbf{Fixed Buses \& Metro:} High rider capacity, but routes are rigid and miss shifting demand patterns across time of day.
+            \item \textbf{Door-to-Door Taxis:} Flexible pickup, but zig-zagging side-street detours keep occupancy low ($\sim 1$ rider/vehicle) and add street congestion.
+            \item \textbf{Target Approach:} Pool riders along busy avenues \emph{without} needing fixed physical bus routes.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.515\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Dynamic ``Soft Routes''}
+        \footnotesize Soft Routes act like \textbf{virtual bus corridors} along Manhattan's busiest avenues, updated every 30 minutes from trip demand.\par\vspace{5pt}
+        \centering
+        \begin{tikzpicture}[
+            scale=0.70, transform shape,
+            stepbox/.style={draw=Emerald, fill=white, rounded corners=3pt, inner sep=4pt, align=center, font=\scriptsize, text width=70pt, minimum height=34pt},
+            arr/.style={-{Stealth[length=4.5pt]}, thick, color=Terracotta}
+        ]
+            \node[stepbox] (s1) {\textbf{1. Short Walk}\\Walk $\le 500\text{ m}$\\to avenue stop};
+            \node[stepbox, right=7pt of s1] (s2) {\textbf{2. Shared Ride}\\Pool along high-\\capacity corridor};
+            \node[stepbox, right=7pt of s2] (s3) {\textbf{3. Last-Mile Exit}\\Walk $\le 500\text{ m}$ (or\\1 quick transfer)};
+            \draw[arr] (s1) -- (s2);
+            \draw[arr] (s2) -- (s3);
+        \end{tikzpicture}
+    \end{ecard}
+\end{columns}
+
+\vspace{3pt}
+\begin{ecard}[Emerald]{white}
+    \centering\footnotesize\textbf{Benefit:} Vehicles stay on major avenues instead of detouring down side streets, improving ride pooling while staying responsive to 300k--400k daily trips.
+\end{ecard}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: PROJECT OVERVIEW (2/2) — UNIFORM END-TO-END SYSTEM & PROBLEM
+% ==============================================================================
+\begin{frame}{Project Overview (2/2): End-to-End System \& Problem Statement}
+\framesubtitle{Role of corridor discovery in the Manhattan ridesharing simulator}
+
+\centering
+\begin{tikzpicture}[
+    scale=0.85, transform shape,
+    stagebox/.style={draw=RuleGray, fill=white, line width=0.8pt, rounded corners=3pt, inner sep=5pt, align=center, font=\scriptsize, text width=122pt, minimum height=46pt},
+    arr/.style={-{Stealth[length=5pt]}, thick, color=Ink}
+]
+    \node[stagebox] (st1) {\textbf{1. Offline Corridor Discovery}\\Extract 24-hr soft routes\\from historical trips\\(TopoScan $\to$ GCT-LM)};
+    \node[stagebox, right=14pt of st1] (st2) {\textbf{2. Online Request Matching}\\Assign request to 1-hop\\trunk, 2-hop walking trans-\\fer, or point-to-point fallback};
+    \node[stagebox, right=14pt of st2] (st3) {\textbf{3. Fleet Dispatch (SUMO)}\\Pool 3--4 riders/veh., bal-\\ance supply/demand ($\Omega_k$),\\\& virtually park idle vehicles};
+    \draw[arr] (st1) -- (st2);
+    \draw[arr] (st2) -- (st3);
+\end{tikzpicture}
+
+\vspace{5pt}
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Why Partition by Corridors?}
+        \begin{itemize}\scriptsize
+            \item Matching $V$ vehicles to $P$ riders across the whole city scales as $\mathcal{O}(V \times P)$ (and combinatorially for pooling), slowing live dispatch.
+            \item Soft routes split the city into \textbf{parallel corridor pools}, track supply-demand balance ($\Omega_k = \frac{D_k - S_k}{D_k + S_k}$), and move idle vehicles into \textbf{Virtual Parking}.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Problem Statement}
+        \footnotesize Fleet pooling, wait times, and service rate all depend on the quality of the discovered Soft Routes.\par\vspace{3pt}
+        \textbf{Goal:} \emph{Automatically find long, 100\% drivable 24-hour corridors that remain intact despite 1-block detours or sparse late-night demand.}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: TOPOSCAN BASELINE & FLAWS
+% ==============================================================================
+\begin{frame}{Baseline Method: TopoScan \& Why Routes Fragment}
+\framesubtitle{Greedy exact-subpath clustering baseline ($\alpha = 5$ trips, minimum length $= 1.5\text{ km}$)}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.46\textwidth}
+    \begin{ecard}[Terracotta]{white}
+        \cardtitle[Ink]{TopoScan Algorithm (Per 30-Min Bin)}
+        \begin{enumerate}\footnotesize
+            \item \textbf{Count Edges:} Tally how many trips in the bin traverse each road segment.
+            \item \textbf{Pick Seed:} Select busiest unused edge with support $\ge \alpha$ ($\alpha = 5$ trips).
+            \item \textbf{Grow Left/Right:} Check incoming \& outgoing neighbor edges; pick \textbf{single highest-count} neighbor.
+            \item \textbf{Exact Subpath Check:} Accept only if $\ge 5$ trips contain the \textbf{exact unbroken sequence} ($\sqsubseteq$).
+            \item \textbf{Save:} Stop when support $< 5$; keep if length $\ge 1.5\text{ km}$.
+        \end{enumerate}
+    \end{ecard}
+
+    \column{0.515\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Why 1-Block Detours Break TopoScan}
+        \centering
+        \begin{tikzpicture}[scale=0.76, transform shape, every node/.style={font=\scriptsize}]
+            \node[draw=Emerald, fill=EmeraldSoft, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (e1) at (0, 1.2) {$E_1$};
+            \node[draw=Emerald, fill=EmeraldSoft, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (e2) at (1.35, 1.2) {$E_2$};
+            \node[draw=Emerald, fill=EmeraldSoft, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (e3) at (2.7, 1.2) {$E_3$};
+            \node[draw=Emerald, fill=EmeraldSoft, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (e4) at (4.05, 1.2) {$E_4$};
+            \node[draw=Terracotta, fill=white, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (d2) at (1.35, 0.0) {$E_2'$};
+            \node[draw=Terracotta, fill=white, rounded corners=2pt, minimum width=22pt, minimum height=14pt] (d3) at (2.7, 0.0) {$E_3'$};
+
+            \draw[-{Stealth[length=4pt]}, Emerald, thick] (e1) -- (e2);
+            \draw[-{Stealth[length=4pt]}, Emerald, thick] (e2) -- (e3);
+            \draw[-{Stealth[length=4pt]}, Emerald, thick] (e3) -- (e4);
+            \draw[-{Stealth[length=4pt]}, Terracotta, dashed, thick] (e1) -- (d2);
+            \draw[-{Stealth[length=4pt]}, Terracotta, dashed, thick] (d2) -- (d3);
+            \draw[-{Stealth[length=4pt]}, Terracotta, dashed, thick] (d3) -- (e4);
+
+            \node[anchor=west, color=Emerald, font=\scriptsize\bfseries] at (4.55, 1.2) {4 trips};
+            \node[anchor=west, color=Terracotta, font=\scriptsize\bfseries] at (4.55, 0.0) {4 trips};
+            \node[draw=Terracotta, fill=white, rounded corners=2pt, inner sep=3pt, font=\scriptsize] at (2.6, -0.78)
+                {8 trips share $E_1 \to E_4$, but exact overlap $= 4 < 5 \Rightarrow$ \textbf{\color{Terracotta}Splits}};
+        \end{tikzpicture}
+    \end{ecard}
+    \begin{ecard}[Terracotta]{white}
+        \footnotesize\textbf{\color{Terracotta}Limitations:} (1) \textbf{Exact matching} splits routes into $\sim 2\text{ km}$ fragments; (2) \textbf{Isolated time bins} cannot share patterns across hours; (3) \textbf{Local greedy choice} ignores global route likelihood.
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: NEW — DATA ENGINEERING & SPATIAL GRAPH PREPARATION
+% ==============================================================================
+\begin{frame}{Data Preparation \& Road Network Filtering}
+\framesubtitle{Preparing 150,681 connected Manhattan trips from 10.91M NYC taxi records}
+
+\centering
+\begin{tikzpicture}[
+    scale=0.80, transform shape,
+    dbox/.style={draw=RuleGray, fill=white, rounded corners=3pt, inner sep=4pt, align=center, font=\scriptsize, text width=76pt, minimum height=40pt},
+    ebox/.style={draw=Emerald, fill=EmeraldSoft, line width=0.8pt, rounded corners=3pt, inner sep=4pt, align=center, font=\scriptsize, text width=78pt, minimum height=40pt},
+    arr/.style={-{Stealth[length=4.5pt]}, thick, color=Terracotta}
+]
+    \node[dbox] (d1) {\textbf{1. Raw Taxi Data}\\Jan 2016 NYC CSV\\($10.91\text{M}$ rows)};
+    \node[dbox, right=9pt of d1] (d2) {\textbf{2. BBox Filter}\\Manhattan bounds\\(Lat / Lon crop)};
+    \node[ebox, right=9pt of d2] (d3) {\textbf{3. LSCC Graph}\\$4{,}944$ SCC nodes\\$10{,}137$ road edges};
+    \node[dbox, right=9pt of d3] (d4) {\textbf{4. Snap \& Reconstruct}\\Shortest path + stratified\\($\le 2{,}000$ trips/slice)};
+    \node[ebox, right=9pt of d4] (d5) {\textbf{5. Final Corpus}\\$150{,}681$ trips\\$96$ temporal slices};
+    \draw[arr] (d1) -- (d2);
+    \draw[arr] (d2) -- (d3);
+    \draw[arr] (d3) -- (d4);
+    \draw[arr] (d4) -- (d5);
+\end{tikzpicture}
+
+\vspace{6pt}
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Road Graph Filtering \& Path Reconstruction}
+        \begin{itemize}\footnotesize
+            \item \textbf{Manhattan Bounding Box:} $\text{Lat}\in[40.69, 40.88]$, $\text{Lon}\in[-74.03, -73.90]$.
+            \item \textbf{LSCC Pruning:} Keeps only edges in the \emph{Largest Strongly Connected Component} ($10{,}137$ drivable segments).
+            \item \textbf{Snapping \& Filtering:} Euclidean midpoint snapping + Dijkstra path reconstruction; retains trips with $3 \le L \le 80$ edges.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Train / Test Split (No Data Leakage)}
+        \begin{itemize}\footnotesize
+            \item \textbf{96 Time Slices:} $48$ half-hour windows $\times$ $2$ day types (Weekday vs.\ Weekend).
+            \item \textbf{Stratified Sample (Jan 2016):} $\le 2{,}000$ trips/slice across $96$ slices; $90\%$ train ($135{,}613$) / $10\%$ val ($15{,}068$).
+            \item \textbf{Unseen Test Days:} Both TopoScan and GCT-LM use identical Jan 2016 data and are tested on \textbf{unseen Feb 9 \& Feb 13, 2016}.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SECTION 02 DIVIDER
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Emerald] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \node[anchor=north east, font=\fontsize{110}{110}\selectfont\bfseries, color=HeroCard] at ([xshift=-22pt, yshift=-14pt]current page.north east) {02};
+\end{tikzpicture}
+
+\vspace*{45pt}
+\hspace*{16pt}\begin{minipage}{0.80\textwidth}
+    \raggedright
+    {\small\color{EmeraldSoft} Section 02}
+
+    \vspace{14pt}
+    {\fontsize{22}{26}\selectfont\bfseries\color{white}
+    GCT-LM Model\par}
+
+    \vspace{12pt}
+    {\fontsize{11}{15.5}\selectfont\color{EmeraldSoft}
+    Road-edge sequence modeling, circular time encoding across 48 bins, and graph adjacency masking\par}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 7: NLP PARADIGM SHIFT & LSCC TOKENIZATION
+% ==============================================================================
+\begin{frame}{Modeling Trajectories as Road Sequences}
+\framesubtitle{Formulating route discovery as next-edge prediction on a connected road graph}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.515\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \cardtitle[Emerald]{Sequence Modeling Mapping}
+        \scriptsize
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+            \toprule
+            \textbf{Sequence Concept} & \textbf{Meaning in GCT-LM} \\
+            \midrule
+            \textbf{Token} & Directed SUMO road edge $e_t$ \\
+            \textbf{Sequence} & Vehicle trip $[e_1, e_2, \dots, e_L]$ \\
+            \textbf{Valid Transitions} & Legal road turns $\mathcal{N}^+(e_t)$ \& one-ways \\
+            \textbf{Context} & Time-of-day bin ($b$) + Day type ($d$) \\
+            \textbf{Frequent Path} & \textbf{Soft Route} (high-probability corridor) \\
+            \textbf{Invalid Turn} & Disconnected road $\Rightarrow$ SUMO routing error \\
+            \bottomrule
+        \end{tabularx}
+    \end{ecard}
+
+    \column{0.46\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Road Vocabulary ($|\mathcal{V}| = 10{,}140$)}
+        \begin{itemize}\footnotesize
+            \item \textbf{Boundary Tokens:} \texttt{[PAD]} (index 0), \texttt{[BOS]} (start, 1), and \texttt{[EOS]} (end, 2).
+            \item \textbf{Road Tokens ($3 \dots 10{,}139$):} Each unique LSCC drivable edge gets a fixed integer ID.
+            \item \textbf{Trip Encoding:} $\mathbf{t} = [\texttt{BOS}, e_1, e_2, \dots, e_m, \texttt{EOS}]$.
+        \end{itemize}
+    \end{ecard}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \footnotesize\textbf{Why LSCC?} Every road in the LSCC can reach every other road, so vehicles never get stuck in dead-end streets.
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: MULTI-MODAL EMBEDDINGS & HARMONIC TIME CIRCLE
+% ==============================================================================
+\begin{frame}{Input Embeddings \& Circular Time Encoding}
+\framesubtitle{Combining road ID, step order, day type, and circular time of day}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.49\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \cardtitle[Emerald]{Combined Input Representation}
+        {\scriptsize
+        \[\mathbf{h}_t^{(0)} = \mathrm{LN}\big(\mathbf{E}_{\text{edge}}(e_t) + \mathbf{E}_{\text{pos}}(t) + \mathbf{E}_{\text{time}}(b) + \mathbf{E}_{\text{day}}(d)\big)\in\mathbb{R}^{256}\]
+        }
+        \vspace{-6pt}
+        \begin{itemize}\footnotesize
+            \item \textbf{Edge $\mathbf{E}_{\text{edge}}$:} 256-dim learned vector for road $e_t$.
+            \item \textbf{Position $\mathbf{E}_{\text{pos}}$:} Step index $t$ — distinguishes Northbound $[e_1, e_2]$ from Southbound $[e_2, e_1]$.
+            \item \textbf{Circular Time $\mathbf{E}_{\text{time}}$:} Smooth $\sin/\cos$ coordinates for bin $b \in \{0\dots 47\}$.
+            \item \textbf{Day Type $\mathbf{E}_{\text{day}}$:} Weekday ($0$) vs.\ Weekend ($1$).
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Circular Time Encoding (48 Bins)}
+        \centering
+        \begin{tikzpicture}[scale=0.98, transform shape]
+            \draw[->, gray!70, thin] (-1.55,0) -- (1.65,0) node[right, font=\tiny\bfseries, color=Muted] {$\cos\theta \in [-1,1]$};
+            \draw[->, gray!70, thin] (0,-1.45) -- (0,1.55) node[above, font=\tiny\bfseries, color=Muted] {$\sin\theta$};
+            \draw[Emerald, line width=1.4pt] (0,0) circle (1.15);
+            \foreach \k in {0,...,47} {
+                \pgfmathsetmacro{\ang}{90 - \k * 7.5}
+                \fill[EmeraldMid] ({\ang}:1.15) circle (1.0pt);
+            }
+            \fill[Terracotta] (90:1.15) circle (2.8pt);
+            \node[anchor=south west, font=\tiny\bfseries, color=Terracotta] at (85:1.21) {Bin 0 (00:00)};
+            \fill[Terracotta] (97.5:1.15) circle (2.5pt);
+            \node[anchor=south east, font=\tiny\bfseries, color=Terracotta] at (104:1.21) {Bin 47 (23:30)};
+            \fill[Emerald] (45:1.15) circle (2.2pt);
+            \fill[Terracotta] (37.5:1.15) circle (3.0pt);
+            \fill[Emerald] (30:1.15) circle (2.2pt);
+            \node[anchor=west, font=\tiny\bfseries, color=Ink] at (36:1.25) {03:00--04:00 AM};
+            \draw[Terracotta, thick] (48:1.03) arc (48:27:1.03);
+            \fill[Ink] (-37.5:1.15) circle (2.6pt);
+            \node[anchor=west, font=\tiny\bfseries, color=Ink] at (-37.5:1.24) {08:30 AM Rush};
+            \fill[Ink] (180:1.15) circle (2.6pt);
+            \node[anchor=east, font=\tiny\bfseries, color=Ink] at (180:1.24) {18:00};
+            \node[align=center, font=\tiny, color=Muted, fill=SandSoft, inner sep=1.5pt, rounded corners=2pt] at (0,0) {48 Bins\\24h Cycle\\Continuous};
+        \end{tikzpicture}
+        \par\vspace{2pt}\scriptsize\raggedright\color{Ink} 23:30 sits directly next to 00:00, and 03:30 AM smoothly shares patterns with 03:00 and 04:00 AM.
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: GCT-LM ARCHITECTURE & ZERO-HALLUCINATION MASK
+% ==============================================================================
+\begin{frame}{GCT-LM Architecture \& Adjacency Mask}
+\framesubtitle{Causal Transformer with a road-graph adjacency mask for valid transitions}
+
+\centering
+\begin{tikzpicture}[
+    scale=0.84, transform shape,
+    box/.style={draw=RuleGray, fill=white, rounded corners=3pt, inner sep=4pt, align=center, font=\footnotesize, minimum height=38pt},
+    accentbox/.style={draw=Emerald, fill=EmeraldSoft, line width=0.9pt, rounded corners=3pt, inner sep=4pt, align=center, font=\footnotesize, minimum height=38pt},
+    warnbox/.style={draw=Terracotta, fill=SandSoft, line width=0.9pt, rounded corners=3pt, inner sep=4pt, align=center, font=\footnotesize, minimum height=38pt},
+    arr/.style={-{Stealth[length=5pt]}, thick, color=Ink}
+]
+    \node[box, text width=72pt] (inp) {\textbf{4 Inputs}\\$e_t + t + b + d$\\$\in \mathbb{R}^{B\times L\times 256}$};
+    \node[accentbox, right=10pt of inp, text width=102pt] (trf) {\textbf{4-Layer Causal Transformer}\\8 Heads, $d_{\text{ff}}=1024$\\GELU $\cdot$ 8.44M Params};
+    \node[box, right=10pt of trf, text width=68pt] (head) {\textbf{Linear Head}\\Raw Logits $\mathbf{z}_t$\\$\in \mathbb{R}^{10{,}140}$};
+    \node[warnbox, right=10pt of head, text width=86pt] (mask) {\textbf{+ Graph Mask $\mathbf{M}_{\text{topo}}$}\\Legal turns: $0$\\Illegal turns: $-\infty$};
+    \node[accentbox, right=10pt of mask, text width=74pt] (prob) {\textbf{Softmax}\\$P(e_{t+1}\mid e_{\le t},b,d)$\\100\% Valid};
+
+    \draw[arr] (inp) -- (trf);
+    \draw[arr] (trf) -- (head);
+    \draw[arr] (head) -- (mask);
+    \draw[arr] (mask) -- (prob);
+\end{tikzpicture}
+
+\vspace{5pt}
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Preventing Invalid Road Transitions}
+        \footnotesize Before Softmax, every non-connected road $j \notin \mathcal{N}^+(e_t)$ in the Manhattan SUMO road graph is masked with $-\infty$:
+        \[z_{t,j} + (-\infty) = -\infty \;\Longrightarrow\; P(e_{t+1}=j) \equiv \mathbf{0.00\%}\]
+        \par\vspace{1pt}
+        \textbf{Checked:} 105,276 / 105,276 generated turns are valid.
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Offline Training \& Runtime Cost}
+        \begin{itemize}\footnotesize
+            \item \textbf{Causal Attention:} Predicts next edge strictly from past edges $e_{\le t}$ (matches forward motion).
+            \item \textbf{Training:} 5 epochs in \textbf{3.21 min} (GPU); Val Perplexity = \textbf{1.70} (narrows 10,140 roads to $\sim 1.7$ likely turns).
+            \item \textbf{Runtime:} Trained \emph{once offline}; live simulation reads saved lookup tables in $\mathcal{O}(1)$.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SECTION 03 DIVIDER
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Emerald] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \node[anchor=north east, font=\fontsize{110}{110}\selectfont\bfseries, color=HeroCard] at ([xshift=-22pt, yshift=-14pt]current page.north east) {03};
+\end{tikzpicture}
+
+\vspace*{45pt}
+\hspace*{16pt}\begin{minipage}{0.80\textwidth}
+    \raggedright
+    {\small\color{EmeraldSoft} Section 03}
+
+    \vspace{14pt}
+    {\fontsize{22}{26}\selectfont\bfseries\color{white}
+    Corridor Extraction \& Dispatch\par}
+
+    \vspace{12pt}
+    {\fontsize{11}{15.5}\selectfont\color{EmeraldSoft}
+    Constrained beam search, coverage tiers, Layer-2 transfer graph, and live SUMO dispatch\par}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: CORRIDOR EXTRACTION (BEAM SEARCH & COVERAGE TIERS)
+% ==============================================================================
+\begin{frame}{Corridor Extraction: Beam Search \& Coverage Tiers}
+\framesubtitle{Generating 4--7 km continuous corridors and selecting coverage tiers}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.48\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \cardtitle[Emerald]{Constrained Beam Search}
+        \footnotesize From top 60 busy origin seeds per slice, track \textbf{5 parallel beams} (beam width $= 5$) up to \textbf{120 steps}:
+        {\scriptsize
+        \[\text{Corridor}^* = \arg\max \frac{1}{m^\gamma} \sum_{t=1}^{m-1} \log P(e_{t+1}\mid e_{\le t}, b, d)\]
+        }
+        \vspace{-6pt}
+        \begin{itemize}\footnotesize
+            \item \textbf{Connected Paths:} Enforced by $\mathbf{M}_{\text{topo}}$.
+            \item \textbf{No Loops:} Blocks revisiting any $e \in \text{beam}$.
+            \item \textbf{Length Normalization ($\gamma=0.7$):} Avoids favoring short paths; reaches up to \textbf{6.89 km (83 edges)}.
+            \item \textbf{Filtering:} Length $\ge 1.5\text{ km}$ \& edge overlap $\le 70\%$.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.495\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Trip Coverage Condition}
+        \footnotesize Place virtual stops $s_0, \dots, s_K$ every $\sim 250\text{ m}$. A trip $(O,D)$ is covered iff:
+        \begin{enumerate}\scriptsize
+            \item Origin $O$ within $500\text{ m}$ of some stop $i$,
+            \item Dest $D$ within $500\text{ m}$ of some stop $j$, and
+            \item \textbf{Forward order:} $\mathbf{i < j}$ (pickup upstream of dropoff).
+        \end{enumerate}
+    \end{ecard}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Coverage-Based Corridor Selection}
+        \footnotesize Greedy set cover iteratively adds the corridor covering the most \emph{newly uncovered} trips up to each target tier:\par\vspace{4pt}
+        \centering
+        \softpill{Emerald}{Cov60\% (~7)} \hspace{2pt}
+        \softpill{Emerald}{Cov70\% (~9)} \hspace{2pt}
+        \pill[Emerald]{Cov80\% (~12)} \hspace{2pt}
+        \softpill{Terracotta}{Cov90+ (17--28)}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 11: DUAL TRANSFER OVERLAY GRAPH (LAYER 2)
+% ==============================================================================
+\begin{frame}{Layer-2 Transfer Graph Between Soft Routes}
+\framesubtitle{``Soft routes as nodes, and the transfer link between them as edges''}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.515\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \cardtitle[Emerald]{3-Layer System Structure}
+        \centering
+        \begin{tikzpicture}[scale=0.86, transform shape, every node/.style={font=\scriptsize}]
+            % Layer 2
+            \fill[SandSoft, rounded corners=3pt] (-0.2, 2.5) rectangle (6.6, 4.15);
+            \draw[Terracotta, thick, rounded corners=3pt] (-0.2, 2.5) rectangle (6.6, 4.15);
+            \node[anchor=north west, font=\scriptsize\bfseries, color=Terracotta] at (-0.05, 4.08) {Layer 2: Transfer Graph $\mathcal{G}_{\text{transfer}}$};
+            \node[draw=Emerald, fill=white, rounded corners=2pt, inner sep=3pt] (r1) at (0.85, 3.05) {$R_1$: 5th Ave};
+            \node[draw=Emerald, fill=white, rounded corners=2pt, inner sep=3pt] (r3) at (3.25, 3.05) {$R_3$: 42nd St};
+            \node[draw=Emerald, fill=white, rounded corners=2pt, inner sep=3pt] (r2) at (5.65, 3.05) {$R_2$: FDR Dr};
+            \draw[-{Stealth[length=4pt]}, Terracotta, thick] (r1) -- node[above=2pt, font=\tiny\bfseries, color=Terracotta]{Walk $\le 400\text{m}$} (r3);
+            \draw[-{Stealth[length=4pt]}, Terracotta, thick] (r3) -- node[above=2pt, font=\tiny\bfseries, color=Emerald]{Hub $0\text{m}$} (r2);
+
+            % Layer 1
+            \fill[EmeraldSoft, rounded corners=3pt] (-0.2, 1.15) rectangle (6.6, 2.25);
+            \draw[Emerald, thick, rounded corners=3pt] (-0.2, 1.15) rectangle (6.6, 2.25);
+            \node[anchor=north west, font=\scriptsize\bfseries, color=Emerald] at (-0.05, 2.18) {Layer 1: GCT-LM Soft Routes};
+            \node[font=\fontsize{6.5}{7.5}\selectfont, color=Ink] at (3.2, 1.52) {Shared Vehicle Corridors $\cdot$ 500m Walk Access $\cdot$ $\Omega_k$ Balance};
+
+            % Layer 0
+            \fill[white, rounded corners=3pt] (-0.2, 0.0) rectangle (6.6, 0.92);
+            \draw[RuleGray, thick, rounded corners=3pt] (-0.2, 0.0) rectangle (6.6, 0.92);
+            \node[anchor=north west, font=\scriptsize\bfseries, color=Muted] at (-0.05, 0.86) {Layer 0: SUMO Road Network};
+            \node[font=\fontsize{6.5}{7.5}\selectfont, color=Muted] at (3.2, 0.34) {Manhattan Road Graph $\cdot$ 10,137 LSCC Edges $\cdot$ TraCI Physics};
+
+            \draw[-{Stealth[length=4pt]}, Muted] (3.2, 2.5) -- (3.2, 2.25);
+            \draw[-{Stealth[length=4pt]}, Muted] (3.2, 1.15) -- (3.2, 0.92);
+        \end{tikzpicture}
+    \end{ecard}
+
+    \column{0.46\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Transfer Cost $W_{ij}$}
+        \footnotesize
+        \[W_{ij} = \frac{d_{\text{walk}}(R_i, R_j)}{1.2\text{ m/s}} + \omega_{\text{transfer}} + \mathbb{E}[t_{\text{wait}}(R_j)]\]
+        \par\vspace{1pt}
+        Link exists if downstream $R_i$ passes within $\mathbf{d_{\text{walk}} \le 400\text{ m}}$ of upstream $R_j$ ($\omega = 180\text{ s}$ penalty).
+    \end{ecard}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{3-Stage Matching \& Walking}
+        \begin{itemize}\scriptsize
+            \item \textbf{1-Hop:} Direct corridor within 500 m.
+            \item \textbf{2-Hop:} Board $R_a \to$ walk $\le 400\text{ m}$ (or 0 m hub) $\to$ switch to $R_b$.
+            \item \textbf{Fallback:} Direct point-to-point vehicle.
+            \item \textbf{Why walking?} Vehicles skip curb waiting/detours and keep serving riders.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: NEW — DOWNSTREAM INTEGRATION IN SUMO
+% ==============================================================================
+\begin{frame}{Integration with Live SUMO Dispatch}
+\framesubtitle{How precomputed soft routes are used for pooling, balancing, and parking}
+
+{\tcbset{equal height group=S12}
+\begin{columns}[T, onlytextwidth]
+    \column{0.32\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{1. Corridor Pooling ($k=3,4$)}
+        \begin{itemize}\footnotesize
+            \item Riders within $500\text{ m}$ are matched to vehicles assigned to that corridor.
+            \item Vehicles stay along main avenues, picking up multiple riders with minimal detour.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.32\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{2. Supply-Demand Balance ($\Omega_k$)}
+        \footnotesize Live supply vs.\ demand per corridor:
+        \[\Omega_k = \frac{D_k - S_k}{D_k + S_k} \in [-1, +1]\]
+        \vspace{-4pt}
+        \begin{itemize}\scriptsize
+            \item \textbf{High Demand ($\Omega_k > +0.3$):} Redirects idle vehicles toward busy corridors.
+            \item \textbf{Match Probability:} Tracks live match rate $P(\text{match})$.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.32\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{3. Virtual Parking}
+        \begin{itemize}\footnotesize
+            \item During quiet hours ($\Omega_k < -0.3$), excess vehicles leave active lanes into \textbf{Virtual Parking}.
+            \item Reduces empty cruising and congestion, returning vehicles as rush demand rises.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+}
+
+\vspace{5pt}
+\begin{ecard}[Emerald]{white}
+    \centering\footnotesize\textbf{Low Runtime Cost:} Corridor tables load once at startup, giving $\mathcal{O}(1)$ lookups at each 30-second SUMO step without running the neural network live.
+\end{ecard}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 13: SECTION DIVIDER (BENCHMARKS)
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Terracotta] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \node[anchor=north east, font=\fontsize{110}{110}\selectfont\bfseries, color=HeroCard] at ([xshift=-22pt, yshift=-14pt]current page.north east) {04};
+\end{tikzpicture}
+
+\vspace*{45pt}
+\hspace*{16pt}\begin{minipage}{0.80\textwidth}
+    \raggedright
+    {\small\color{EmeraldSoft} Section 04}
+
+    \vspace{14pt}
+    {\fontsize{22}{26}\selectfont\bfseries\color{white}
+    Experimental Results \& SUMO Evaluation\par}
+
+    \vspace{12pt}
+    {\fontsize{11}{15.5}\selectfont\color{EmeraldSoft}
+    60 Simulation Runs Across 6 Campaigns $\cdot$ Trained on Jan 2016 (150,681 Trips) $\cdot$ Tested on Unseen Feb 9 (Tue) \& Feb 13 (Sat), 2016\par}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 14: TRAINING CONVERGENCE & CONTROLLED CORRIDOR BENCHMARK
+% ==============================================================================
+\begin{frame}{Training Convergence \& Corridor Comparison}
+\framesubtitle{Same training set: 150,681 Jan 2016 Manhattan trips across 96 time slices on the same road graph}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.46\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \cardtitle[Emerald]{GCT-LM Training Curve (3.21 min GPU)}
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\linewidth, height=3.35cm,
+                xlabel={\scriptsize Epoch},
+                ylabel={\scriptsize Loss / Perplexity},
+                xmin=1, xmax=5, xtick={1,2,3,4,5},
+                ymin=0.35, ymax=2.05,
+                grid=major, grid style={RuleGray, dashed},
+                legend style={at={(0.5,1.04)}, anchor=south, legend columns=3, font=\tiny, draw=RuleGray, fill=white},
+                tick label style={font=\scriptsize},
+                label style={font=\scriptsize}
+            ]
+            \addplot[Terracotta, thick, mark=*] coordinates {(1,1.5136)(2,0.5792)(3,0.5344)(4,0.5112)(5,0.4969)};
+            \addlegendentry{Train (0.50)}
+            \addplot[Emerald, thick, mark=square*] coordinates {(1,0.6130)(2,0.5662)(3,0.5459)(4,0.5345)(5,0.5303)};
+            \addlegendentry{Val (0.53)}
+            \addplot[Ink, dashed, thick, mark=triangle*] coordinates {(1,1.85)(2,1.76)(3,1.73)(4,1.71)(5,1.70)};
+            \addlegendentry{PPL (1.70)}
+            \end{axis}
+        \end{tikzpicture}
+        \par\scriptsize\color{Muted} Perplexity = \textbf{1.70}: out of 10,140 roads, GCT-LM narrows the next segment to $\sim 1.7$ likely choices.
+    \end{ecard}
+
+    \column{0.515\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Weekday Comparison: TopoScan vs.\ GCT-LM}
+        \scriptsize
+        \renewcommand{\arraystretch}{1.12}
+        \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+            \toprule
+            \textbf{Metric (Jan 2016)} & \textbf{TopoScan} & \textbf{GCT-LM} & \textbf{Change} \\
+            \midrule
+            Corridors / Bin & 49.2 & \textbf{28.0} & $-43\%$ \\
+            Avg Corridor Length & 2.01 km & \textbf{4.47 km} & \textbf{+122.5\%} \\
+            Max Corridor Length & 4.73 km & \textbf{6.82 km}* & +44.2\% \\
+            Avg Edge Depth & 34.5 & \textbf{79.3} & \textbf{+129.9\%} \\
+            SUMO Routability & 100\% & \textbf{100\%} & 105k turns \\
+            Direct 1-Hop Cov & 36.3\% & \textbf{50.0\%} & \textbf{+13.7 pts} \\
+            2-Hop Overlay Reach & 70.2\% & \textbf{77.4\%} & \textbf{+7.2 pts} \\
+            \bottomrule
+        \end{tabularx}
+        \par\vspace{2pt}
+        {\tiny *6.82 km Weekday / 6.89 km Weekend. Full extracted pools on the same LSCC dataset (coverage tiers select 7--28 corridors/bin).}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: CAMPAIGN 1 — 24-HR HEAD-TO-HEAD SUMO BENCHMARK
+% ==============================================================================
+\begin{frame}{Campaign 1: 24-Hour SUMO Comparison (TopoScan vs.\ GCT-LM)}
+\framesubtitle{Tested on unseen Feb 9 (Tue, 49,525 req) \& Feb 13 (Sat, 63,112 req) $\cdot$ 300 vehicles, $k=4$}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.32\textwidth}
+    \begin{kpicard}[Emerald]{MORE RIDERS SERVED}
+        {\normalsize\bfseries\color{Emerald} +2,714} \hspace{2pt} {\scriptsize\color{Muted} (+1,179 Tue / +1,535 Sat)}
+    \end{kpicard}
+    \column{0.32\textwidth}
+    \begin{kpicard}[Terracotta]{FEWER TIMEOUTS}
+        {\normalsize\bfseries\color{Terracotta} -2,697} \hspace{2pt} {\scriptsize\color{Muted} (-7.6\% Tue / -6.2\% Sat)}
+    \end{kpicard}
+    \column{0.32\textwidth}
+    \begin{kpicard}[Emerald]{LOWER SYSTEM COST}
+        {\normalsize\bfseries\color{Emerald} -6.3\% / -5.3\%} \hspace{2pt} {\scriptsize\color{Muted} (Tue / Sat)}
+    \end{kpicard}
+\end{columns}
+
+\vspace{-1pt}
+\begin{columns}[T, onlytextwidth]
+    \column{0.55\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \scriptsize
+        \renewcommand{\arraystretch}{0.98}
+        \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrr@{}}
+            \toprule
+            \textbf{Metric} & \textbf{TopoScan} & \textbf{GCT-LM} & \textbf{$\Delta$} \\
+            \midrule
+            \multicolumn{4}{@{}l}{\textbf{\color{Emerald}Tuesday Weekday (49,525 requests)}} \\
+            Completed (Rate) & 34,016 (68.7\%) & \textbf{35,195 (71.1\%)} & \textbf{+1,179} \\
+            Timeout Rejections & 15,469 & \textbf{14,292} & \textbf{-1,177} \\
+            In-Vehicle Time & 1,060.7 s & \textbf{1,020.8 s} & \textbf{-39.9 s} \\
+            Total System Cost & 919,164 & \textbf{860,998} & \textbf{-6.3\%} \\
+            \midrule
+            \multicolumn{4}{@{}l}{\textbf{\color{Terracotta}Saturday Weekend (63,112 requests)}} \\
+            Completed (Rate) & 38,415 (61.2\%) & \textbf{39,950 (63.6\%)} & \textbf{+1,535} \\
+            Timeout Rejections & 24,363 & \textbf{22,843} & \textbf{-1,520} \\
+            In-Vehicle Time & 1,031.4 s & \textbf{1,006.2 s} & \textbf{-25.2 s} \\
+            Total System Cost & 1,371,688 & \textbf{1,298,487} & \textbf{-5.3\%} \\
+            \bottomrule
+        \end{tabularx}
+    \end{ecard}
+
+    \column{0.425\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{System Cost ($\times 10^3$, Lower is Better)}
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar=10pt, bar width=12pt,
+                width=\linewidth, height=2.95cm,
+                symbolic x coords={Tuesday, Saturday},
+                xtick=data,
+                ymin=0, ymax=1800,
+                ylabel={\scriptsize Cost ($\times 10^3$)},
+                nodes near coords,
+                nodes near coords style={font=\fontsize{5.5}{6}\selectfont\bfseries, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill, /pgf/number format/1000 sep={}},
+                legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\tiny, draw=RuleGray, fill=white},
+                grid=major, grid style={RuleGray, dashed},
+                tick label style={font=\scriptsize},
+                enlarge x limits=0.42
+            ]
+            \addplot[fill=Terracotta, draw=none] coordinates {(Tuesday,919.2)(Saturday,1371.7)};
+            \addlegendentry{TopoScan}
+            \addplot[fill=Emerald, draw=none] coordinates {(Tuesday,861.0)(Saturday,1298.5)};
+            \addlegendentry{GCT-LM}
+            \end{axis}
+        \end{tikzpicture}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16: CAMPAIGNS 2 & 3 — DISPATCH STRATEGY & COVERAGE TIERS
+% ==============================================================================
+\begin{frame}{Campaigns 2 \& 3: Dispatch Policy \& Coverage Tiers}
+\framesubtitle{Comparing predictive vs.\ reactive dispatch, and fallback reduction across coverage tiers}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.46\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Campaign 2: Predictive vs.\ Reactive}
+        \begin{itemize}\footnotesize
+            \item Tested a \textbf{predictive dispatcher} (15-min lookahead, Boltzmann $\beta=1.8$, 70/30 reserve/feeder split) against Pure Reactive on 300 vehicles.
+            \item \textbf{Result:} \textbf{Pure Reactive} served more riders:
+            \begin{itemize}\scriptsize
+                \item \textbf{Tuesday:} 35,325 (71.4\%) vs.\ 34,726 (70.2\%)
+                \item \textbf{Saturday:} 39,545 (63.0\%) vs.\ 38,771 (61.8\%)
+            \end{itemize}
+            \item \textbf{Reason:} When the fleet is busy, moving vehicles empty takes them away from riders waiting right now.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.515\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Campaign 3: Unpooled Fallback Drops Across Tiers (\%)}
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar=4pt, bar width=9pt,
+                width=\linewidth, height=3.45cm,
+                symbolic x coords={Cov60, Cov70, Cov80, Cov90},
+                xtick=data,
+                ymin=0, ymax=42,
+                ylabel={\scriptsize Fallback Share (\%)},
+                nodes near coords,
+                nodes near coords style={font=\fontsize{5.5}{6}\selectfont\bfseries, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/fixed zerofill},
+                legend style={at={(0.98,0.98)}, anchor=north east, font=\tiny, draw=RuleGray, fill=white},
+                grid=major, grid style={RuleGray, dashed},
+                tick label style={font=\scriptsize},
+                enlarge x limits=0.22
+            ]
+            \addplot[fill=Emerald, draw=none] coordinates {(Cov60,34.1)(Cov70,26.5)(Cov80,20.3)(Cov90,14.2)};
+            \addlegendentry{Tuesday}
+            \addplot[fill=Terracotta, draw=none] coordinates {(Cov60,30.1)(Cov70,23.5)(Cov80,18.3)(Cov90,13.0)};
+            \addlegendentry{Saturday}
+            \end{axis}
+        \end{tikzpicture}
+        \par\scriptsize\color{Ink} Higher coverage shifts riders onto shared corridors (fallback $<10\%$ at Cov100), showing a trade-off between spreading vehicles thin (Cov80) and better transfer connectivity (Cov90).
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 17: NEW — CAMPAIGNS 4 & 5: FLEET ELASTICITY & POOLING CAPACITY
+% ==============================================================================
+\begin{frame}{Campaigns 4 \& 5: Fleet Size \& Max Subset Size ($k=3, 4$)}
+\framesubtitle{Varying fleet size (300 $\to$ 500 vehicles) and max subset size ($k$) across 24 runs}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Campaign 4: Fleet Size Scaling (Cov80\%)}
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\linewidth, height=3.55cm,
+                xlabel={\scriptsize Active Fleet Size (Vehicles)},
+                ylabel={\scriptsize Service Rate (\%)},
+                xtick={300,400,500},
+                ymin=58, ymax=98,
+                grid=major, grid style={RuleGray, dashed},
+                legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, draw=RuleGray, fill=white},
+                tick label style={font=\scriptsize},
+                label style={font=\scriptsize}
+            ]
+            \addplot[Emerald, thick, mark=*] coordinates {(300,71.4)(400,83.4)(500,92.8)};
+            \addlegendentry{Tuesday}
+            \addplot[Terracotta, thick, mark=square*] coordinates {(300,63.0)(400,73.1)(500,81.2)};
+            \addlegendentry{Saturday}
+            \end{axis}
+        \end{tikzpicture}
+        \par\scriptsize\color{Ink} Adding 200 vehicles serves \textbf{+10,586 riders (Tue)} / \textbf{+11,422 (Sat)} and cuts system cost by \textbf{59.7\%} ($855.7\text{k} \to 345.2\text{k}$ on Tuesday).
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Campaign 5: Max Subset Size (Tue, 300 Veh)}
+        \begin{tikzpicture}
+            \begin{axis}[
+                width=\linewidth, height=3.55cm,
+                xlabel={\scriptsize Demand Coverage Tier (\%)},
+                ylabel={\scriptsize Service Rate (\%)},
+                xtick={1,2,3,4,5,6},
+                xticklabels={60, 70, 80, 90, 95, 100},
+                ymin=65, ymax=77,
+                grid=major, grid style={RuleGray, dashed},
+                legend style={at={(0.03,0.97)}, anchor=north west, font=\tiny, draw=RuleGray, fill=white},
+                tick label style={font=\scriptsize},
+                label style={font=\scriptsize}
+            ]
+            \addplot[Terracotta, dashed, thick, mark=triangle*] coordinates {(1,67.3)(2,67.4)(3,70.1)(4,71.6)(5,69.8)(6,71.3)};
+            \addlegendentry{Subset $k=3$}
+            \addplot[Emerald, thick, mark=*] coordinates {(1,70.1)(2,68.9)(3,71.9)(4,72.7)(5,73.1)(6,74.4)};
+            \addlegendentry{Subset $k=4$}
+            \end{axis}
+        \end{tikzpicture}
+        \par\scriptsize\color{Ink} $k=4$ consistently adds \textbf{+800 to +2,841 trips} over $k=3$ across all tiers (up to \textbf{74.4\% Tue} / \textbf{67.9\% Sat}).
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 18: CAMPAIGN 6 — 100% FULL DEMAND TUESDAY
+% ==============================================================================
+\begin{frame}{Campaign 6: Full-Demand Simulation (Tuesday Weekday)}
+\framesubtitle{325,027 real weekday trips $\cdot$ 4,000 vehicles $\cdot$ 100\% coverage tier, subset size $k=3$}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.65\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \centering
+        \includegraphics[width=\linewidth, height=0.55\textheight, keepaspectratio]{../../experiments/eval_100pct_fleet4000/results/tuesday_cov100_k3_fleet4000/diurnal_curves_nlp.png}
+    \end{ecard}
+
+    \column{0.325\textwidth}
+    \begin{kpicard}[Emerald]{COMPLETED TRIPS}
+        \raggedright{\normalsize\bfseries\color{Emerald} 295,435 / 325,027}\par\vspace{0.5pt}{\scriptsize\color{Muted} \textbf{90.9\%} total (\textbf{91.0\%} resolved)}
+    \end{kpicard}
+    \vspace{-2pt}
+    \begin{kpicard}[Terracotta]{AVERAGE WAIT TIME}
+        \raggedright{\normalsize\bfseries\color{Terracotta} 515.5 s} \hspace{2pt} {\scriptsize\color{Muted} ($\sim 8.6\text{ min}$ avg wait)}
+    \end{kpicard}
+    \vspace{-2pt}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Weekday Observations}
+        \begin{itemize}\scriptsize
+            \item \textbf{Daily Peaks:} Tracks 08:00 AM \& 18:00--20:00 spikes.
+            \item \textbf{Pooling:} Averages \textbf{2.2--2.4 riders/veh.}
+            \item \textbf{Virtual Parking:} Parks 01:00--06:00 AM; $\sim 75\%$ active service at peak.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19: CAMPAIGN 6 — 100% FULL DEMAND SATURDAY
+% ==============================================================================
+\begin{frame}{Campaign 6: Full-Demand Simulation (Saturday Weekend)}
+\framesubtitle{399,130 real weekend trips $\cdot$ 4,000 vehicles $\cdot$ 100\% coverage tier, subset size $k=3$}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.65\textwidth}
+    \begin{ecard}[Terracotta]{white}
+        \centering
+        \includegraphics[width=\linewidth, height=0.55\textheight, keepaspectratio]{../../experiments/eval_100pct_fleet4000/results/saturday_cov100_k3_fleet4000/diurnal_curves_nlp.png}
+    \end{ecard}
+
+    \column{0.325\textwidth}
+    \begin{kpicard}[Emerald]{COMPLETED TRIPS}
+        \raggedright{\normalsize\bfseries\color{Emerald} 349,482 / 399,130}\par\vspace{0.5pt}{\scriptsize\color{Muted} \textbf{87.6\%} total (\textbf{88.0\%} resolved)}
+    \end{kpicard}
+    \vspace{-2pt}
+    \begin{kpicard}[Terracotta]{AVERAGE WAIT TIME}
+        \raggedright{\normalsize\bfseries\color{Terracotta} 481.2 s} \hspace{2pt} {\scriptsize\color{Muted} ($\sim 8.0\text{ min}$ avg wait)}
+    \end{kpicard}
+    \vspace{-2pt}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Weekend Observations}
+        \begin{itemize}\scriptsize
+            \item \textbf{Day-Type Shift:} 00:00--02:00 AM nightlife spike \& broad afternoon plateau.
+            \item \textbf{Utilization:} \textbf{2.3--2.4} riders/veh for 12+ hours.
+            \item \textbf{Runtime:} No live neural inference at $\sim 400\text{k}$ daily trips.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20: CLOSING HERO SLIDE
+% ==============================================================================
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture, overlay]
+    \fill[HeroBg] (current page.south west) rectangle (current page.north east);
+    \fill[Emerald] (current page.south west) rectangle ([xshift=13pt]current page.north west);
+    \fill[Terracotta] ([xshift=13pt]current page.south west) rectangle ([xshift=17pt]current page.north west);
+\end{tikzpicture}
+
+\vspace*{40pt}
+\hspace*{16pt}\begin{minipage}{0.85\textwidth}
+    \raggedright
+    {\fontsize{26}{30}\selectfont\bfseries\color{white}
+    Thank You\par}
+
+    \vspace{12pt}
+    {\fontsize{12}{16}\selectfont\color{EmeraldSoft}
+    GCT-LM discovers \textbf{2.2$\times$ longer corridors} with \textbf{100\% valid road transitions}, serving \textbf{$\sim$91\% of full weekday demand} in Manhattan without runtime ML overhead.\par}
+
+    \vspace{14pt}
+    {\normalsize\color{EmeraldSoft} Questions \& Discussion\par}
+
+    \vspace{12pt}
+    {\color{EmeraldMid}\rule{0.38\textwidth}{1pt}}\par
+    \vspace{10pt}
+    {\small\color{EmeraldSoft}\textbf{Viswa Vignan} $\cdot$ Under the Guidance of \textbf{Prof.\ Manish Chaturvedi}}
+\end{minipage}
+\end{frame}
+
+% ==============================================================================
+% BACKUP SLIDE B1: EXACT 8.44M PARAMETER BUDGET
+% ==============================================================================
+\backupframetrue
+\begin{frame}{Backup B1: Model Parameters \& Training Setup}
+\framesubtitle{Complete trainable parameter breakdown ($d_{\text{model}}=256$, $n_{\text{heads}}=8$, $n_{\text{layers}}=4$, $d_{\text{ff}}=1024$)}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.585\textwidth}
+    \begin{ecard}[Emerald]{white}
+        \scriptsize
+        \renewcommand{\arraystretch}{1.14}
+        \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcr@{}}
+            \toprule
+            \textbf{Layer / Component} & \textbf{Shape / Formula} & \textbf{Parameters} \\
+            \midrule
+            Edge Embedding $\mathbf{E}_{\text{edge}}$ & $10{,}140 \times 256$ & 2,595,840 \\
+            Position Embedding $\mathbf{E}_{\text{pos}}$ & $256 \times 256$ & 65,536 \\
+            Harmonic Time $\mathbf{E}_{\text{time}}$ & $48 \times 256$ & 12,288 \\
+            Day-Type Embedding $\mathbf{E}_{\text{day}}$ & $2 \times 256$ & 512 \\
+            Embed + Final LayerNorms & $2 \times (2 \times 256)$ & 1,024 \\
+            4$\times$ Causal Transformer Blocks & $\approx 790{,}784 \times 4$ & 3,163,136 \\
+            LM Output Projection Head & $256 \times 10{,}140 + 10{,}140$ & 2,605,980 \\
+            \midrule
+            \textbf{Total Trainable Parameters} & $\sim 32.2\text{ MB}$ & \textbf{8,440,220} \\
+            \bottomrule
+        \end{tabularx}
+    \end{ecard}
+
+    \column{0.39\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Training Hyperparameters}
+        \begin{itemize}\footnotesize
+            \item \textbf{Optimizer:} AdamW ($\text{wd}=0.01$)
+            \item \textbf{LR Schedule:} Cosine ($5\times 10^{-4} \to 0$)
+            \item \textbf{Batch / Epochs:} $128$ / $5$ epochs
+            \item \textbf{Train / Val:} $135{,}613$ / $15{,}068$ trips
+            \item \textbf{Precision:} Mixed precision AMP (CUDA)
+            \item \textbf{Dropout / Clip:} $0.1$ / $1.0$
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% BACKUP SLIDE B2: DILUTION VS PERCOLATION & PREDICTIVE DISPATCH
+% ==============================================================================
+\begin{frame}{Backup B2: Coverage Trade-Off \& Predictive Dispatch Rules}
+\framesubtitle{Why Cov80\% dips slightly and how predictive dispatch rules operate}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Why Cov80\% Dips Slightly vs.\ Cov70\% / Cov90\%}
+        \begin{itemize}\footnotesize
+            \item \textbf{Cov70\% ($\sim 9$ trunks):} 300 vehicles maintain dense headways ($\sim 60\text{ s}$) on core avenues.
+            \item \textbf{Cov80\% ($\sim 12$ trunks):} Adding 3 secondary branches spreads vehicles thin across more avenues, raising wait times slightly.
+            \item \textbf{Cov90\% ($\sim 17+$ corridors):} Transfer links jump from $38$ to $68.6$ ($+80.5\%$), connecting secondary branches into a usable transfer network.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Predictive Dispatch Rules}
+        \begin{enumerate}\scriptsize
+            \item \textbf{Upstream Ingress Targeting:} Patrols aim for first 25\% mouth of corridor $C_k$.
+            \item \textbf{15-Min Rolling Lookahead ($\tau=900\text{ s}$):} Smoothly blends Bin $b$ \& Bin $b+1$ priors.
+            \item \textbf{Boltzmann Softmax ($\beta=1.8$):} Prevents all idle vehicles herding to one hotspot.
+            \item \textbf{70/30 Split:} 70\% local Virtual Reserve + 30\% anticipatory feeders.
+            \item \textbf{Lead-Time Gate:} Rejects dispatches if transit time $> 900\text{ s}$.
+            \item \textbf{Re-Virtual Parking:} Unmatched feeders re-park cleanly at terminus.
+        \end{enumerate}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% BACKUP SLIDE B3: LIMITATIONS & FUTURE WORK
+% ==============================================================================
+\begin{frame}{Backup B3: Limitations \& Future Work}
+\framesubtitle{Practical boundaries of the current study and promising next research directions}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.485\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{Current Limitations}
+        \begin{itemize}\footnotesize
+            \item \textbf{OD-to-Path Reconstruction:} Public NYC taxi logs record only pickup/dropoff coordinates, so training trips were reconstructed via static Dijkstra shortest paths.
+            \item \textbf{Static Edge Costs:} Link transitions do not yet dynamically adapt to time-varying road congestion speeds.
+            \item \textbf{Busy Fleet Regime:} Predictive rebalancing underperformed at 300 vehicles because few vehicles were idle during peak hours.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.485\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{Future Research Directions}
+        \begin{itemize}\footnotesize
+            \item \textbf{Raw GPS Fine-Tuning:} Replace shortest-path reconstruction with real GPS breadcrumb traces to capture driver detours directly.
+            \item \textbf{Congestion-Aware Conditioning:} Include real-time link speed or travel-time buckets inside the embedding stream.
+            \item \textbf{Public Transit Links:} Extend $\mathcal{G}_{\text{transfer}}$ to connect soft routes directly with NYC subway stations.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% BACKUP SLIDE B4: SYSTEM COST FORMULATION
+% ==============================================================================
+\begin{frame}{Backup B4: System Cost Formulation}
+\framesubtitle{Objective components accumulated over each 24-hour SUMO simulation}
+
+\begin{ecard}[Emerald]{white}
+    \cardtitle[Emerald]{1. Total 24-Hour System Cost}
+    {\centering\footnotesize $\displaystyle C_{\text{total}} = \sum_{t,\,v} \gamma\, C^{\text{km}}_v\, d_v(t) \;+\; \sum_{a} C_{\text{assign}}(a) \;+\; \lambda \cdot N_{\text{rejected}}$\par}
+    \vspace{2pt}
+    {\scriptsize\centering $\gamma\, C^{\text{km}}_v\, d_v(t)$: step vehicle distance cost $\cdot$ $C_{\text{assign}}(a)$: assignment cost $\cdot$ $\lambda\, N_{\text{rejected}}$: timeout rejection penalty.\par}
+\end{ecard}
+
+\begin{columns}[T, onlytextwidth]
+    \column{0.56\textwidth}
+    \begin{ecard}[Emerald]{EmeraldSoft}
+        \cardtitle[Emerald]{2. Per-Assignment Cost ($C_{\text{assign}}$)}
+        {\centering\scriptsize $\displaystyle \begin{aligned}
+        C_{\text{assign}} &= \gamma\, C^{\text{km}}_v\, \frac{\delta_v}{1000} + \alpha \sum_{p \in S} W_{\text{walk}}(p) \\
+        &\quad + \beta \sum_{p \in S} \max\!\big(0,\; t_{\text{veh}}(p) - T_{\text{ideal}}(p)\big) + \mu\,(\text{Cap}_v - |S|)
+        \end{aligned}$\par}
+        \vspace{2pt}
+        \begin{itemize}\scriptsize
+            \item $\delta_v$: added vehicle detour distance (m) for subset $S$.
+            \item $\alpha \sum W_{\text{walk}}(p)$: weighted passenger walk discomfort.
+            \item $\beta \sum \max(0, t_{\text{veh}} - T_{\text{ideal}})$: excess in-vehicle time.
+            \item $\mu\,(\text{Cap}_v - |S|)$: penalty for unused empty seats.
+        \end{itemize}
+    \end{ecard}
+
+    \column{0.415\textwidth}
+    \begin{ecard}[Terracotta]{SandSoft}
+        \cardtitle[Terracotta]{3. Walking Discomfort ($W_{\text{walk}}$)}
+        {\centering\scriptsize $\displaystyle W_{\text{walk}}(p) = \big(1 - e^{-1.71\, d_{\text{pick}}^{\text{mi}}}\big) + \big(1 - e^{-1.71\, d_{\text{drop}}^{\text{mi}}}\big)$\par}
+        \vspace{3pt}
+        \begin{itemize}\scriptsize
+            \item $d_{\text{pick}}^{\text{mi}},\, d_{\text{drop}}^{\text{mi}}$: pickup and dropoff walk distances in miles ($W_{\text{walk}}(p) \in [0, 2]$).
+            \item \textbf{Dispatch vs.\ Accounting:} Live matching subtracts an undersupply bonus $B(\Omega_k)$ to prioritize busy corridors, while $C_{\text{total}}$ logs pure physical cost.
+        \end{itemize}
+    \end{ecard}
+\end{columns}
+\end{frame}
+
+\end{document}

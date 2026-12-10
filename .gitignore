@@ -23,24 +23,30 @@ release_archives/
 *.backup
 cache/
 data/gct_lm_cache/
-archive/
 
 # Large model checkpoints (>50MB)
 models/**/*.pt
 *.pt
 
 # Raw datasets (keep repository lightweight)
-data/yellow_tripdata_2016-01.csv
+data/yellow_tripdata_*.csv
 data/filtered_*.csv
 experiments/**/filtered_trips_*.csv
+paper/experiments/**/filtered_trips_*.csv
+paper/experiments/**/*simulation_state*.json
 
-# Historical experiment log archives
-experiments/Vehicles/
-experiments/Root_Latest_Run/
-experiments/*Veh/
-experiments/*veh/
-experiments/BeforeSCC/
+# LaTeX build artifacts
+*.aux
+*.nav
+*.snm
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
-# CSVs generally ignored, except per-bin metrics summaries
+# CSVs generally ignored, except per-bin metrics summaries and paper tables
 *.csv
 !*metrics_per_bin*.csv
+!paper/experiments/**/metrics_per_bin*.csv
+!paper/tables/*.csv
