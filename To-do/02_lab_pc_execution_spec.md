@@ -10,12 +10,12 @@ This specification governs how all heavy GPU training and CPU SUMO simulations e
 | :--- | :--- | :--- |
 | **OS & GPU** | Windows + NVIDIA RTX 5060 Ti (16 GB VRAM) | CUDA AMP mixed precision for PyTorch Stage 1 training/ablations (~3.2 min/model). |
 | **CPU Budget** | **Maximum 5 CPU cores total** | Every launcher & script enforces `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`, `NUMEXPR_NUM_THREADS=1`, `torch.set_num_threads(5)`, DuckDB `PRAGMA threads=5`, and `multiprocessing` worker pools $\le 4\text{--}5$. |
-| **RAM Budget** | **Hard ceiling: 12–13 GB RAM** | `paper/lab_runner/` includes a `psutil` memory guard that blocks launching a new concurrent SUMO worker whenever active system/job RAM exceeds **9.5 GB** (preserving ~2.5–3.5 GB safety headroom). |
+| **RAM Budget** | **Shared 32 GB PC; own runner ceiling: 12–13 GB RAM** | `paper/lab_runner/` tracks **our runner's own process-tree RSS** (`9.5 GB` launch gate, `12.0 GB` watchdog) + host free headroom (`>= 2.5 GB`), so other Lab PC users can share the remaining ~20 GB without false blocking; Windows CPU affinity also pins processes to `<= 5` cores + SUMO `--threads 1`. |
 | **Local Disk** | **400–500 GB free** | Stream uncompressed `.xml` traces and `.log` files directly to disk during runs, then compress after simulation completion. |
 
 ### Safe Concurrency Rules
-* **300–500 Vehicle Runs (10% demand):** Run **maximum 3–4 concurrent processes** ($\le 4$ cores + 1 coordinator/OS overhead, $\le 8\text{ GB}$ RAM).
-* **Large-Scale Runs (4,000 vehicles / 100% demand):** Run **strictly 1 process at a time** (and validate peak RSS with a 5-minute RAM dry-run before queuing the full 24-hour run; if 100%-demand SUMO RSS approaches 11 GB even after leak fixes, step down cleanly to calibrated 50% / 2,000-vehicle scale).
+* **300–500 Vehicle Runs (10% demand):** Run **maximum 3–4 concurrent processes** ($\le 4$ cores + 1 coordinator/OS overhead, $\le 8\text{ GB}$ RAM). Calibrate optimal vehicle count via `fleet_scaling` before finalizing Stage 3 fleet size.
+* **Large-Scale Runs (100% demand, deferred until fleet calibration):** Run **strictly 1 process at a time** (`--scale-pct 100 --scale-fleet <calibrated>`), validated first with a 30-min `ram_dry_run` to confirm peak runner RSS stays within the 12 GB share of the 32 GB machine.
 
 ---
 
@@ -39,12 +39,12 @@ To guarantee that **both** 300-vehicle runs and 4,000-vehicle runs stay safely u
 1. **During Simulation (Zero Extra CPU/RAM Overhead):**
    - `StreamingTraceWriter` continues writing full `.xml` trace steps directly to disk and flushing immediately (< 2 MB RAM footprint).
    - Console logs stream line-by-line to disk `.log` files.
-2. **After Each Campaign Completes (Local Disk Cleanup):**
-   - Run a dedicated post-simulation compression pass (`stage5_compress_artifacts.py` / `compress_simulation_artifacts.py`) using LZMA2 `.tar.xz` (which previously achieved ~60x compression on this project's traces).
-   - Retain compressed `.tar.xz` archives safely on the Lab PC's 400–500 GB drive (and delete raw multi-GB `.xml` files once SHA256-verified inside the archive, or keep raw files only if needed for inspection).
+2. **After Each Campaign Completes (Compression for GitHub Sharing):**
+   - Run a dedicated post-simulation compression pass (`stage5_compress_artifacts.py`) using LZMA2 `.tar.xz` (~60x compression on `.xml` traces), verifying `< 95 MB` per archive (`github_push_safe`) and SHA-256 integrity (`trace_archive.tar.xz.sha256`) before removing raw `.xml` files with `--delete-originals`.
+   - This lets compressed traces under `paper/experiments/` be pushed and shared across GitHub cleanly alongside summaries without exceeding GitHub's 100 MB file limit.
 3. **GitHub Sync Boundary (Strict `.gitignore` Enforcement):**
-   - **NEVER commit to GitHub:** `*.xml`, `*.tar.xz`, `*simulation_state*.json`, `*.jsonl`, `data/yellow_tripdata_*.csv`, `filtered_trips_*.csv`, `*simulation_logs*.txt`, `*.pt`, `data/gct_lm_cache/`.
-   - **ALWAYS commit & push from Lab PC:** `paper/experiments/**/metrics_per_bin*.csv`, `metrics_per_bin*.json`, `simulation_summary_*.md`, `*.log` (small per-run summaries), `*.png` plots, `paper/tables/*.csv`, `paper/lab_runner/stage_status.json`, and updated `src/sumo_lmc/dynamic_soft_routes*.json`.
+   - **NEVER commit to GitHub:** Uncompressed `*.xml`, `archive/*.tar.xz`, `*simulation_state*.json`, `*.jsonl`, `data/yellow_tripdata_*.csv`, `filtered_trips_*.csv`, `*simulation_logs*.txt`, `*.pt`, `data/gct_lm_cache/`.
+   - **ALWAYS commit & push from Lab PC:** `paper/experiments/**/metrics_per_bin*.csv`, `metrics_per_bin*.json`, `simulation_summary_*.{md,json}`, `*.log` (small per-run summaries), `*.png` plots, `paper/experiments/**/trace_archive.tar.xz` (+ `.sha256` when `< 95 MB`), `paper/tables/*.csv`, `paper/lab_runner/stage_status.json`, and updated `src/sumo_lmc/dynamic_soft_routes*.json`.
 
 ---
 

@@ -9,18 +9,24 @@ venv/
 *.log
 !experiments/eval_*/**/*.log
 !experiments/tools/*.log
+!paper/experiments/**/*.log
 *simulation_logs*.txt
 simulation_logs_*.txt
 *.xml
 !configs/*.xml
 
-# Compressed GitHub Release staging/download cache & local legacy archive zip (>100 MB GitHub file limit)
+# Compressed GitHub Release staging/download cache & local trace archives
 release_archives/
 archive/*.zip
 archive/*.tar.xz
+*.tar.xz
+!paper/experiments/**/*.tar.xz
+*.tar.xz.sha256
+!paper/experiments/**/*.tar.xz.sha256
 
 # Large simulation states and generated large JSONs (>50MB)
 *simulation_state*.json
+*.jsonl
 *dynamic_soft_routes_toposcan*.json
 *.backup
 cache/

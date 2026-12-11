@@ -16,6 +16,7 @@ class TopologicalMask:
         self.tokenizer = tokenizer
         self.vocab_size = tokenizer.vocab_size
         self.transitions = {}  # token_id -> set of legal next token_ids
+        self._road_legal_cache = {}
         
         if cache_path and self._load_cache(cache_path):
             print(f"[TopologicalMask] Loaded cached transitions from {cache_path}")
@@ -73,6 +74,39 @@ class TopologicalMask:
         """Returns the set/list of physically legal next token IDs."""
         return self.transitions.get(current_token, set())
 
+    def build_road_legal_table(self, device="cpu"):
+        """
+        Builds dense [vocab_size, max_road_deg] lookup tensors (road_legal_ids, road_legal_valid)
+        for fast vectorized topology-masked validation loss and out-of-topology mass computation.
+        Special tokens 0, 1, 2 have all-False valid masks.
+        """
+        import torch
+
+        dev_key = str(torch.device(device))
+        if dev_key in self._road_legal_cache:
+            return self._road_legal_cache[dev_key]
+
+        max_deg = 1
+        for tok in range(3, self.vocab_size):
+            deg = len(self.transitions.get(tok, ()))
+            if deg > max_deg:
+                max_deg = deg
+
+        legal_ids = torch.zeros((self.vocab_size, max_deg), dtype=torch.long)
+        legal_valid = torch.zeros((self.vocab_size, max_deg), dtype=torch.bool)
+
+        for tok in range(3, self.vocab_size):
+            next_toks = sorted(self.transitions.get(tok, ()))
+            if next_toks:
+                k = len(next_toks)
+                legal_ids[tok, :k] = torch.tensor(next_toks, dtype=torch.long)
+                legal_valid[tok, :k] = True
+
+        target_device = torch.device(device)
+        pair = (legal_ids.to(target_device), legal_valid.to(target_device))
+        self._road_legal_cache[dev_key] = pair
+        return pair
+
     def apply_mask_to_logits(self, logits, current_token):
         """
         Takes raw logits tensor of shape [vocab_size],
@@ -102,7 +136,13 @@ class TopologicalMask:
         try:
             with open(path, "r") as f:
                 data = json.load(f)
-            self.transitions = {int(k): set(v) for k, v in data.items()}
+            loaded = {int(k): set(v) for k, v in data.items()}
+            if len(loaded) != self.vocab_size:
+                print(
+                    f"[TopologicalMask] Cache vocab mismatch ({len(loaded)} != {self.vocab_size}); rebuilding."
+                )
+                return False
+            self.transitions = loaded
             return True
         except Exception:
             return False

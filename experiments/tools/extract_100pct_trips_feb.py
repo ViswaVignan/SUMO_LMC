@@ -1,64 +1,48 @@
 #!/usr/bin/env python3
 """
-extract_100pct_trips_feb.py — High-Performance 100% Demand Taxi Extractor (February 2016)
-========================================================================================
-Extracts 100% of all Manhattan taxi trips from the unseen test dataset:
-  1. Tuesday, February 9, 2016 (Weekday Commuter Dynamics)
-  2. Saturday, February 13, 2016 (Weekend Leisure / Nightlife Dynamics)
-
-Uses DuckDB for ultra-fast multi-threaded projection and filtering.
+extract_100pct_trips_feb.py — Large-Scale 100% Demand Extractor Wrapper
+Delegates cleanly to extract_24hr_trips_feb.py (sample_rate=1.0, config polygon,
+1 trip = 1 request) so 10% and 100% scales share one identical spatial & request definition.
 """
 
 import os
 import sys
-import time
-import duckdb
-import pandas as pd
-import numpy as np
+import argparse
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "../.."))
-DATA_DIR = os.path.join(PROJECT_ROOT, "data")
-OUTPUT_DIR = os.path.join(PROJECT_ROOT, "experiments/eval_100pct_fleet4000/data")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+H2H_TOOLS_DIR = os.path.join(PROJECT_ROOT, "experiments", "eval_24hr_head_to_head", "tools")
+if H2H_TOOLS_DIR not in sys.path:
+    sys.path.insert(0, H2H_TOOLS_DIR)
 
-INPUT_CSV = os.path.join(DATA_DIR, "yellow_tripdata_2016-02.csv")
+from extract_24hr_trips_feb import (
+    DEFAULT_BOUNDARY_JSON,
+    DEFAULT_DATES_ARG,
+    DEFAULT_INPUT_CSV,
+    extract_days_from_csv,
+    parse_date_specs,
+)
 
-def extract_day(date_str: str, day_name: str):
-    print(f"\n>>> [DuckDB] Extracting 100% trips for {day_name.upper()} ({date_str})...")
-    out_csv = os.path.join(OUTPUT_DIR, f"filtered_trips_{day_name}_100pct.csv")
-    if os.path.exists(out_csv):
-        print(f"       Already exists: {out_csv} ({os.path.getsize(out_csv)/1024/1024:.1f} MB)")
-        return out_csv
-        
-    con = duckdb.connect()
-    con.execute("PRAGMA threads=8")
-    query = f"""
-    COPY (
-        SELECT 
-            tpep_pickup_datetime,
-            passenger_count,
-            pickup_longitude,
-            pickup_latitude,
-            dropoff_longitude,
-            dropoff_latitude
-        FROM '{INPUT_CSV}'
-        WHERE CAST(tpep_pickup_datetime AS DATE) = '{date_str}'
-          AND pickup_longitude BETWEEN -74.0200 AND -73.9100
-          AND pickup_latitude BETWEEN 40.7000 AND 40.8800
-          AND dropoff_longitude BETWEEN -74.0200 AND -73.9100
-          AND dropoff_latitude BETWEEN 40.7000 AND 40.8800
-          AND passenger_count > 0
-        ORDER BY tpep_pickup_datetime
-    ) TO '{out_csv}' (HEADER, DELIMITER ',')
-    """
-    t0 = time.time()
-    con.execute(query)
-    t1 = time.time()
-    print(f"       Extracted {out_csv} in {t1 - t0:.2f}s ({os.path.getsize(out_csv)/1024/1024:.1f} MB)")
-    return out_csv
+DEFAULT_100PCT_OUTPUT_DIR = os.path.join(PROJECT_ROOT, "paper", "experiments", "data_100pct")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Extract 100% Unseen Test Trips (Harmonized)")
+    parser.add_argument("--input-csv", type=str, default=DEFAULT_INPUT_CSV)
+    parser.add_argument("--dates", type=str, default=DEFAULT_DATES_ARG)
+    parser.add_argument("--boundary-json", type=str, default=DEFAULT_BOUNDARY_JSON)
+    parser.add_argument("--output-dir", type=str, default=DEFAULT_100PCT_OUTPUT_DIR)
+    args = parser.parse_args()
+
+    extract_days_from_csv(
+        input_csv=args.input_csv,
+        date_specs=parse_date_specs(args.dates),
+        boundary_json=args.boundary_json,
+        output_dir=args.output_dir,
+        sample_rate=1.0,
+        seed=42,
+    )
+
 
 if __name__ == "__main__":
-    extract_day("2016-02-09", "tuesday")
-    extract_day("2016-02-13", "saturday")
-
+    main()
