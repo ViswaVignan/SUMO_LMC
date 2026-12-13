@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13T17:26:42Z",
+  "archive": "trace_archive.tar.xz",
+  "archive_sha256": "a9d56ddf740f87e922a2ccc8e3e787779a6cd175950f41adab3586c0368fd605",
+  "archive_bytes": 8633940,
+  "github_push_safe": true,
+  "raw_bytes": 379048341,
+  "compression_ratio": 43.9,
+  "preset": 6,
+  "verified": true,
+  "files": {
+    "simulation_logs_markov_beam_20261212_125528.txt": "abfd109076ef83512f21909e6fb0fbfc5b079550f6f50b6f05fb4c8e5798dd3c",
+    "simulation_trace_markov_beam_20261212_125528.xml": "4386e166109e306e5b829bdde94136b524dd23d1f15c17882036564a9834d746"
+  }
+}

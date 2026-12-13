@@ -1,0 +1,4729 @@
+{
+  "definition": "Normalized Arterial Coverage Tiers: fraction of max coverable corridor pool (up to 28 trunks/bin). Absolute citywide 1-hop direct coverage is tracked alongside every tier.",
+  "max_trunks_per_bin": 28,
+  "length_penalty": 0.7,
+  "catchment_radius_m": 500.0,
+  "station_spacing_m": 250.0,
+  "days": {
+    "weekday": {
+      "60": {
+        "bins": {
+          "0": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.99,
+            "absolute_citywide_direct_cov_pct": 34.22,
+            "covered_trips": 616,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 60.81,
+            "absolute_citywide_direct_cov_pct": 34.22,
+            "covered_trips": 616,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.56,
+            "absolute_citywide_direct_cov_pct": 32.39,
+            "covered_trips": 583,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 64.25,
+            "absolute_citywide_direct_cov_pct": 32.94,
+            "covered_trips": 593,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.94,
+            "absolute_citywide_direct_cov_pct": 33.72,
+            "covered_trips": 607,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.95,
+            "absolute_citywide_direct_cov_pct": 31.83,
+            "covered_trips": 573,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 64.19,
+            "absolute_citywide_direct_cov_pct": 35.06,
+            "covered_trips": 631,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.56,
+            "absolute_citywide_direct_cov_pct": 32.17,
+            "covered_trips": 579,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.13,
+            "absolute_citywide_direct_cov_pct": 31.0,
+            "covered_trips": 558,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.44,
+            "absolute_citywide_direct_cov_pct": 30.22,
+            "covered_trips": 544,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.41,
+            "absolute_citywide_direct_cov_pct": 27.89,
+            "covered_trips": 502,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.87,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.45,
+            "absolute_citywide_direct_cov_pct": 33.44,
+            "covered_trips": 602,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.38,
+            "absolute_citywide_direct_cov_pct": 33.56,
+            "covered_trips": 604,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 64.02,
+            "absolute_citywide_direct_cov_pct": 38.06,
+            "covered_trips": 685,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.43,
+            "absolute_citywide_direct_cov_pct": 31.11,
+            "covered_trips": 560,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 64.02,
+            "absolute_citywide_direct_cov_pct": 35.39,
+            "covered_trips": 637,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.01,
+            "absolute_citywide_direct_cov_pct": 36.33,
+            "covered_trips": 654,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.46,
+            "absolute_citywide_direct_cov_pct": 34.11,
+            "covered_trips": 614,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.63,
+            "absolute_citywide_direct_cov_pct": 34.44,
+            "covered_trips": 620,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.21,
+            "absolute_citywide_direct_cov_pct": 33.06,
+            "covered_trips": 595,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.34,
+            "absolute_citywide_direct_cov_pct": 34.17,
+            "covered_trips": 615,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 5,
+            "normalized_arterial_cov_pct": 60.06,
+            "absolute_citywide_direct_cov_pct": 35.5,
+            "covered_trips": 639,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 64.64,
+            "absolute_citywide_direct_cov_pct": 36.56,
+            "covered_trips": 658,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 65.64,
+            "absolute_citywide_direct_cov_pct": 36.72,
+            "covered_trips": 661,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 64.65,
+            "absolute_citywide_direct_cov_pct": 37.39,
+            "covered_trips": 673,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 5,
+            "normalized_arterial_cov_pct": 61.42,
+            "absolute_citywide_direct_cov_pct": 35.11,
+            "covered_trips": 632,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 64.46,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.95,
+            "absolute_citywide_direct_cov_pct": 33.83,
+            "covered_trips": 609,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.38,
+            "absolute_citywide_direct_cov_pct": 36.94,
+            "covered_trips": 665,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.83,
+            "absolute_citywide_direct_cov_pct": 34.94,
+            "covered_trips": 629,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.95,
+            "absolute_citywide_direct_cov_pct": 34.78,
+            "covered_trips": 626,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.03,
+            "absolute_citywide_direct_cov_pct": 35.5,
+            "covered_trips": 639,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 64.65,
+            "absolute_citywide_direct_cov_pct": 36.89,
+            "covered_trips": 664,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.19,
+            "absolute_citywide_direct_cov_pct": 32.44,
+            "covered_trips": 584,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 60.92,
+            "absolute_citywide_direct_cov_pct": 36.72,
+            "covered_trips": 661,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 63.88,
+            "absolute_citywide_direct_cov_pct": 39.11,
+            "covered_trips": 704,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.91,
+            "absolute_citywide_direct_cov_pct": 36.5,
+            "covered_trips": 657,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 65.02,
+            "absolute_citywide_direct_cov_pct": 38.11,
+            "covered_trips": 686,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.97,
+            "absolute_citywide_direct_cov_pct": 35.33,
+            "covered_trips": 636,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.05,
+            "absolute_citywide_direct_cov_pct": 35.83,
+            "covered_trips": 645,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.32,
+            "absolute_citywide_direct_cov_pct": 36.94,
+            "covered_trips": 665,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 65.11,
+            "absolute_citywide_direct_cov_pct": 34.0,
+            "covered_trips": 612,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.0,
+            "absolute_citywide_direct_cov_pct": 35.89,
+            "covered_trips": 646,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.43,
+            "absolute_citywide_direct_cov_pct": 32.67,
+            "covered_trips": 588,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.03,
+            "absolute_citywide_direct_cov_pct": 33.5,
+            "covered_trips": 603,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.93,
+            "absolute_citywide_direct_cov_pct": 33.78,
+            "covered_trips": 608,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.11,
+            "absolute_citywide_direct_cov_pct": 33.06,
+            "covered_trips": 595,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 6.42,
+          "mean_normalized_arterial_cov_pct": 62.64,
+          "mean_absolute_citywide_direct_cov_pct": 34.6
+        }
+      },
+      "70": {
+        "bins": {
+          "0": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.7,
+            "absolute_citywide_direct_cov_pct": 39.5,
+            "covered_trips": 711,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.45,
+            "absolute_citywide_direct_cov_pct": 41.33,
+            "covered_trips": 744,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.12,
+            "absolute_citywide_direct_cov_pct": 36.89,
+            "covered_trips": 664,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.35,
+            "absolute_citywide_direct_cov_pct": 37.61,
+            "covered_trips": 677,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.78,
+            "absolute_citywide_direct_cov_pct": 40.17,
+            "covered_trips": 723,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.14,
+            "absolute_citywide_direct_cov_pct": 36.56,
+            "covered_trips": 658,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 72.02,
+            "absolute_citywide_direct_cov_pct": 39.33,
+            "covered_trips": 708,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.13,
+            "absolute_citywide_direct_cov_pct": 36.0,
+            "covered_trips": 648,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.34,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 74.11,
+            "absolute_citywide_direct_cov_pct": 37.06,
+            "covered_trips": 667,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.8,
+            "absolute_citywide_direct_cov_pct": 33.61,
+            "covered_trips": 605,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.79,
+            "absolute_citywide_direct_cov_pct": 42.0,
+            "covered_trips": 756,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.68,
+            "absolute_citywide_direct_cov_pct": 38.39,
+            "covered_trips": 691,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.4,
+            "absolute_citywide_direct_cov_pct": 38.33,
+            "covered_trips": 690,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 73.64,
+            "absolute_citywide_direct_cov_pct": 43.78,
+            "covered_trips": 788,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.24,
+            "absolute_citywide_direct_cov_pct": 36.5,
+            "covered_trips": 657,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 73.37,
+            "absolute_citywide_direct_cov_pct": 40.56,
+            "covered_trips": 730,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.81,
+            "absolute_citywide_direct_cov_pct": 40.83,
+            "covered_trips": 735,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.47,
+            "absolute_citywide_direct_cov_pct": 39.11,
+            "covered_trips": 704,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.36,
+            "absolute_citywide_direct_cov_pct": 41.0,
+            "covered_trips": 738,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.09,
+            "absolute_citywide_direct_cov_pct": 38.39,
+            "covered_trips": 691,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.58,
+            "absolute_citywide_direct_cov_pct": 38.61,
+            "covered_trips": 695,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 70.77,
+            "absolute_citywide_direct_cov_pct": 41.83,
+            "covered_trips": 753,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 73.08,
+            "absolute_citywide_direct_cov_pct": 41.33,
+            "covered_trips": 744,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 70.8,
+            "absolute_citywide_direct_cov_pct": 39.61,
+            "covered_trips": 713,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.95,
+            "absolute_citywide_direct_cov_pct": 41.61,
+            "covered_trips": 749,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 72.59,
+            "absolute_citywide_direct_cov_pct": 41.5,
+            "covered_trips": 747,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.44,
+            "absolute_citywide_direct_cov_pct": 41.33,
+            "covered_trips": 744,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.21,
+            "absolute_citywide_direct_cov_pct": 38.89,
+            "covered_trips": 700,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.86,
+            "absolute_citywide_direct_cov_pct": 42.56,
+            "covered_trips": 766,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.66,
+            "absolute_citywide_direct_cov_pct": 41.17,
+            "covered_trips": 741,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.2,
+            "absolute_citywide_direct_cov_pct": 40.06,
+            "covered_trips": 721,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.82,
+            "absolute_citywide_direct_cov_pct": 41.78,
+            "covered_trips": 752,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.61,
+            "absolute_citywide_direct_cov_pct": 42.0,
+            "covered_trips": 756,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.95,
+            "absolute_citywide_direct_cov_pct": 38.06,
+            "covered_trips": 685,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 72.81,
+            "absolute_citywide_direct_cov_pct": 43.89,
+            "covered_trips": 790,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 72.32,
+            "absolute_citywide_direct_cov_pct": 44.28,
+            "covered_trips": 797,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.76,
+            "absolute_citywide_direct_cov_pct": 41.56,
+            "covered_trips": 748,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.42,
+            "absolute_citywide_direct_cov_pct": 42.44,
+            "covered_trips": 764,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.08,
+            "absolute_citywide_direct_cov_pct": 40.44,
+            "covered_trips": 728,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.26,
+            "absolute_citywide_direct_cov_pct": 40.5,
+            "covered_trips": 729,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.57,
+            "absolute_citywide_direct_cov_pct": 41.83,
+            "covered_trips": 753,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.3,
+            "absolute_citywide_direct_cov_pct": 38.28,
+            "covered_trips": 689,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.11,
+            "absolute_citywide_direct_cov_pct": 41.17,
+            "covered_trips": 741,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.95,
+            "absolute_citywide_direct_cov_pct": 37.06,
+            "covered_trips": 667,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.45,
+            "absolute_citywide_direct_cov_pct": 38.67,
+            "covered_trips": 696,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.45,
+            "absolute_citywide_direct_cov_pct": 38.28,
+            "covered_trips": 689,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.98,
+            "absolute_citywide_direct_cov_pct": 37.78,
+            "covered_trips": 680,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 8.54,
+          "mean_normalized_arterial_cov_pct": 72.06,
+          "mean_absolute_citywide_direct_cov_pct": 39.8
+        }
+      },
+      "80": {
+        "bins": {
+          "0": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.6,
+            "absolute_citywide_direct_cov_pct": 44.33,
+            "covered_trips": 798,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.53,
+            "absolute_citywide_direct_cov_pct": 46.44,
+            "covered_trips": 836,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.57,
+            "absolute_citywide_direct_cov_pct": 42.39,
+            "covered_trips": 763,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.45,
+            "absolute_citywide_direct_cov_pct": 42.28,
+            "covered_trips": 761,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.22,
+            "absolute_citywide_direct_cov_pct": 44.22,
+            "covered_trips": 796,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.76,
+            "absolute_citywide_direct_cov_pct": 41.5,
+            "covered_trips": 747,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.1,
+            "absolute_citywide_direct_cov_pct": 44.83,
+            "covered_trips": 807,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.45,
+            "absolute_citywide_direct_cov_pct": 41.22,
+            "covered_trips": 742,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.36,
+            "absolute_citywide_direct_cov_pct": 41.94,
+            "covered_trips": 755,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.11,
+            "absolute_citywide_direct_cov_pct": 40.06,
+            "covered_trips": 721,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.99,
+            "absolute_citywide_direct_cov_pct": 37.39,
+            "covered_trips": 673,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 83.0,
+            "absolute_citywide_direct_cov_pct": 48.56,
+            "covered_trips": 874,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.22,
+            "absolute_citywide_direct_cov_pct": 43.5,
+            "covered_trips": 783,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.01,
+            "absolute_citywide_direct_cov_pct": 42.89,
+            "covered_trips": 772,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.21,
+            "absolute_citywide_direct_cov_pct": 48.28,
+            "covered_trips": 869,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.5,
+            "absolute_citywide_direct_cov_pct": 41.11,
+            "covered_trips": 740,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 80.5,
+            "absolute_citywide_direct_cov_pct": 44.5,
+            "covered_trips": 801,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.98,
+            "absolute_citywide_direct_cov_pct": 47.28,
+            "covered_trips": 851,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.68,
+            "absolute_citywide_direct_cov_pct": 44.78,
+            "covered_trips": 806,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.6,
+            "absolute_citywide_direct_cov_pct": 46.17,
+            "covered_trips": 831,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.25,
+            "absolute_citywide_direct_cov_pct": 43.33,
+            "covered_trips": 780,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.84,
+            "absolute_citywide_direct_cov_pct": 43.61,
+            "covered_trips": 785,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 82.14,
+            "absolute_citywide_direct_cov_pct": 48.56,
+            "covered_trips": 874,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 82.51,
+            "absolute_citywide_direct_cov_pct": 46.67,
+            "covered_trips": 840,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 81.23,
+            "absolute_citywide_direct_cov_pct": 45.44,
+            "covered_trips": 818,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.56,
+            "absolute_citywide_direct_cov_pct": 47.17,
+            "covered_trips": 849,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 80.66,
+            "absolute_citywide_direct_cov_pct": 46.11,
+            "covered_trips": 830,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.79,
+            "absolute_citywide_direct_cov_pct": 46.67,
+            "covered_trips": 840,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.38,
+            "absolute_citywide_direct_cov_pct": 44.44,
+            "covered_trips": 800,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 82.27,
+            "absolute_citywide_direct_cov_pct": 48.72,
+            "covered_trips": 877,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 83.37,
+            "absolute_citywide_direct_cov_pct": 47.89,
+            "covered_trips": 862,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.3,
+            "absolute_citywide_direct_cov_pct": 46.39,
+            "covered_trips": 835,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 80.32,
+            "absolute_citywide_direct_cov_pct": 46.72,
+            "covered_trips": 841,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.92,
+            "absolute_citywide_direct_cov_pct": 46.17,
+            "covered_trips": 831,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 81.15,
+            "absolute_citywide_direct_cov_pct": 42.33,
+            "covered_trips": 762,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 81.84,
+            "absolute_citywide_direct_cov_pct": 49.33,
+            "covered_trips": 888,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.4,
+            "absolute_citywide_direct_cov_pct": 50.44,
+            "covered_trips": 908,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.2,
+            "absolute_citywide_direct_cov_pct": 46.94,
+            "covered_trips": 845,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.8,
+            "absolute_citywide_direct_cov_pct": 47.94,
+            "covered_trips": 863,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.3,
+            "absolute_citywide_direct_cov_pct": 45.06,
+            "covered_trips": 811,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.84,
+            "absolute_citywide_direct_cov_pct": 45.94,
+            "covered_trips": 827,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.01,
+            "absolute_citywide_direct_cov_pct": 48.61,
+            "covered_trips": 875,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.02,
+            "absolute_citywide_direct_cov_pct": 42.83,
+            "covered_trips": 771,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.86,
+            "absolute_citywide_direct_cov_pct": 47.39,
+            "covered_trips": 853,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.31,
+            "absolute_citywide_direct_cov_pct": 42.39,
+            "covered_trips": 763,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.78,
+            "absolute_citywide_direct_cov_pct": 44.89,
+            "covered_trips": 808,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.07,
+            "absolute_citywide_direct_cov_pct": 42.83,
+            "covered_trips": 771,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.52,
+            "absolute_citywide_direct_cov_pct": 43.39,
+            "covered_trips": 781,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 11.42,
+          "mean_normalized_arterial_cov_pct": 81.53,
+          "mean_absolute_citywide_direct_cov_pct": 45.04
+        }
+      },
+      "90": {
+        "bins": {
+          "0": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.9,
+            "absolute_citywide_direct_cov_pct": 49.39,
+            "covered_trips": 889,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.72,
+            "absolute_citywide_direct_cov_pct": 51.06,
+            "covered_trips": 919,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.13,
+            "absolute_citywide_direct_cov_pct": 47.94,
+            "covered_trips": 863,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.36,
+            "absolute_citywide_direct_cov_pct": 46.33,
+            "covered_trips": 834,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.0,
+            "absolute_citywide_direct_cov_pct": 49.0,
+            "covered_trips": 882,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.81,
+            "absolute_citywide_direct_cov_pct": 46.67,
+            "covered_trips": 840,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.95,
+            "absolute_citywide_direct_cov_pct": 49.67,
+            "covered_trips": 894,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.11,
+            "absolute_citywide_direct_cov_pct": 46.11,
+            "covered_trips": 830,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.52,
+            "absolute_citywide_direct_cov_pct": 46.67,
+            "covered_trips": 840,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.0,
+            "absolute_citywide_direct_cov_pct": 45.0,
+            "covered_trips": 810,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.97,
+            "absolute_citywide_direct_cov_pct": 42.0,
+            "covered_trips": 756,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.6,
+            "absolute_citywide_direct_cov_pct": 53.0,
+            "covered_trips": 954,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.49,
+            "absolute_citywide_direct_cov_pct": 49.0,
+            "covered_trips": 882,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.66,
+            "absolute_citywide_direct_cov_pct": 48.0,
+            "covered_trips": 864,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.84,
+            "absolute_citywide_direct_cov_pct": 54.0,
+            "covered_trips": 972,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.3,
+            "absolute_citywide_direct_cov_pct": 45.5,
+            "covered_trips": 819,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.85,
+            "absolute_citywide_direct_cov_pct": 50.22,
+            "covered_trips": 904,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.14,
+            "absolute_citywide_direct_cov_pct": 52.56,
+            "covered_trips": 946,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.39,
+            "absolute_citywide_direct_cov_pct": 50.17,
+            "covered_trips": 903,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.05,
+            "absolute_citywide_direct_cov_pct": 50.89,
+            "covered_trips": 916,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.95,
+            "absolute_citywide_direct_cov_pct": 49.11,
+            "covered_trips": 884,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.32,
+            "absolute_citywide_direct_cov_pct": 48.72,
+            "covered_trips": 877,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 90.32,
+            "absolute_citywide_direct_cov_pct": 53.39,
+            "covered_trips": 961,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.67,
+            "absolute_citywide_direct_cov_pct": 51.28,
+            "covered_trips": 923,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 91.36,
+            "absolute_citywide_direct_cov_pct": 51.11,
+            "covered_trips": 920,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.97,
+            "absolute_citywide_direct_cov_pct": 52.61,
+            "covered_trips": 947,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 90.28,
+            "absolute_citywide_direct_cov_pct": 51.61,
+            "covered_trips": 929,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.04,
+            "absolute_citywide_direct_cov_pct": 51.94,
+            "covered_trips": 935,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.44,
+            "absolute_citywide_direct_cov_pct": 49.39,
+            "covered_trips": 889,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.53,
+            "absolute_citywide_direct_cov_pct": 53.61,
+            "covered_trips": 965,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.91,
+            "absolute_citywide_direct_cov_pct": 52.22,
+            "covered_trips": 940,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.85,
+            "absolute_citywide_direct_cov_pct": 51.83,
+            "covered_trips": 933,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.16,
+            "absolute_citywide_direct_cov_pct": 52.44,
+            "covered_trips": 944,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.65,
+            "absolute_citywide_direct_cov_pct": 51.72,
+            "covered_trips": 931,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.05,
+            "absolute_citywide_direct_cov_pct": 47.5,
+            "covered_trips": 855,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 91.24,
+            "absolute_citywide_direct_cov_pct": 55.0,
+            "covered_trips": 990,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 91.38,
+            "absolute_citywide_direct_cov_pct": 55.94,
+            "covered_trips": 1007,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.15,
+            "absolute_citywide_direct_cov_pct": 52.06,
+            "covered_trips": 937,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.71,
+            "absolute_citywide_direct_cov_pct": 53.17,
+            "covered_trips": 957,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.4,
+            "absolute_citywide_direct_cov_pct": 50.72,
+            "covered_trips": 913,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.1,
+            "absolute_citywide_direct_cov_pct": 51.78,
+            "covered_trips": 932,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 91.0,
+            "absolute_citywide_direct_cov_pct": 53.94,
+            "covered_trips": 971,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.32,
+            "absolute_citywide_direct_cov_pct": 47.17,
+            "covered_trips": 849,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.07,
+            "absolute_citywide_direct_cov_pct": 52.72,
+            "covered_trips": 949,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.59,
+            "absolute_citywide_direct_cov_pct": 47.17,
+            "covered_trips": 849,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.69,
+            "absolute_citywide_direct_cov_pct": 49.78,
+            "covered_trips": 896,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 90.75,
+            "absolute_citywide_direct_cov_pct": 47.94,
+            "covered_trips": 863,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.92,
+            "absolute_citywide_direct_cov_pct": 48.39,
+            "covered_trips": 871,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 16.06,
+          "mean_normalized_arterial_cov_pct": 90.8,
+          "mean_absolute_citywide_direct_cov_pct": 50.16
+        }
+      },
+      "95": {
+        "bins": {
+          "0": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.71,
+            "absolute_citywide_direct_cov_pct": 52.0,
+            "covered_trips": 936,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 96.05,
+            "absolute_citywide_direct_cov_pct": 54.06,
+            "covered_trips": 973,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.04,
+            "absolute_citywide_direct_cov_pct": 50.0,
+            "covered_trips": 900,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.99,
+            "absolute_citywide_direct_cov_pct": 49.22,
+            "covered_trips": 886,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.1,
+            "absolute_citywide_direct_cov_pct": 51.78,
+            "covered_trips": 932,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 95.14,
+            "absolute_citywide_direct_cov_pct": 48.89,
+            "covered_trips": 880,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.63,
+            "absolute_citywide_direct_cov_pct": 52.22,
+            "covered_trips": 940,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.5,
+            "absolute_citywide_direct_cov_pct": 48.33,
+            "covered_trips": 870,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.15,
+            "absolute_citywide_direct_cov_pct": 49.06,
+            "covered_trips": 883,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 96.22,
+            "absolute_citywide_direct_cov_pct": 48.11,
+            "covered_trips": 866,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.43,
+            "absolute_citywide_direct_cov_pct": 44.06,
+            "covered_trips": 793,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.63,
+            "absolute_citywide_direct_cov_pct": 55.94,
+            "covered_trips": 1007,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.85,
+            "absolute_citywide_direct_cov_pct": 51.33,
+            "covered_trips": 924,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.07,
+            "absolute_citywide_direct_cov_pct": 50.33,
+            "covered_trips": 906,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.33,
+            "absolute_citywide_direct_cov_pct": 56.67,
+            "covered_trips": 1020,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.43,
+            "absolute_citywide_direct_cov_pct": 47.56,
+            "covered_trips": 856,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.38,
+            "absolute_citywide_direct_cov_pct": 52.72,
+            "covered_trips": 949,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.95,
+            "absolute_citywide_direct_cov_pct": 55.33,
+            "covered_trips": 996,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.8,
+            "absolute_citywide_direct_cov_pct": 53.17,
+            "covered_trips": 957,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.92,
+            "absolute_citywide_direct_cov_pct": 53.61,
+            "covered_trips": 965,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.16,
+            "absolute_citywide_direct_cov_pct": 51.39,
+            "covered_trips": 925,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.16,
+            "absolute_citywide_direct_cov_pct": 51.33,
+            "covered_trips": 924,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 95.49,
+            "absolute_citywide_direct_cov_pct": 56.44,
+            "covered_trips": 1016,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.58,
+            "absolute_citywide_direct_cov_pct": 54.06,
+            "covered_trips": 973,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.33,
+            "absolute_citywide_direct_cov_pct": 53.33,
+            "covered_trips": 960,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.58,
+            "absolute_citywide_direct_cov_pct": 55.28,
+            "covered_trips": 995,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 95.24,
+            "absolute_citywide_direct_cov_pct": 54.44,
+            "covered_trips": 980,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.33,
+            "absolute_citywide_direct_cov_pct": 54.39,
+            "covered_trips": 979,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.63,
+            "absolute_citywide_direct_cov_pct": 52.22,
+            "covered_trips": 940,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.12,
+            "absolute_citywide_direct_cov_pct": 56.33,
+            "covered_trips": 1014,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.84,
+            "absolute_citywide_direct_cov_pct": 55.06,
+            "covered_trips": 991,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.13,
+            "absolute_citywide_direct_cov_pct": 54.28,
+            "covered_trips": 977,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.32,
+            "absolute_citywide_direct_cov_pct": 55.44,
+            "covered_trips": 998,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.81,
+            "absolute_citywide_direct_cov_pct": 54.67,
+            "covered_trips": 984,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.31,
+            "absolute_citywide_direct_cov_pct": 49.72,
+            "covered_trips": 895,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.12,
+            "absolute_citywide_direct_cov_pct": 57.33,
+            "covered_trips": 1032,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.19,
+            "absolute_citywide_direct_cov_pct": 58.28,
+            "covered_trips": 1049,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.33,
+            "absolute_citywide_direct_cov_pct": 54.44,
+            "covered_trips": 980,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.07,
+            "absolute_citywide_direct_cov_pct": 55.72,
+            "covered_trips": 1003,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.74,
+            "absolute_citywide_direct_cov_pct": 53.72,
+            "covered_trips": 967,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.7,
+            "absolute_citywide_direct_cov_pct": 54.39,
+            "covered_trips": 979,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.88,
+            "absolute_citywide_direct_cov_pct": 56.83,
+            "covered_trips": 1023,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.74,
+            "absolute_citywide_direct_cov_pct": 50.0,
+            "covered_trips": 900,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.87,
+            "absolute_citywide_direct_cov_pct": 55.5,
+            "covered_trips": 999,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.79,
+            "absolute_citywide_direct_cov_pct": 49.33,
+            "covered_trips": 888,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.85,
+            "absolute_citywide_direct_cov_pct": 52.61,
+            "covered_trips": 947,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.9,
+            "absolute_citywide_direct_cov_pct": 50.67,
+            "covered_trips": 912,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.62,
+            "absolute_citywide_direct_cov_pct": 50.89,
+            "covered_trips": 916,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 20.06,
+          "mean_normalized_arterial_cov_pct": 95.52,
+          "mean_absolute_citywide_direct_cov_pct": 52.76
+        }
+      },
+      "100": {
+        "bins": {
+          "0": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.33,
+            "covered_trips": 978,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 978
+          },
+          "1": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.28,
+            "covered_trips": 1013,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1013
+          },
+          "2": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.61,
+            "covered_trips": 947,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 947
+          },
+          "3": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 51.28,
+            "covered_trips": 923,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 923
+          },
+          "4": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.44,
+            "covered_trips": 980,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 980
+          },
+          "5": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 51.39,
+            "covered_trips": 925,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 925
+          },
+          "6": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.61,
+            "covered_trips": 983,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "7": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 50.61,
+            "covered_trips": 911,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 911
+          },
+          "8": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 51.56,
+            "covered_trips": 928,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 928
+          },
+          "9": {
+            "num_trunks": 25,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 50.0,
+            "covered_trips": 900,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 900
+          },
+          "10": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 46.17,
+            "covered_trips": 831,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 831
+          },
+          "11": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 58.5,
+            "covered_trips": 1053,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1053
+          },
+          "12": {
+            "num_trunks": 27,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.56,
+            "covered_trips": 964,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "13": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.94,
+            "covered_trips": 953,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 953
+          },
+          "14": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 59.44,
+            "covered_trips": 1070,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1070
+          },
+          "15": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.83,
+            "covered_trips": 897,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 897
+          },
+          "16": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.28,
+            "covered_trips": 995,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 995
+          },
+          "17": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.67,
+            "covered_trips": 1038,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1038
+          },
+          "18": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.5,
+            "covered_trips": 999,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 999
+          },
+          "19": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.89,
+            "covered_trips": 1006,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1006
+          },
+          "20": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.0,
+            "covered_trips": 972,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 972
+          },
+          "21": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.94,
+            "covered_trips": 971,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 971
+          },
+          "22": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 59.11,
+            "covered_trips": 1064,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1064
+          },
+          "23": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.56,
+            "covered_trips": 1018,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1018
+          },
+          "24": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.94,
+            "covered_trips": 1007,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1007
+          },
+          "25": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.83,
+            "covered_trips": 1041,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1041
+          },
+          "26": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.17,
+            "covered_trips": 1029,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1029
+          },
+          "27": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.06,
+            "covered_trips": 1027,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "28": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.61,
+            "covered_trips": 983,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "29": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 59.22,
+            "covered_trips": 1066,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1066
+          },
+          "30": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.44,
+            "covered_trips": 1034,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.06,
+            "covered_trips": 1027,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "32": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 58.17,
+            "covered_trips": 1047,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1047
+          },
+          "33": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.06,
+            "covered_trips": 1027,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1027
+          },
+          "34": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.17,
+            "covered_trips": 939,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 939
+          },
+          "35": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 60.28,
+            "covered_trips": 1085,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1085
+          },
+          "36": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 61.22,
+            "covered_trips": 1102,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1102
+          },
+          "37": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.11,
+            "covered_trips": 1028,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1028
+          },
+          "38": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 58.61,
+            "covered_trips": 1055,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1055
+          },
+          "39": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.11,
+            "covered_trips": 1010,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1010
+          },
+          "40": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.83,
+            "covered_trips": 1023,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "41": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 59.28,
+            "covered_trips": 1067,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1067
+          },
+          "42": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.22,
+            "covered_trips": 940,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 940
+          },
+          "43": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.89,
+            "covered_trips": 1042,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1042
+          },
+          "44": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 51.5,
+            "covered_trips": 927,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 927
+          },
+          "45": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.89,
+            "covered_trips": 988,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "46": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.83,
+            "covered_trips": 951,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 951
+          },
+          "47": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.22,
+            "covered_trips": 958,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 958
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 27.92,
+          "mean_normalized_arterial_cov_pct": 100.0,
+          "mean_absolute_citywide_direct_cov_pct": 55.23
+        }
+      }
+    },
+    "weekend": {
+      "60": {
+        "bins": {
+          "0": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.84,
+            "absolute_citywide_direct_cov_pct": 33.94,
+            "covered_trips": 611,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 66.12,
+            "absolute_citywide_direct_cov_pct": 31.56,
+            "covered_trips": 568,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.25,
+            "absolute_citywide_direct_cov_pct": 35.0,
+            "covered_trips": 630,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 5,
+            "normalized_arterial_cov_pct": 60.2,
+            "absolute_citywide_direct_cov_pct": 33.61,
+            "covered_trips": 605,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 4,
+            "normalized_arterial_cov_pct": 60.22,
+            "absolute_citywide_direct_cov_pct": 29.78,
+            "covered_trips": 536,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 62.7,
+            "absolute_citywide_direct_cov_pct": 38.94,
+            "covered_trips": 701,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 5,
+            "normalized_arterial_cov_pct": 65.48,
+            "absolute_citywide_direct_cov_pct": 34.78,
+            "covered_trips": 626,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 4,
+            "normalized_arterial_cov_pct": 61.34,
+            "absolute_citywide_direct_cov_pct": 34.11,
+            "covered_trips": 614,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 63.38,
+            "absolute_citywide_direct_cov_pct": 35.39,
+            "covered_trips": 637,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.06,
+            "absolute_citywide_direct_cov_pct": 32.06,
+            "covered_trips": 577,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.27,
+            "absolute_citywide_direct_cov_pct": 30.44,
+            "covered_trips": 548,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 63.01,
+            "absolute_citywide_direct_cov_pct": 33.22,
+            "covered_trips": 598,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 60.55,
+            "absolute_citywide_direct_cov_pct": 29.33,
+            "covered_trips": 528,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 64.99,
+            "absolute_citywide_direct_cov_pct": 31.56,
+            "covered_trips": 568,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.84,
+            "absolute_citywide_direct_cov_pct": 30.11,
+            "covered_trips": 542,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 64.97,
+            "absolute_citywide_direct_cov_pct": 31.11,
+            "covered_trips": 560,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.85,
+            "absolute_citywide_direct_cov_pct": 30.22,
+            "covered_trips": 544,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.97,
+            "absolute_citywide_direct_cov_pct": 30.06,
+            "covered_trips": 541,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 61.25,
+            "absolute_citywide_direct_cov_pct": 30.56,
+            "covered_trips": 550,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 64.14,
+            "absolute_citywide_direct_cov_pct": 30.61,
+            "covered_trips": 551,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.61,
+            "absolute_citywide_direct_cov_pct": 32.72,
+            "covered_trips": 589,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 60.39,
+            "absolute_citywide_direct_cov_pct": 32.78,
+            "covered_trips": 590,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.23,
+            "absolute_citywide_direct_cov_pct": 33.17,
+            "covered_trips": 597,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 62.66,
+            "absolute_citywide_direct_cov_pct": 33.56,
+            "covered_trips": 604,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.62,
+            "absolute_citywide_direct_cov_pct": 33.89,
+            "covered_trips": 610,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.28,
+            "absolute_citywide_direct_cov_pct": 33.11,
+            "covered_trips": 596,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.58,
+            "absolute_citywide_direct_cov_pct": 34.72,
+            "covered_trips": 625,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.81,
+            "absolute_citywide_direct_cov_pct": 35.0,
+            "covered_trips": 630,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.34,
+            "absolute_citywide_direct_cov_pct": 29.67,
+            "covered_trips": 534,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.28,
+            "absolute_citywide_direct_cov_pct": 33.94,
+            "covered_trips": 611,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 61.51,
+            "absolute_citywide_direct_cov_pct": 35.33,
+            "covered_trips": 636,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 60.12,
+            "absolute_citywide_direct_cov_pct": 34.17,
+            "covered_trips": 615,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 64.09,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.3,
+            "absolute_citywide_direct_cov_pct": 34.06,
+            "covered_trips": 613,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.11,
+            "absolute_citywide_direct_cov_pct": 33.33,
+            "covered_trips": 600,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.78,
+            "absolute_citywide_direct_cov_pct": 34.33,
+            "covered_trips": 618,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.32,
+            "absolute_citywide_direct_cov_pct": 36.44,
+            "covered_trips": 656,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 63.85,
+            "absolute_citywide_direct_cov_pct": 36.89,
+            "covered_trips": 664,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.34,
+            "absolute_citywide_direct_cov_pct": 34.56,
+            "covered_trips": 622,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.11,
+            "absolute_citywide_direct_cov_pct": 33.83,
+            "covered_trips": 609,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.15,
+            "absolute_citywide_direct_cov_pct": 35.39,
+            "covered_trips": 637,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.49,
+            "absolute_citywide_direct_cov_pct": 33.44,
+            "covered_trips": 602,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.81,
+            "absolute_citywide_direct_cov_pct": 32.56,
+            "covered_trips": 586,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 60.26,
+            "absolute_citywide_direct_cov_pct": 30.33,
+            "covered_trips": 546,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.64,
+            "absolute_citywide_direct_cov_pct": 31.33,
+            "covered_trips": 564,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 63.54,
+            "absolute_citywide_direct_cov_pct": 31.28,
+            "covered_trips": 563,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 61.61,
+            "absolute_citywide_direct_cov_pct": 29.33,
+            "covered_trips": 528,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 62.42,
+            "absolute_citywide_direct_cov_pct": 31.56,
+            "covered_trips": 568,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 6.67,
+          "mean_normalized_arterial_cov_pct": 62.37,
+          "mean_absolute_citywide_direct_cov_pct": 33.0
+        }
+      },
+      "70": {
+        "bins": {
+          "0": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.85,
+            "absolute_citywide_direct_cov_pct": 38.89,
+            "covered_trips": 700,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 71.83,
+            "absolute_citywide_direct_cov_pct": 34.28,
+            "covered_trips": 617,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.59,
+            "absolute_citywide_direct_cov_pct": 40.17,
+            "covered_trips": 723,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 7,
+            "normalized_arterial_cov_pct": 70.25,
+            "absolute_citywide_direct_cov_pct": 39.22,
+            "covered_trips": 706,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 74.38,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.0,
+            "absolute_citywide_direct_cov_pct": 44.72,
+            "covered_trips": 805,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 70.92,
+            "absolute_citywide_direct_cov_pct": 37.67,
+            "covered_trips": 678,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 6,
+            "normalized_arterial_cov_pct": 71.53,
+            "absolute_citywide_direct_cov_pct": 39.78,
+            "covered_trips": 716,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.14,
+            "absolute_citywide_direct_cov_pct": 40.28,
+            "covered_trips": 725,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.53,
+            "absolute_citywide_direct_cov_pct": 37.56,
+            "covered_trips": 676,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.84,
+            "absolute_citywide_direct_cov_pct": 35.61,
+            "covered_trips": 641,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 72.71,
+            "absolute_citywide_direct_cov_pct": 38.33,
+            "covered_trips": 690,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.76,
+            "absolute_citywide_direct_cov_pct": 34.28,
+            "covered_trips": 617,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.82,
+            "absolute_citywide_direct_cov_pct": 34.39,
+            "covered_trips": 619,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.56,
+            "absolute_citywide_direct_cov_pct": 34.22,
+            "covered_trips": 616,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 74.59,
+            "absolute_citywide_direct_cov_pct": 35.72,
+            "covered_trips": 643,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.71,
+            "absolute_citywide_direct_cov_pct": 36.61,
+            "covered_trips": 659,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.05,
+            "absolute_citywide_direct_cov_pct": 34.94,
+            "covered_trips": 629,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 71.38,
+            "absolute_citywide_direct_cov_pct": 35.61,
+            "covered_trips": 641,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.46,
+            "absolute_citywide_direct_cov_pct": 35.06,
+            "covered_trips": 631,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.33,
+            "absolute_citywide_direct_cov_pct": 37.72,
+            "covered_trips": 679,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.9,
+            "absolute_citywide_direct_cov_pct": 40.11,
+            "covered_trips": 722,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.56,
+            "absolute_citywide_direct_cov_pct": 38.22,
+            "covered_trips": 688,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 70.75,
+            "absolute_citywide_direct_cov_pct": 37.89,
+            "covered_trips": 682,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.23,
+            "absolute_citywide_direct_cov_pct": 40.28,
+            "covered_trips": 725,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.1,
+            "absolute_citywide_direct_cov_pct": 38.33,
+            "covered_trips": 690,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.23,
+            "absolute_citywide_direct_cov_pct": 39.44,
+            "covered_trips": 710,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.68,
+            "absolute_citywide_direct_cov_pct": 40.5,
+            "covered_trips": 729,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 72.77,
+            "absolute_citywide_direct_cov_pct": 35.78,
+            "covered_trips": 644,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 72.82,
+            "absolute_citywide_direct_cov_pct": 40.33,
+            "covered_trips": 726,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 70.02,
+            "absolute_citywide_direct_cov_pct": 40.22,
+            "covered_trips": 724,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.41,
+            "absolute_citywide_direct_cov_pct": 41.72,
+            "covered_trips": 751,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 70.86,
+            "absolute_citywide_direct_cov_pct": 40.67,
+            "covered_trips": 732,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.24,
+            "absolute_citywide_direct_cov_pct": 38.94,
+            "covered_trips": 701,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.12,
+            "absolute_citywide_direct_cov_pct": 38.17,
+            "covered_trips": 687,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.76,
+            "absolute_citywide_direct_cov_pct": 39.17,
+            "covered_trips": 705,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.66,
+            "absolute_citywide_direct_cov_pct": 40.67,
+            "covered_trips": 732,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 72.31,
+            "absolute_citywide_direct_cov_pct": 41.78,
+            "covered_trips": 752,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.1,
+            "absolute_citywide_direct_cov_pct": 40.06,
+            "covered_trips": 721,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.58,
+            "absolute_citywide_direct_cov_pct": 39.44,
+            "covered_trips": 710,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.22,
+            "absolute_citywide_direct_cov_pct": 40.56,
+            "covered_trips": 730,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.89,
+            "absolute_citywide_direct_cov_pct": 38.56,
+            "covered_trips": 694,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 73.21,
+            "absolute_citywide_direct_cov_pct": 38.56,
+            "covered_trips": 694,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 70.42,
+            "absolute_citywide_direct_cov_pct": 35.44,
+            "covered_trips": 638,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 72.35,
+            "absolute_citywide_direct_cov_pct": 36.78,
+            "covered_trips": 662,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 73.02,
+            "absolute_citywide_direct_cov_pct": 35.94,
+            "covered_trips": 647,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 70.95,
+            "absolute_citywide_direct_cov_pct": 33.78,
+            "covered_trips": 608,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 71.76,
+            "absolute_citywide_direct_cov_pct": 36.28,
+            "covered_trips": 653,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 8.75,
+          "mean_normalized_arterial_cov_pct": 72.04,
+          "mean_absolute_citywide_direct_cov_pct": 38.11
+        }
+      },
+      "80": {
+        "bins": {
+          "0": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.87,
+            "absolute_citywide_direct_cov_pct": 44.39,
+            "covered_trips": 799,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 82.31,
+            "absolute_citywide_direct_cov_pct": 39.28,
+            "covered_trips": 707,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 82.73,
+            "absolute_citywide_direct_cov_pct": 45.78,
+            "covered_trips": 824,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 81.29,
+            "absolute_citywide_direct_cov_pct": 45.39,
+            "covered_trips": 817,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 82.25,
+            "absolute_citywide_direct_cov_pct": 40.67,
+            "covered_trips": 732,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.93,
+            "absolute_citywide_direct_cov_pct": 50.89,
+            "covered_trips": 916,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 9,
+            "normalized_arterial_cov_pct": 83.05,
+            "absolute_citywide_direct_cov_pct": 44.11,
+            "covered_trips": 794,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 8,
+            "normalized_arterial_cov_pct": 80.02,
+            "absolute_citywide_direct_cov_pct": 44.5,
+            "covered_trips": 801,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 82.79,
+            "absolute_citywide_direct_cov_pct": 46.22,
+            "covered_trips": 832,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.8,
+            "absolute_citywide_direct_cov_pct": 42.94,
+            "covered_trips": 773,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.27,
+            "absolute_citywide_direct_cov_pct": 40.22,
+            "covered_trips": 724,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 81.03,
+            "absolute_citywide_direct_cov_pct": 42.72,
+            "covered_trips": 769,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.28,
+            "absolute_citywide_direct_cov_pct": 38.89,
+            "covered_trips": 700,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.12,
+            "absolute_citywide_direct_cov_pct": 39.39,
+            "covered_trips": 709,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.68,
+            "absolute_citywide_direct_cov_pct": 38.06,
+            "covered_trips": 685,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 82.13,
+            "absolute_citywide_direct_cov_pct": 39.33,
+            "covered_trips": 708,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.76,
+            "absolute_citywide_direct_cov_pct": 40.11,
+            "covered_trips": 722,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.56,
+            "absolute_citywide_direct_cov_pct": 39.56,
+            "covered_trips": 712,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.18,
+            "absolute_citywide_direct_cov_pct": 40.0,
+            "covered_trips": 720,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.07,
+            "absolute_citywide_direct_cov_pct": 39.17,
+            "covered_trips": 705,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.35,
+            "absolute_citywide_direct_cov_pct": 41.33,
+            "covered_trips": 744,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.96,
+            "absolute_citywide_direct_cov_pct": 43.94,
+            "covered_trips": 791,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.1,
+            "absolute_citywide_direct_cov_pct": 43.39,
+            "covered_trips": 781,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 81.22,
+            "absolute_citywide_direct_cov_pct": 43.5,
+            "covered_trips": 783,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.63,
+            "absolute_citywide_direct_cov_pct": 45.44,
+            "covered_trips": 818,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.09,
+            "absolute_citywide_direct_cov_pct": 43.11,
+            "covered_trips": 776,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.1,
+            "absolute_citywide_direct_cov_pct": 44.83,
+            "covered_trips": 807,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.25,
+            "absolute_citywide_direct_cov_pct": 45.83,
+            "covered_trips": 825,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 10,
+            "normalized_arterial_cov_pct": 80.23,
+            "absolute_citywide_direct_cov_pct": 39.44,
+            "covered_trips": 710,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.25,
+            "absolute_citywide_direct_cov_pct": 45.56,
+            "covered_trips": 820,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 82.59,
+            "absolute_citywide_direct_cov_pct": 47.44,
+            "covered_trips": 854,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.21,
+            "absolute_citywide_direct_cov_pct": 46.72,
+            "covered_trips": 841,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 82.09,
+            "absolute_citywide_direct_cov_pct": 47.11,
+            "covered_trips": 848,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.3,
+            "absolute_citywide_direct_cov_pct": 44.44,
+            "covered_trips": 800,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.43,
+            "absolute_citywide_direct_cov_pct": 43.17,
+            "covered_trips": 777,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.84,
+            "absolute_citywide_direct_cov_pct": 44.06,
+            "covered_trips": 793,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 81.76,
+            "absolute_citywide_direct_cov_pct": 47.06,
+            "covered_trips": 847,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 82.6,
+            "absolute_citywide_direct_cov_pct": 47.72,
+            "covered_trips": 859,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.95,
+            "absolute_citywide_direct_cov_pct": 46.17,
+            "covered_trips": 831,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.93,
+            "absolute_citywide_direct_cov_pct": 43.39,
+            "covered_trips": 781,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.2,
+            "absolute_citywide_direct_cov_pct": 45.67,
+            "covered_trips": 822,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 80.69,
+            "absolute_citywide_direct_cov_pct": 43.89,
+            "covered_trips": 790,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 13,
+            "normalized_arterial_cov_pct": 81.86,
+            "absolute_citywide_direct_cov_pct": 43.11,
+            "covered_trips": 776,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 81.68,
+            "absolute_citywide_direct_cov_pct": 41.11,
+            "covered_trips": 740,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.11,
+            "absolute_citywide_direct_cov_pct": 40.72,
+            "covered_trips": 733,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 82.17,
+            "absolute_citywide_direct_cov_pct": 40.44,
+            "covered_trips": 728,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 81.45,
+            "absolute_citywide_direct_cov_pct": 38.78,
+            "covered_trips": 698,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 80.22,
+            "absolute_citywide_direct_cov_pct": 40.56,
+            "covered_trips": 730,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 11.6,
+          "mean_normalized_arterial_cov_pct": 81.47,
+          "mean_absolute_citywide_direct_cov_pct": 43.12
+        }
+      },
+      "90": {
+        "bins": {
+          "0": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.6,
+            "absolute_citywide_direct_cov_pct": 50.28,
+            "covered_trips": 905,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 91.15,
+            "absolute_citywide_direct_cov_pct": 43.5,
+            "covered_trips": 783,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 90.56,
+            "absolute_citywide_direct_cov_pct": 50.11,
+            "covered_trips": 902,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 90.65,
+            "absolute_citywide_direct_cov_pct": 50.61,
+            "covered_trips": 911,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 11,
+            "normalized_arterial_cov_pct": 90.67,
+            "absolute_citywide_direct_cov_pct": 44.83,
+            "covered_trips": 807,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.43,
+            "absolute_citywide_direct_cov_pct": 56.17,
+            "covered_trips": 1011,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 90.79,
+            "absolute_citywide_direct_cov_pct": 48.22,
+            "covered_trips": 868,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 12,
+            "normalized_arterial_cov_pct": 91.21,
+            "absolute_citywide_direct_cov_pct": 50.72,
+            "covered_trips": 913,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 90.15,
+            "absolute_citywide_direct_cov_pct": 50.33,
+            "covered_trips": 906,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.26,
+            "absolute_citywide_direct_cov_pct": 47.39,
+            "covered_trips": 853,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.34,
+            "absolute_citywide_direct_cov_pct": 44.17,
+            "covered_trips": 795,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 90.2,
+            "absolute_citywide_direct_cov_pct": 47.56,
+            "covered_trips": 856,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.6,
+            "absolute_citywide_direct_cov_pct": 43.89,
+            "covered_trips": 790,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.76,
+            "absolute_citywide_direct_cov_pct": 44.56,
+            "covered_trips": 802,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.28,
+            "absolute_citywide_direct_cov_pct": 43.06,
+            "covered_trips": 775,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.42,
+            "absolute_citywide_direct_cov_pct": 43.78,
+            "covered_trips": 788,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.16,
+            "absolute_citywide_direct_cov_pct": 45.28,
+            "covered_trips": 815,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.84,
+            "absolute_citywide_direct_cov_pct": 44.06,
+            "covered_trips": 793,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.2,
+            "absolute_citywide_direct_cov_pct": 45.5,
+            "covered_trips": 819,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.34,
+            "absolute_citywide_direct_cov_pct": 43.11,
+            "covered_trips": 776,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 91.04,
+            "absolute_citywide_direct_cov_pct": 46.83,
+            "covered_trips": 843,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.38,
+            "absolute_citywide_direct_cov_pct": 49.06,
+            "covered_trips": 883,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.05,
+            "absolute_citywide_direct_cov_pct": 48.78,
+            "covered_trips": 878,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 90.25,
+            "absolute_citywide_direct_cov_pct": 48.33,
+            "covered_trips": 870,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.71,
+            "absolute_citywide_direct_cov_pct": 49.89,
+            "covered_trips": 898,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.07,
+            "absolute_citywide_direct_cov_pct": 47.89,
+            "covered_trips": 862,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.35,
+            "absolute_citywide_direct_cov_pct": 49.89,
+            "covered_trips": 898,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.03,
+            "absolute_citywide_direct_cov_pct": 50.17,
+            "covered_trips": 903,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 91.3,
+            "absolute_citywide_direct_cov_pct": 44.89,
+            "covered_trips": 808,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.07,
+            "absolute_citywide_direct_cov_pct": 49.89,
+            "covered_trips": 898,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 92.07,
+            "absolute_citywide_direct_cov_pct": 52.89,
+            "covered_trips": 952,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.03,
+            "absolute_citywide_direct_cov_pct": 51.17,
+            "covered_trips": 921,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 91.09,
+            "absolute_citywide_direct_cov_pct": 52.28,
+            "covered_trips": 941,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.16,
+            "absolute_citywide_direct_cov_pct": 49.83,
+            "covered_trips": 897,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 91.3,
+            "absolute_citywide_direct_cov_pct": 49.0,
+            "covered_trips": 882,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.4,
+            "absolute_citywide_direct_cov_pct": 48.67,
+            "covered_trips": 876,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 90.54,
+            "absolute_citywide_direct_cov_pct": 52.11,
+            "covered_trips": 938,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.15,
+            "absolute_citywide_direct_cov_pct": 52.67,
+            "covered_trips": 948,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.03,
+            "absolute_citywide_direct_cov_pct": 51.28,
+            "covered_trips": 923,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.16,
+            "absolute_citywide_direct_cov_pct": 48.33,
+            "covered_trips": 870,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.54,
+            "absolute_citywide_direct_cov_pct": 51.56,
+            "covered_trips": 928,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 91.22,
+            "absolute_citywide_direct_cov_pct": 49.61,
+            "covered_trips": 893,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 90.4,
+            "absolute_citywide_direct_cov_pct": 47.61,
+            "covered_trips": 857,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 91.06,
+            "absolute_citywide_direct_cov_pct": 45.83,
+            "covered_trips": 825,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.27,
+            "absolute_citywide_direct_cov_pct": 45.89,
+            "covered_trips": 826,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.41,
+            "absolute_citywide_direct_cov_pct": 44.5,
+            "covered_trips": 801,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 16,
+            "normalized_arterial_cov_pct": 90.78,
+            "absolute_citywide_direct_cov_pct": 43.22,
+            "covered_trips": 778,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 90.22,
+            "absolute_citywide_direct_cov_pct": 45.61,
+            "covered_trips": 821,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 15.92,
+          "mean_normalized_arterial_cov_pct": 90.74,
+          "mean_absolute_citywide_direct_cov_pct": 48.02
+        }
+      },
+      "95": {
+        "bins": {
+          "0": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.75,
+            "absolute_citywide_direct_cov_pct": 52.56,
+            "covered_trips": 946,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 95.11,
+            "absolute_citywide_direct_cov_pct": 45.39,
+            "covered_trips": 817,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 17,
+            "normalized_arterial_cov_pct": 95.98,
+            "absolute_citywide_direct_cov_pct": 53.11,
+            "covered_trips": 956,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 96.02,
+            "absolute_citywide_direct_cov_pct": 53.61,
+            "covered_trips": 965,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 14,
+            "normalized_arterial_cov_pct": 95.96,
+            "absolute_citywide_direct_cov_pct": 47.44,
+            "covered_trips": 854,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 96.06,
+            "absolute_citywide_direct_cov_pct": 59.67,
+            "covered_trips": 1074,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 95.71,
+            "absolute_citywide_direct_cov_pct": 50.83,
+            "covered_trips": 915,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 15,
+            "normalized_arterial_cov_pct": 95.9,
+            "absolute_citywide_direct_cov_pct": 53.33,
+            "covered_trips": 960,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 95.92,
+            "absolute_citywide_direct_cov_pct": 53.56,
+            "covered_trips": 964,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.03,
+            "absolute_citywide_direct_cov_pct": 49.89,
+            "covered_trips": 898,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 95.11,
+            "absolute_citywide_direct_cov_pct": 46.5,
+            "covered_trips": 837,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.15,
+            "absolute_citywide_direct_cov_pct": 50.17,
+            "covered_trips": 903,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.41,
+            "absolute_citywide_direct_cov_pct": 46.22,
+            "covered_trips": 832,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.77,
+            "absolute_citywide_direct_cov_pct": 46.5,
+            "covered_trips": 837,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.17,
+            "absolute_citywide_direct_cov_pct": 44.89,
+            "covered_trips": 808,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.13,
+            "absolute_citywide_direct_cov_pct": 45.56,
+            "covered_trips": 820,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.75,
+            "absolute_citywide_direct_cov_pct": 47.56,
+            "covered_trips": 856,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.42,
+            "absolute_citywide_direct_cov_pct": 46.28,
+            "covered_trips": 833,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.55,
+            "absolute_citywide_direct_cov_pct": 47.67,
+            "covered_trips": 858,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.69,
+            "absolute_citywide_direct_cov_pct": 45.67,
+            "covered_trips": 822,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.57,
+            "absolute_citywide_direct_cov_pct": 49.17,
+            "covered_trips": 885,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.19,
+            "absolute_citywide_direct_cov_pct": 51.67,
+            "covered_trips": 930,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.28,
+            "absolute_citywide_direct_cov_pct": 51.61,
+            "covered_trips": 929,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.33,
+            "absolute_citywide_direct_cov_pct": 51.06,
+            "covered_trips": 919,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 96.06,
+            "absolute_citywide_direct_cov_pct": 52.83,
+            "covered_trips": 951,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.3,
+            "absolute_citywide_direct_cov_pct": 50.67,
+            "covered_trips": 912,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.02,
+            "absolute_citywide_direct_cov_pct": 51.89,
+            "covered_trips": 934,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.21,
+            "absolute_citywide_direct_cov_pct": 53.06,
+            "covered_trips": 955,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 18,
+            "normalized_arterial_cov_pct": 95.03,
+            "absolute_citywide_direct_cov_pct": 46.72,
+            "covered_trips": 841,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.19,
+            "absolute_citywide_direct_cov_pct": 52.72,
+            "covered_trips": 949,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.36,
+            "absolute_citywide_direct_cov_pct": 54.78,
+            "covered_trips": 986,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.01,
+            "absolute_citywide_direct_cov_pct": 54.0,
+            "covered_trips": 972,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.06,
+            "absolute_citywide_direct_cov_pct": 54.56,
+            "covered_trips": 982,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.43,
+            "absolute_citywide_direct_cov_pct": 52.17,
+            "covered_trips": 939,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.76,
+            "absolute_citywide_direct_cov_pct": 51.39,
+            "covered_trips": 925,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.77,
+            "absolute_citywide_direct_cov_pct": 51.56,
+            "covered_trips": 928,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 22,
+            "normalized_arterial_cov_pct": 95.46,
+            "absolute_citywide_direct_cov_pct": 54.94,
+            "covered_trips": 989,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.77,
+            "absolute_citywide_direct_cov_pct": 55.33,
+            "covered_trips": 996,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 96.06,
+            "absolute_citywide_direct_cov_pct": 54.11,
+            "covered_trips": 974,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 96.06,
+            "absolute_citywide_direct_cov_pct": 51.5,
+            "covered_trips": 927,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.71,
+            "absolute_citywide_direct_cov_pct": 54.5,
+            "covered_trips": 981,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 95.61,
+            "absolute_citywide_direct_cov_pct": 52.0,
+            "covered_trips": 936,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.15,
+            "absolute_citywide_direct_cov_pct": 50.11,
+            "covered_trips": 902,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.92,
+            "absolute_citywide_direct_cov_pct": 48.28,
+            "covered_trips": 869,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.63,
+            "absolute_citywide_direct_cov_pct": 48.61,
+            "covered_trips": 875,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.71,
+            "absolute_citywide_direct_cov_pct": 47.11,
+            "covered_trips": 848,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 20,
+            "normalized_arterial_cov_pct": 95.57,
+            "absolute_citywide_direct_cov_pct": 45.5,
+            "covered_trips": 819,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 19,
+            "normalized_arterial_cov_pct": 95.71,
+            "absolute_citywide_direct_cov_pct": 48.39,
+            "covered_trips": 871,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 19.56,
+          "mean_normalized_arterial_cov_pct": 95.53,
+          "mean_absolute_citywide_direct_cov_pct": 50.56
+        }
+      },
+      "100": {
+        "bins": {
+          "0": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.89,
+            "covered_trips": 988,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 988
+          },
+          "1": {
+            "num_trunks": 26,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 47.72,
+            "covered_trips": 859,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "2": {
+            "num_trunks": 23,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.33,
+            "covered_trips": 996,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 996
+          },
+          "3": {
+            "num_trunks": 27,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.83,
+            "covered_trips": 1005,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "4": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.44,
+            "covered_trips": 890,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 890
+          },
+          "5": {
+            "num_trunks": 27,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 62.11,
+            "covered_trips": 1118,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1118
+          },
+          "6": {
+            "num_trunks": 21,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.11,
+            "covered_trips": 956,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 956
+          },
+          "7": {
+            "num_trunks": 23,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.61,
+            "covered_trips": 1001,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1001
+          },
+          "8": {
+            "num_trunks": 27,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.83,
+            "covered_trips": 1005,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1005
+          },
+          "9": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.5,
+            "covered_trips": 945,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 945
+          },
+          "10": {
+            "num_trunks": 26,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 48.89,
+            "covered_trips": 880,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 880
+          },
+          "11": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.72,
+            "covered_trips": 949,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 949
+          },
+          "12": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 48.44,
+            "covered_trips": 872,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 872
+          },
+          "13": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 48.56,
+            "covered_trips": 874,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 874
+          },
+          "14": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 47.17,
+            "covered_trips": 849,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 849
+          },
+          "15": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 47.89,
+            "covered_trips": 862,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 862
+          },
+          "16": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.67,
+            "covered_trips": 894,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 894
+          },
+          "17": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 48.5,
+            "covered_trips": 873,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 873
+          },
+          "18": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.89,
+            "covered_trips": 898,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 898
+          },
+          "19": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 47.72,
+            "covered_trips": 859,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 859
+          },
+          "20": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 51.44,
+            "covered_trips": 926,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 926
+          },
+          "21": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.28,
+            "covered_trips": 977,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 977
+          },
+          "22": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.17,
+            "covered_trips": 975,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 975
+          },
+          "23": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.56,
+            "covered_trips": 964,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 964
+          },
+          "24": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.0,
+            "covered_trips": 990,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 990
+          },
+          "25": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.17,
+            "covered_trips": 957,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 957
+          },
+          "26": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.61,
+            "covered_trips": 983,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 983
+          },
+          "27": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.72,
+            "covered_trips": 1003,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1003
+          },
+          "28": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.17,
+            "covered_trips": 885,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 885
+          },
+          "29": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 55.39,
+            "covered_trips": 997,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 997
+          },
+          "30": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.44,
+            "covered_trips": 1034,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1034
+          },
+          "31": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.83,
+            "covered_trips": 1023,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1023
+          },
+          "32": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.39,
+            "covered_trips": 1033,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1033
+          },
+          "33": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.67,
+            "covered_trips": 984,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 984
+          },
+          "34": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.67,
+            "covered_trips": 966,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 966
+          },
+          "35": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.83,
+            "covered_trips": 969,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 969
+          },
+          "36": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.56,
+            "covered_trips": 1036,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1036
+          },
+          "37": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 57.78,
+            "covered_trips": 1040,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1040
+          },
+          "38": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.33,
+            "covered_trips": 1014,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1014
+          },
+          "39": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 53.61,
+            "covered_trips": 965,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 965
+          },
+          "40": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 56.94,
+            "covered_trips": 1025,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 1025
+          },
+          "41": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 54.39,
+            "covered_trips": 979,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 979
+          },
+          "42": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 52.67,
+            "covered_trips": 948,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 948
+          },
+          "43": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 50.33,
+            "covered_trips": 906,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 906
+          },
+          "44": {
+            "num_trunks": 27,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 50.83,
+            "covered_trips": 915,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 915
+          },
+          "45": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 49.22,
+            "covered_trips": 886,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 886
+          },
+          "46": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 47.61,
+            "covered_trips": 857,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 857
+          },
+          "47": {
+            "num_trunks": 28,
+            "normalized_arterial_cov_pct": 100.0,
+            "absolute_citywide_direct_cov_pct": 50.56,
+            "covered_trips": 910,
+            "total_sampled_trips": 1800,
+            "max_coverable_trips": 910
+          }
+        },
+        "aggregate": {
+          "mean_trunks_per_bin": 27.33,
+          "mean_normalized_arterial_cov_pct": 100.0,
+          "mean_absolute_citywide_direct_cov_pct": 52.92
+        }
+      }
+    }
+  }
+}

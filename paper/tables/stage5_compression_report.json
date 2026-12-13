@@ -1,0 +1,936 @@
+{
+  "completed_at": "2026-12-13T17:48:40Z",
+  "dry_run": false,
+  "delete_originals": true,
+  "archives_count": 51,
+  "all_github_push_safe": true,
+  "total_raw_bytes": 19016154363,
+  "total_archive_bytes": 404400208,
+  "overall_compression_ratio": 47.02,
+  "entries": [
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_134621.txt",
+        "simulation_trace_gct_lm_1hop_20261212_134621.xml"
+      ],
+      "raw_bytes": 365867973,
+      "archive_bytes": 8218676,
+      "github_push_safe": true,
+      "compression_ratio": 44.52,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_134701.txt",
+        "simulation_trace_gct_lm_1hop_20261212_134701.xml"
+      ],
+      "raw_bytes": 364300334,
+      "archive_bytes": 8186776,
+      "github_push_safe": true,
+      "compression_ratio": 44.5,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_1hop\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_134903.txt",
+        "simulation_trace_gct_lm_1hop_20261212_134903.xml"
+      ],
+      "raw_bytes": 367183613,
+      "archive_bytes": 8277000,
+      "github_push_safe": true,
+      "compression_ratio": 44.36,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_145517.txt",
+        "simulation_trace_gct_lm_transfer_20261212_145517.xml"
+      ],
+      "raw_bytes": 385360033,
+      "archive_bytes": 8805612,
+      "github_push_safe": true,
+      "compression_ratio": 43.76,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_145528.txt",
+        "simulation_trace_gct_lm_transfer_20261212_145528.xml"
+      ],
+      "raw_bytes": 381292096,
+      "archive_bytes": 8672284,
+      "github_push_safe": true,
+      "compression_ratio": 43.97,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\gct_lm_transfer\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_145831.txt",
+        "simulation_trace_gct_lm_transfer_20261212_145831.xml"
+      ],
+      "raw_bytes": 387228738,
+      "archive_bytes": 8832068,
+      "github_push_safe": true,
+      "compression_ratio": 43.84,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_125244.txt",
+        "simulation_trace_markov_beam_20261212_125244.xml"
+      ],
+      "raw_bytes": 380833801,
+      "archive_bytes": 8671736,
+      "github_push_safe": true,
+      "compression_ratio": 43.92,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_125302.txt",
+        "simulation_trace_markov_beam_20261212_125302.xml"
+      ],
+      "raw_bytes": 378944206,
+      "archive_bytes": 8598528,
+      "github_push_safe": true,
+      "compression_ratio": 44.07,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\markov_beam\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_125528.txt",
+        "simulation_trace_markov_beam_20261212_125528.xml"
+      ],
+      "raw_bytes": 379048341,
+      "archive_bytes": 8633940,
+      "github_push_safe": true,
+      "compression_ratio": 43.9,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_104837.txt",
+        "simulation_trace_no_corridor_20261212_104837.xml"
+      ],
+      "raw_bytes": 332147942,
+      "archive_bytes": 6485928,
+      "github_push_safe": true,
+      "compression_ratio": 51.21,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_104850.txt",
+        "simulation_trace_no_corridor_20261212_104850.xml"
+      ],
+      "raw_bytes": 332903942,
+      "archive_bytes": 6482632,
+      "github_push_safe": true,
+      "compression_ratio": 51.35,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\no_corridor\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_104910.txt",
+        "simulation_trace_no_corridor_20261212_104910.xml"
+      ],
+      "raw_bytes": 331374958,
+      "archive_bytes": 6424944,
+      "github_push_safe": true,
+      "compression_ratio": 51.58,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_120041.txt",
+        "simulation_trace_toposcan_matched_20261212_120041.xml"
+      ],
+      "raw_bytes": 379000281,
+      "archive_bytes": 8491628,
+      "github_push_safe": true,
+      "compression_ratio": 44.63,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_120128.txt",
+        "simulation_trace_toposcan_matched_20261212_120128.xml"
+      ],
+      "raw_bytes": 374645143,
+      "archive_bytes": 8348232,
+      "github_push_safe": true,
+      "compression_ratio": 44.88,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\saturday_2016-02-13\\toposcan_matched\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_120334.txt",
+        "simulation_trace_toposcan_matched_20261212_120334.xml"
+      ],
+      "raw_bytes": 374480379,
+      "archive_bytes": 8342832,
+      "github_push_safe": true,
+      "compression_ratio": 44.89,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_033651.txt",
+        "simulation_trace_gct_lm_1hop_20261212_033651.xml"
+      ],
+      "raw_bytes": 352775239,
+      "archive_bytes": 7651816,
+      "github_push_safe": true,
+      "compression_ratio": 46.1,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_034101.txt",
+        "simulation_trace_gct_lm_1hop_20261212_034101.xml"
+      ],
+      "raw_bytes": 344269370,
+      "archive_bytes": 7381672,
+      "github_push_safe": true,
+      "compression_ratio": 46.64,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_1hop_20261212_034105.txt",
+        "simulation_trace_gct_lm_1hop_20261212_034105.xml"
+      ],
+      "raw_bytes": 347795610,
+      "archive_bytes": 7529136,
+      "github_push_safe": true,
+      "compression_ratio": 46.19,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 4,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_044018.txt",
+        "simulation_logs_gct_lm_transfer_20261212_095336.txt",
+        "simulation_trace_gct_lm_transfer_20261212_044018.xml",
+        "simulation_trace_gct_lm_transfer_20261212_095336.xml"
+      ],
+      "raw_bytes": 517615992,
+      "archive_bytes": 11208892,
+      "github_push_safe": true,
+      "compression_ratio": 46.18,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 4,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 4,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_044301.txt",
+        "simulation_logs_gct_lm_transfer_20261212_095336.txt",
+        "simulation_trace_gct_lm_transfer_20261212_044301.xml",
+        "simulation_trace_gct_lm_transfer_20261212_095336.xml"
+      ],
+      "raw_bytes": 491958084,
+      "archive_bytes": 10519852,
+      "github_push_safe": true,
+      "compression_ratio": 46.76,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 4,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 4,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_044425.txt",
+        "simulation_logs_gct_lm_transfer_20261212_095336.txt",
+        "simulation_trace_gct_lm_transfer_20261212_044425.xml",
+        "simulation_trace_gct_lm_transfer_20261212_095336.xml"
+      ],
+      "raw_bytes": 490084564,
+      "archive_bytes": 10490308,
+      "github_push_safe": true,
+      "compression_ratio": 46.72,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 4,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_024103.txt",
+        "simulation_trace_markov_beam_20261212_024103.xml"
+      ],
+      "raw_bytes": 361727874,
+      "archive_bytes": 7934756,
+      "github_push_safe": true,
+      "compression_ratio": 45.59,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_024218.txt",
+        "simulation_trace_markov_beam_20261212_024218.xml"
+      ],
+      "raw_bytes": 359475095,
+      "archive_bytes": 7844988,
+      "github_push_safe": true,
+      "compression_ratio": 45.82,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\markov_beam\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_markov_beam_20261212_024447.txt",
+        "simulation_trace_markov_beam_20261212_024447.xml"
+      ],
+      "raw_bytes": 357573895,
+      "archive_bytes": 7814200,
+      "github_push_safe": true,
+      "compression_ratio": 45.76,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_010052.txt",
+        "simulation_trace_no_corridor_20261212_010052.xml"
+      ],
+      "raw_bytes": 315502824,
+      "archive_bytes": 5908956,
+      "github_push_safe": true,
+      "compression_ratio": 53.39,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_010052.txt",
+        "simulation_trace_no_corridor_20261212_010052.xml"
+      ],
+      "raw_bytes": 320570146,
+      "archive_bytes": 6056736,
+      "github_push_safe": true,
+      "compression_ratio": 52.93,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_010052.txt",
+        "simulation_trace_no_corridor_20261212_010052.xml"
+      ],
+      "raw_bytes": 318291942,
+      "archive_bytes": 5994644,
+      "github_push_safe": true,
+      "compression_ratio": 53.1,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_015845.txt",
+        "simulation_trace_toposcan_matched_20261212_015845.xml"
+      ],
+      "raw_bytes": 354131545,
+      "archive_bytes": 7566932,
+      "github_push_safe": true,
+      "compression_ratio": 46.8,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_43",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_43\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_43\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_015846.txt",
+        "simulation_trace_toposcan_matched_20261212_015846.xml"
+      ],
+      "raw_bytes": 350842180,
+      "archive_bytes": 7502112,
+      "github_push_safe": true,
+      "compression_ratio": 46.77,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_44",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_44\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\toposcan_matched\\seed_44\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_015938.txt",
+        "simulation_trace_toposcan_matched_20261212_015938.xml"
+      ],
+      "raw_bytes": 350381361,
+      "archive_bytes": 7444628,
+      "github_push_safe": true,
+      "compression_ratio": 47.06,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov100_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov100_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov100_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_193517.txt",
+        "simulation_trace_gct_lm_transfer_20261212_193517.xml"
+      ],
+      "raw_bytes": 367222383,
+      "archive_bytes": 8083708,
+      "github_push_safe": true,
+      "compression_ratio": 45.43,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov60_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov60_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov60_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_175927.txt",
+        "simulation_trace_gct_lm_transfer_20261212_175927.xml"
+      ],
+      "raw_bytes": 342815946,
+      "archive_bytes": 7152184,
+      "github_push_safe": true,
+      "compression_ratio": 47.93,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov70_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov70_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov70_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_183839.txt",
+        "simulation_trace_gct_lm_transfer_20261212_183839.xml"
+      ],
+      "raw_bytes": 347922967,
+      "archive_bytes": 7321684,
+      "github_push_safe": true,
+      "compression_ratio": 47.52,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov80_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov80_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov80_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_184043.txt",
+        "simulation_trace_gct_lm_transfer_20261212_184043.xml"
+      ],
+      "raw_bytes": 351782277,
+      "archive_bytes": 7452680,
+      "github_push_safe": true,
+      "compression_ratio": 47.2,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov90_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov90_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\coverage_tiers\\tuesday_2016-02-09\\gct_lm_cov90_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_185526.txt",
+        "simulation_trace_gct_lm_transfer_20261212_185526.xml"
+      ],
+      "raw_bytes": 361790909,
+      "archive_bytes": 7825084,
+      "github_push_safe": true,
+      "compression_ratio": 46.23,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell0_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell0_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell0_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_203033.txt",
+        "simulation_trace_gct_lm_transfer_20261212_203033.xml"
+      ],
+      "raw_bytes": 366829519,
+      "archive_bytes": 8062180,
+      "github_push_safe": true,
+      "compression_ratio": 45.5,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell15_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell15_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell15_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261213_213910.txt",
+        "simulation_trace_gct_lm_transfer_20261213_213910.xml"
+      ],
+      "raw_bytes": 395556485,
+      "archive_bytes": 8474172,
+      "github_push_safe": true,
+      "compression_ratio": 46.68,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell0_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell0_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell0_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261212_204918.txt",
+        "simulation_trace_no_corridor_20261212_204918.xml"
+      ],
+      "raw_bytes": 318912902,
+      "archive_bytes": 6010964,
+      "github_push_safe": true,
+      "compression_ratio": 53.06,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell15_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell15_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell15_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_no_corridor_20261213_213910.txt",
+        "simulation_trace_no_corridor_20261213_213910.xml"
+      ],
+      "raw_bytes": 346914879,
+      "archive_bytes": 6742008,
+      "github_push_safe": true,
+      "compression_ratio": 51.46,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f300_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f300_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f300_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_160859.txt",
+        "simulation_trace_gct_lm_transfer_20261212_160859.xml"
+      ],
+      "raw_bytes": 365512918,
+      "archive_bytes": 8034728,
+      "github_push_safe": true,
+      "compression_ratio": 45.49,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f350_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f350_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f350_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_160900.txt",
+        "simulation_trace_gct_lm_transfer_20261212_160900.xml"
+      ],
+      "raw_bytes": 414868797,
+      "archive_bytes": 9017292,
+      "github_push_safe": true,
+      "compression_ratio": 46.01,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f400_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f400_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f400_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_170654.txt",
+        "simulation_trace_gct_lm_transfer_20261212_170654.xml"
+      ],
+      "raw_bytes": 447937936,
+      "archive_bytes": 9615580,
+      "github_push_safe": true,
+      "compression_ratio": 46.58,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f500_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f500_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f500_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_174725.txt",
+        "simulation_trace_gct_lm_transfer_20261212_174725.xml"
+      ],
+      "raw_bytes": 501454207,
+      "archive_bytes": 10216640,
+      "github_push_safe": true,
+      "compression_ratio": 49.08,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f300_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f300_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f300_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_160900.txt",
+        "simulation_trace_toposcan_matched_20261212_160900.xml"
+      ],
+      "raw_bytes": 356408980,
+      "archive_bytes": 7628756,
+      "github_push_safe": true,
+      "compression_ratio": 46.72,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f350_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f350_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f350_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_165845.txt",
+        "simulation_trace_toposcan_matched_20261212_165845.xml"
+      ],
+      "raw_bytes": 401655778,
+      "archive_bytes": 8458000,
+      "github_push_safe": true,
+      "compression_ratio": 47.49,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f400_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f400_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f400_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_170829.txt",
+        "simulation_trace_toposcan_matched_20261212_170829.xml"
+      ],
+      "raw_bytes": 436098085,
+      "archive_bytes": 9182428,
+      "github_push_safe": true,
+      "compression_ratio": 47.49,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f500_k2_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f500_k2_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\toposcan_matched_f500_k2_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261212_175420.txt",
+        "simulation_trace_toposcan_matched_20261212_175420.xml"
+      ],
+      "raw_bytes": 482197928,
+      "archive_bytes": 9529396,
+      "github_push_safe": true,
+      "compression_ratio": 50.6,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\ram_dry_run\\tuesday_2016-02-09\\dryrun_gct_lm_f4000_h1800_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\ram_dry_run\\tuesday_2016-02-09\\dryrun_gct_lm_f4000_h1800_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\ram_dry_run\\tuesday_2016-02-09\\dryrun_gct_lm_f4000_h1800_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_160319.txt",
+        "simulation_trace_gct_lm_transfer_20261212_160319.xml"
+      ],
+      "raw_bytes": 154112771,
+      "archive_bytes": 837668,
+      "github_push_safe": true,
+      "compression_ratio": 183.98,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k2_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k2_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k2_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_193646.txt",
+        "simulation_trace_gct_lm_transfer_20261212_193646.xml"
+      ],
+      "raw_bytes": 369796928,
+      "archive_bytes": 8152084,
+      "github_push_safe": true,
+      "compression_ratio": 45.36,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k3_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k3_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k3_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_195509.txt",
+        "simulation_trace_gct_lm_transfer_20261212_195509.xml"
+      ],
+      "raw_bytes": 370649001,
+      "archive_bytes": 8168388,
+      "github_push_safe": true,
+      "compression_ratio": 45.38,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k4_f300_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k4_f300_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\subset_k\\tuesday_2016-02-09\\gct_lm_k4_f300_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261212_203031.txt",
+        "simulation_trace_gct_lm_transfer_20261212_203031.xml"
+      ],
+      "raw_bytes": 368105266,
+      "archive_bytes": 8112140,
+      "github_push_safe": true,
+      "compression_ratio": 45.38,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    }
+  ]
+}

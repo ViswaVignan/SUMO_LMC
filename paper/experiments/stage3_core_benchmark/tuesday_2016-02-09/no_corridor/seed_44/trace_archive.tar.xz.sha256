@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13T17:36:14Z",
+  "archive": "trace_archive.tar.xz",
+  "archive_sha256": "3eecd878787d7cd68c2271f930a8e999b87cd5231d02b10e0c4d6b6fecac833a",
+  "archive_bytes": 5994644,
+  "github_push_safe": true,
+  "raw_bytes": 318291942,
+  "compression_ratio": 53.1,
+  "preset": 6,
+  "verified": true,
+  "files": {
+    "simulation_logs_no_corridor_20261212_010052.txt": "ffaba89daa16b632473271a8134255b1265e6ca102feb16db91f3573c4ea7ac0",
+    "simulation_trace_no_corridor_20261212_010052.xml": "c15f842085647b3117e0e07ab677bbb3e810519f4827f8e6a0b045820349c81c"
+  }
+}

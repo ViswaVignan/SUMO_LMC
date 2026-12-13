@@ -1853,7 +1853,10 @@ def release_stale_assignments(vehicles: Dict[str, VehicleState],
     """
     released = 0
     for vid, veh in vehicles.items():
+        park_waiting = set(getattr(veh, "park_waiting_pids", ()) or ())
         for pid in list(veh.assigned_passengers):
+            if getattr(veh, "is_virtually_parked", False) and pid in park_waiting:
+                continue
             p = passengers_by_id.get(pid)
             if p is None or p.rejected or p.completed:
                 veh.assigned_passengers.remove(pid)
@@ -1864,6 +1867,8 @@ def release_stale_assignments(vehicles: Dict[str, VehicleState],
             if wait_since_assigned > STALE_ASSIGNMENT_TIMEOUT_S:
                 # release the passenger back to the pool
                 veh.assigned_passengers.remove(pid)
+                if hasattr(veh, "park_waiting_pids") and pid in veh.park_waiting_pids:
+                    veh.park_waiting_pids.remove(pid)
                 p.assigned = False
                 p.assigned_vehicle = None
                 p.pickup_edge = None
@@ -2042,7 +2047,14 @@ def update_virtually_parked_vehicles(vehicles: Dict[str, VehicleState],
 
             for p_id in waiting_pids:
                 p = passengers_by_id.get(p_id)
-                if p and not p.completed and not p.rejected:
+                if (
+                    p
+                    and not p.completed
+                    and not p.rejected
+                    and p.assigned
+                    and p.assigned_vehicle == vid
+                    and p_id in veh.assigned_passengers
+                ):
                     _board_passenger_on_vehicle(veh, p, sim_time)
                     boarded_pids.append(p_id)
                     log_detail(

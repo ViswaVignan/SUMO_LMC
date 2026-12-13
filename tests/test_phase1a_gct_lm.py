@@ -324,11 +324,14 @@ class TestPhase1APyTorch(unittest.TestCase):
         b48 = emb(torch.arange(48, 96))
         self.assertLess(float((b48 - b0).abs().max().item()), 1e-6)
 
-        # Equal neighbor spacing across midnight
-        d_mid = float((b0[0] - b0[47]).norm().item())
-        d_noon = float((b0[24] - b0[23]).norm().item())
+        # Equal neighbor spacing across midnight in the deterministic Fourier basis
+        # (self.proj is an unconstrained learned linear map, so exact shift-invariance holds on harmonic_basis)
+        hb = emb.harmonic_basis
+        d_mid = float((hb[0] - hb[47]).norm().item())
+        d_noon = float((hb[24] - hb[23]).norm().item())
         self.assertGreater(d_mid, 0.0)
         self.assertAlmostEqual(d_mid, d_noon, places=5)
+        self.assertGreater(float((b0[0] - b0[47]).norm().item()), 0.0)
 
         input_ids = torch.tensor([
             [1, 5, 6, 7, 2],

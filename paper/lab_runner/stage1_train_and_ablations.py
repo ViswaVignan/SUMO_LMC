@@ -62,7 +62,7 @@ def build_stage1_jobs(
     eff_threads = min(max(1, int(num_threads)), MAX_CPU_CORES)
     cmd = [
         sys.executable,
-        str(REPO_ROOT / "src" / "sumo_lmc" / "gct_lm" / "run_pipeline.py"),
+        "-m", "sumo_lmc.gct_lm.run_pipeline",
         "--ablation", "all",
         "--epochs", str(epochs),
         "--max-trips", str(max_trips),
@@ -94,7 +94,7 @@ def build_stage1_jobs(
             f"o='{output_prefix.as_posix()}_weekday_overlay.json'; "
             "n='configs/manhattan_clean.net.xml'; "
             "verify_soft_routes(r, n); "
-            "ok = verify_transfer_overlay(r, o); "
+            "ok = verify_transfer_overlay(o, r); "
             "sys.exit(0 if ok else 1)"
         ),
     ]

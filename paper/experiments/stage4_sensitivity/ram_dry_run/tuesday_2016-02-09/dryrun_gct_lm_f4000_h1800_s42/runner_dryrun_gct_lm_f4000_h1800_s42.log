@@ -1,0 +1,596 @@
+# JOB: stage4_ram_dry_run/dryrun_gct_lm_f4000_h1800_s42
+# CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\tools\run_ridesharing_24hr_engine.py --state-file C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\simulation_state_tuesday_2016-02-09_100pct.jsonl --soft-routes-file C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100.json --overlay-file C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100_overlay.json --demand-index-file C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100_demand_index.json --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --lscc-edges C:\Users\Viswa Vignan\Documents\RideSharing\configs\lscc_edges.json --results-dir C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42 --prefix gct_lm_transfer --day Tuesday --fleet-size 4000 --dispatch-mode boltzmann --dwell-time-s 0.0 --seed 42 --max-subset-size 2 --horizon 1800
+# STARTED: 2026-12-12T10:33:18Z
+
+[CONFIG] Engine MAX_EXACT_SUBSET_SIZE=2, SEED=42, DWELL=0.0s, DISABLE_TRANSFERS=False
+========================================================================
+  SUMO_LMC 24hr Engine | Model=gct_lm_transfer | Day=Tuesday | Seed=42
+========================================================================
+  [INIT] Loaded 10137 edges from LSCC graph.
+  [OVERRIDE] Fleet size capped to: 4000 vehicles
+  state=C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\simulation_state_tuesday_2016-02-09_100pct.jsonl (streaming=True, total_requests=302,915), fleet=4000
+  delta_t=30s, horizon=1800s, weights={'alpha': 1.0, 'beta': 0.001, 'gamma': 1.0, 'mu': 1.5, 'lambda': 50.0}
+  [INIT] TraCI loaded with 36572 active edges.
+  [INIT] Loaded soft routes (48 bins) from 'C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100.json'.
+  [INIT] Loaded transfer overlay (48 bins) from 'C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100_overlay.json'.
+  [INIT] Loaded corridor demand index from 'C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100_demand_index.json'.
+  [INIT] Initial spawn anchor pool: 1000 LSCC edges.
+
+  [INIT] Finding far-edge candidates for route stitching...
+  [INIT] Fallback safe edge set to: 1001476490
+
+[SPAWN] adding 4000 vehicles to SUMO aligned with demand trunks...
+
+[HEAT-UP] Running 900.0s physical fleet warm-up to distribute vehicles...
+[HEAT-UP t=    30s] fleet=3850 (moving=1290 parked=2560) | distributing to hotspots...
+[HEAT-UP t=    60s] fleet=3923 (moving=2613 parked=1310) | distributing to hotspots...
+[HEAT-UP t=    90s] fleet=3969 (moving=525 parked=3444) | distributing to hotspots...
+[HEAT-UP t=   120s] fleet=3983 (moving=1399 parked=2584) | distributing to hotspots...
+[HEAT-UP t=   150s] fleet=3988 (moving=2243 parked=1745) | distributing to hotspots...
+[HEAT-UP t=   180s] fleet=3992 (moving=402 parked=3590) | distributing to hotspots...
+[HEAT-UP t=   210s] fleet=3991 (moving=1531 parked=2460) | distributing to hotspots...
+[HEAT-UP t=   240s] fleet=3990 (moving=2054 parked=1936) | distributing to hotspots...
+[HEAT-UP t=   270s] fleet=3992 (moving=320 parked=3672) | distributing to hotspots...
+[HEAT-UP t=   300s] fleet=3991 (moving=1426 parked=2565) | distributing to hotspots...
+[HEAT-UP t=   330s] fleet=3996 (moving=1929 parked=2067) | distributing to hotspots...
+[HEAT-UP t=   360s] fleet=3995 (moving=310 parked=3685) | distributing to hotspots...
+[HEAT-UP t=   390s] fleet=3994 (moving=1421 parked=2573) | distributing to hotspots...
+[HEAT-UP t=   420s] fleet=3995 (moving=1834 parked=2161) | distributing to hotspots...
+[HEAT-UP t=   450s] fleet=3994 (moving=265 parked=3729) | distributing to hotspots...
+[HEAT-UP t=   480s] fleet=3995 (moving=1467 parked=2528) | distributing to hotspots...
+[HEAT-UP t=   510s] fleet=3994 (moving=1779 parked=2215) | distributing to hotspots...
+[HEAT-UP t=   540s] fleet=3994 (moving=281 parked=3713) | distributing to hotspots...
+[HEAT-UP t=   570s] fleet=3995 (moving=1409 parked=2586) | distributing to hotspots...
+[HEAT-UP t=   600s] fleet=3997 (moving=1741 parked=2256) | distributing to hotspots...
+[HEAT-UP t=   630s] fleet=3997 (moving=306 parked=3691) | distributing to hotspots...
+[HEAT-UP t=   660s] fleet=3997 (moving=1372 parked=2625) | distributing to hotspots...
+[HEAT-UP t=   690s] fleet=3996 (moving=1648 parked=2348) | distributing to hotspots...
+[HEAT-UP t=   720s] fleet=3998 (moving=273 parked=3725) | distributing to hotspots...
+[HEAT-UP t=   750s] fleet=3997 (moving=1334 parked=2663) | distributing to hotspots...
+[HEAT-UP t=   780s] fleet=3998 (moving=1563 parked=2435) | distributing to hotspots...
+[HEAT-UP t=   810s] fleet=3996 (moving=276 parked=3720) | distributing to hotspots...
+[HEAT-UP t=   840s] fleet=3997 (moving=1315 parked=2682) | distributing to hotspots...
+[HEAT-UP t=   870s] fleet=3996 (moving=1548 parked=2448) | distributing to hotspots...
+[HEAT-UP t=   900s] fleet=3995 (moving=248 parked=3747) | distributing to hotspots...
+[HEAT-UP] Fleet successfully distributed. SUMO internal time is 900.0s.
+
+
+[LOOP]  beginning rolling-horizon simulation
+------------------------------------------------------------------------
+  [TIMING] micro-steps: 4.3s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.0s
+  [INIT] Loaded Edge-Level SCC from JSON: 10137 fully connected edges.
+  [TIMING] assignment: 0.2s  (active=49)
+[t=    30s] new= 49  active= 49  rej= 0  assn=49  board= 0  drop= 0  | fleet=3994 (serve=47 idle=629 park=3318) | pax=0on,49pn,0dn | Ω[-1.00,-0.83] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.0s
+  [TIMING] assignment: 0.4s  (active=46)
+[t=    60s] new= 46  active= 46  rej= 0  assn=46  board= 7  drop= 0  | fleet=3979 (serve=61 idle=917 park=3001) | pax=7on,88pn,0dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 3.0s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.0s
+  [TIMING] assignment: 0.5s  (active=50)
+[t=    90s] new= 50  active= 50  rej= 0  assn=50  board=11  drop= 0  | fleet=3977 (serve=94 idle=125 park=3758) | pax=18on,127pn,0dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.4s  (active=43)
+[t=   120s] new= 43  active= 43  rej= 0  assn=43  board=28  drop= 0  | fleet=3977 (serve=127 idle=610 park=3240) | pax=46on,142pn,0dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 3.1s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=50)
+[t=   150s] new= 50  active= 50  rej= 0  assn=50  board=16  drop= 1  | fleet=3978 (serve=156 idle=857 park=2965) | pax=61on,176pn,1dn | Ω[-1.00,-0.87] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.5s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=52)
+[t=   180s] new= 52  active= 52  rej= 0  assn=52  board=12  drop= 0  | fleet=3974 (serve=183 idle=120 park=3671) | pax=73on,216pn,1dn | Ω[-1.00,-0.79] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.4s  (active=39)
+[t=   210s] new= 39  active= 39  rej= 0  assn=39  board=35  drop= 1  | fleet=3980 (serve=208 idle=520 park=3252) | pax=107on,220pn,2dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 1.0s  (active=55)
+[t=   240s] new= 55  active= 55  rej= 0  assn=55  board=30  drop= 1  | fleet=3980 (serve=244 idle=734 park=3002) | pax=136on,245pn,3dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=48)
+[t=   270s] new= 48  active= 48  rej= 0  assn=48  board=17  drop= 0  | fleet=3972 (serve=266 idle=105 park=3601) | pax=153on,276pn,3dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=50)
+[t=   300s] new= 50  active= 50  rej= 0  assn=50  board=48  drop= 1  | fleet=3978 (serve=297 idle=459 park=3222) | pax=199on,278pn,4dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=43)
+[t=   330s] new= 43  active= 43  rej= 0  assn=43  board=31  drop= 2  | fleet=3981 (serve=329 idle=699 park=2953) | pax=227on,290pn,6dn | Ω[-1.00,-0.79] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=47)
+[t=   360s] new= 47  active= 47  rej= 0  assn=46  board=16  drop= 0  | fleet=3979 (serve=351 idle=118 park=3510) | pax=242on,320pn,6dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=49)
+[t=   390s] new= 48  active= 49  rej= 0  assn=49  board=53  drop= 6  | fleet=3977 (serve=370 idle=378 park=3229) | pax=289on,316pn,12dn | Ω[-1.00,-0.85] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=51)
+[t=   420s] new= 50  active= 51  rej= 0  assn=51  board=40  drop= 4  | fleet=3972 (serve=393 idle=583 park=2996) | pax=321on,327pn,16dn | Ω[-1.00,-0.86] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.4s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=46)
+[t=   450s] new= 45  active= 46  rej= 0  assn=46  board=18  drop= 2  | fleet=3984 (serve=424 idle=81 park=3479) | pax=337on,355pn,18dn | Ω[-1.00,-0.87] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=55)
+[t=   480s] new= 54  active= 55  rej= 0  assn=54  board=61  drop= 5  | fleet=3985 (serve=445 idle=359 park=3181) | pax=392on,348pn,23dn | Ω[-1.00,-0.83] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.4s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=40)
+[t=   510s] new= 39  active= 40  rej= 0  assn=40  board=39  drop= 7  | fleet=3985 (serve=456 idle=520 park=3009) | pax=421on,349pn,30dn | Ω[-1.00,-0.90] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=52)
+[t=   540s] new= 51  active= 52  rej= 0  assn=52  board=25  drop= 5  | fleet=3971 (serve=467 idle=74 park=3430) | pax=440on,376pn,35dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.5s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=42)
+[t=   570s] new= 41  active= 42  rej= 0  assn=42  board=60  drop= 6  | fleet=3981 (serve=495 idle=324 park=3162) | pax=491on,358pn,41dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.4s  (active=34)
+[t=   600s] new= 33  active= 34  rej= 0  assn=34  board=38  drop= 7  | fleet=3982 (serve=504 idle=485 park=2993) | pax=518on,354pn,48dn | Ω[-1.00,-0.92] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.3s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=42)
+[t=   630s] new= 41  active= 42  rej= 0  assn=42  board=22  drop= 0  | fleet=3983 (serve=525 idle=68 park=3390) | pax=540on,374pn,48dn | Ω[-1.00,-0.78] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=48)
+[t=   660s] new= 47  active= 48  rej= 0  assn=47  board=42  drop= 8  | fleet=3976 (serve=533 idle=326 park=3117) | pax=570on,379pn,56dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.4s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=50)
+[t=   690s] new= 46  active= 50  rej= 0  assn=49  board=46  drop=15  | fleet=3984 (serve=539 idle=430 park=3015) | pax=595on,382pn,71dn | Ω[-1.00,-0.79] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=48)
+[t=   720s] new= 45  active= 48  rej= 0  assn=47  board=28  drop= 5  | fleet=3980 (serve=556 idle=56 park=3368) | pax=615on,401pn,76dn | Ω[-1.00,-0.85] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.3s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=39)
+[t=   750s] new= 35  active= 39  rej= 0  assn=39  board=48  drop=14  | fleet=3982 (serve=565 idle=239 park=3178) | pax=646on,392pn,90dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=43)
+[t=   780s] new= 37  active= 43  rej= 0  assn=42  board=43  drop= 8  | fleet=3991 (serve=573 idle=372 park=3046) | pax=673on,391pn,98dn | Ω[-1.00,-0.86] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.1s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=55)
+[t=   810s] new= 49  active= 55  rej= 0  assn=55  board=24  drop= 8  | fleet=3976 (serve=587 idle=70 park=3319) | pax=688on,422pn,106dn | Ω[-1.00,-0.82] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=31)
+[t=   840s] new= 29  active= 31  rej= 0  assn=30  board=45  drop=12  | fleet=3980 (serve=592 idle=235 park=3153) | pax=719on,407pn,118dn | Ω[-1.00,-0.94] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.1s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=34)
+[t=   870s] new= 31  active= 34  rej= 0  assn=34  board=30  drop=10  | fleet=3984 (serve=607 idle=363 park=3014) | pax=738on,411pn,128dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.4s  (active=38)
+[t=   900s] new= 35  active= 38  rej= 0  assn=38  board=12  drop= 7  | fleet=3985 (serve=620 idle=56 park=3309) | pax=740on,437pn,135dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.1s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 1.2s  (active=63)
+[t=   930s] new= 61  active= 63  rej= 0  assn=63  board=52  drop=26  | fleet=3963 (serve=619 idle=206 park=3138) | pax=764on,448pn,161dn | Ω[-1.00,-0.86] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=43)
+[t=   960s] new= 39  active= 43  rej= 0  assn=43  board=36  drop=12  | fleet=3991 (serve=651 idle=365 park=2975) | pax=777on,455pn,173dn | Ω[-1.00,-0.82] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.0s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 1.0s  (active=53)
+[t=   990s] new= 48  active= 53  rej= 0  assn=53  board=27  drop= 5  | fleet=3982 (serve=666 idle=57 park=3259) | pax=797on,481pn,178dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.3s
+  [TIMING] assignment: 0.8s  (active=46)
+[t=  1020s] new= 41  active= 46  rej= 0  assn=46  board=43  drop=21  | fleet=3986 (serve=671 idle=205 park=3110) | pax=811on,484pn,199dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.2s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=45)
+[t=  1050s] new= 43  active= 45  rej= 0  assn=45  board=41  drop=15  | fleet=3984 (serve=674 idle=336 park=2974) | pax=836on,488pn,214dn | Ω[-1.00,-0.85] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.5s  (active=39)
+[t=  1080s] new= 37  active= 39  rej= 0  assn=39  board=17  drop= 5  | fleet=3980 (serve=687 idle=53 park=3240) | pax=844on,510pn,219dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.0s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=41)
+[t=  1110s] new= 37  active= 41  rej= 0  assn=41  board=43  drop=17  | fleet=3985 (serve=697 idle=196 park=3092) | pax=866on,508pn,236dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=47)
+[t=  1140s] new= 44  active= 47  rej= 0  assn=47  board=41  drop=19  | fleet=3978 (serve=698 idle=331 park=2949) | pax=885on,514pn,255dn | Ω[-1.00,-0.83] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=46)
+[t=  1170s] new= 41  active= 46  rej= 0  assn=46  board=36  drop= 6  | fleet=3985 (serve=720 idle=44 park=3221) | pax=913on,524pn,261dn | Ω[-1.00,-0.85] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=48)
+[t=  1200s] new= 42  active= 48  rej= 0  assn=48  board=50  drop=27  | fleet=3986 (serve=725 idle=200 park=3061) | pax=931on,522pn,288dn | Ω[-1.00,-0.83] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=59)
+[t=  1230s] new= 52  active= 59  rej= 0  assn=59  board=41  drop=20  | fleet=3980 (serve=727 idle=350 park=2903) | pax=947on,540pn,308dn | Ω[-1.00,-0.87] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 1.0s  (active=49)
+[t=  1260s] new= 46  active= 49  rej= 0  assn=49  board=23  drop=13  | fleet=3977 (serve=745 idle=70 park=3162) | pax=955on,566pn,321dn | Ω[-1.00,-0.85] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 2.0s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=40)
+[t=  1290s] new= 35  active= 40  rej= 0  assn=39  board=41  drop=29  | fleet=3985 (serve=759 idle=145 park=3081) | pax=963on,564pn,350dn | Ω[-1.00,-0.87] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=44)
+[t=  1320s] new= 39  active= 44  rej= 0  assn=43  board=51  drop=19  | fleet=3987 (serve=763 idle=336 park=2888) | pax=990on,556pn,369dn | Ω[-1.00,-0.81] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 1.0s  (active=45)
+[t=  1350s] new= 42  active= 45  rej= 0  assn=44  board=28  drop=11  | fleet=3982 (serve=772 idle=63 park=3147) | pax=1004on,572pn,380dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=46)
+[t=  1380s] new= 41  active= 46  rej= 0  assn=45  board=47  drop=17  | fleet=3989 (serve=784 idle=156 park=3049) | pax=1027on,570pn,397dn | Ω[-1.00,-0.71] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 1.0s  (active=46)
+[t=  1410s] new= 41  active= 46  rej= 0  assn=46  board=42  drop=22  | fleet=3978 (serve=788 idle=305 park=2885) | pax=1041on,574pn,419dn | Ω[-1.00,-0.87] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 1.4s  (active=51)
+[t=  1440s] new= 47  active= 51  rej= 0  assn=51  board=23  drop=13  | fleet=3984 (serve=801 idle=68 park=3115) | pax=1048on,602pn,432dn | Ω[-1.00,-0.89] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.9s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.4s  (active=28)
+[t=  1470s] new= 25  active= 28  rej= 0  assn=28  board=53  drop=22  | fleet=3992 (serve=802 idle=165 park=3025) | pax=1074on,577pn,454dn | Ω[-1.00,-0.91] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=50)
+[t=  1500s] new= 42  active= 50  rej= 0  assn=49  board=44  drop=16  | fleet=3987 (serve=802 idle=294 park=2891) | pax=1099on,581pn,470dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.4s
+  [TIMING] assignment: 0.6s  (active=38)
+[t=  1530s] new= 34  active= 38  rej= 0  assn=38  board=31  drop= 8  | fleet=3987 (serve=813 idle=57 park=3117) | pax=1121on,588pn,478dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.7s  (active=37)
+[t=  1560s] new= 32  active= 37  rej= 0  assn=37  board=62  drop=25  | fleet=3989 (serve=815 idle=139 park=3035) | pax=1152on,556pn,503dn | Ω[-1.00,-0.77] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.8s  (active=49)
+[t=  1590s] new= 36  active= 49  rej= 0  assn=49  board=32  drop=19  | fleet=3984 (serve=817 idle=334 park=2833) | pax=1150on,568pn,522dn | Ω[-1.00,-0.79] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=40)
+[t=  1620s] new= 34  active= 40  rej= 0  assn=40  board=24  drop=14  | fleet=3983 (serve=820 idle=78 park=3085) | pax=1153on,576pn,536dn | Ω[-1.00,-0.84] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 0.8s  (active=48)
+[t=  1650s] new= 33  active= 48  rej= 0  assn=48  board=58  drop=40  | fleet=3983 (serve=817 idle=166 park=3000) | pax=1164on,563pn,576dn | Ω[-1.00,-0.75] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 1.2s  (active=48)
+[t=  1680s] new= 39  active= 48  rej= 0  assn=48  board=52  drop=15  | fleet=3989 (serve=830 idle=306 park=2853) | pax=1196on,556pn,591dn | Ω[-1.00,-0.81] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.9s  (active=52)
+[t=  1710s] new= 45  active= 52  rej= 0  assn=52  board=16  drop=10  | fleet=3981 (serve=832 idle=57 park=3092) | pax=1198on,587pn,601dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.8s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.1s
+  [TIMING] assignment: 0.6s  (active=42)
+[t=  1740s] new= 33  active= 42  rej= 0  assn=42  board=45  drop=27  | fleet=3987 (serve=840 idle=146 park=3001) | pax=1210on,581pn,628dn | Ω[-1.00,-0.83] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 1.7s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 0.5s  (active=38)
+[t=  1770s] new= 29  active= 38  rej= 0  assn=38  board=34  drop=40  | fleet=3992 (serve=843 idle=308 park=2841) | pax=1198on,581pn,668dn | Ω[-1.00,-0.88] str=0 bal=0 ovr=28
+  [TIMING] micro-steps: 0.6s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 0.2s  (active=37)
+[t=  1800s] new= 23  active= 37  rej= 0  assn=37  board=20  drop= 9  | fleet=3971 (serve=852 idle=62 park=3057) | pax=1207on,597pn,677dn | Ω[-1.00,-0.82] str=0 bal=0 ovr=28
+
+================================================================================
+ [BIN 00/48 | 00:00 - 00:30] TUESDAY (GCT_LM_TRANSFER)
+  Req: 2486 | Done:  668 | Svc%:  26.9% | Rej:  0 (0.0%) | Xfer2Hop: 18
+  Wait: Mean 200.3s, P95 812.0s | IVTT Mean 516.7s | Detour 3.03x
+  VKT: Total 9176.0km, Empty 65.0% | VehKm/PaxKm 1.911 | Park 78.7%
+  Engine: 906.0ms/step | Teleports: 317 | Omega=-0.9678
+================================================================================
+
+  [TIMING] micro-steps: 2.0s
+  [TIMING] route refresh: 0.0s
+  [TIMING] immortality: 0.2s
+  [TIMING] assignment: 0.4s  (active=45)
+[t=  1830s] new= 39  active= 45  rej= 0  assn=45  board=46  drop=33  | fleet=3975 (serve=869 idle=125 park=2981) | pax=1215on,593pn,710dn | Ω[-1.00,-0.82] str=0 bal=0 ovr=28
+
+========================================================================
+  [COOLDOWN] Post-horizon delivery phase
+  Passengers still onboard : 1215
+  Passengers still assigned: 593
+  Passengers walking to dst: 12
+  Mid-transfer (Leg 2)     : 112
+========================================================================
+[COOLDOWN t=  1830s] board= 2  drop= 0  | fleet=3975 (serve=871 idle=3104) | pax=1217on,591pn,710dn
+[COOLDOWN t=  1860s] board=28  drop=23  | fleet=3985 (serve=886 idle=3099) | pax=1219on,571pn,723dn
+[COOLDOWN t=  1890s] board=18  drop= 8  | fleet=3987 (serve=891 idle=3096) | pax=1226on,557pn,727dn
+[COOLDOWN t=  1920s] board=41  drop=24  | fleet=3979 (serve=881 idle=3098) | pax=1239on,523pn,745dn
+[COOLDOWN t=  1950s] board=27  drop=17  | fleet=3978 (serve=881 idle=3097) | pax=1246on,499pn,755dn
+[COOLDOWN t=  1980s] board=10  drop= 8  | fleet=3972 (serve=880 idle=3092) | pax=1248on,494pn,759dn
+[COOLDOWN t=  2010s] board=47  drop=19  | fleet=3963 (serve=870 idle=3093) | pax=1273on,450pn,759dn
+[COOLDOWN t=  2040s] board=28  drop=22  | fleet=3956 (serve=857 idle=3099) | pax=1277on,423pn,767dn
+[COOLDOWN t=  2070s] board=15  drop=12  | fleet=3949 (serve=851 idle=3098) | pax=1280on,411pn,774dn
+[COOLDOWN t=  2100s] board=31  drop=31  | fleet=3939 (serve=836 idle=3103) | pax=1273on,382pn,792dn
+[COOLDOWN t=  2130s] board=24  drop=27  | fleet=3929 (serve=818 idle=3111) | pax=1265on,361pn,803dn
+[COOLDOWN t=  2160s] board= 9  drop= 9  | fleet=3925 (serve=814 idle=3111) | pax=1261on,354pn,804dn
+[COOLDOWN t=  2190s] board=32  drop=31  | fleet=3911 (serve=797 idle=3114) | pax=1256on,327pn,823dn
+[COOLDOWN t=  2220s] board=20  drop=13  | fleet=3907 (serve=794 idle=3113) | pax=1257on,310pn,823dn
+[COOLDOWN t=  2250s] board=14  drop= 9  | fleet=3902 (serve=791 idle=3111) | pax=1261on,299pn,825dn
+[COOLDOWN t=  2280s] board=23  drop=37  | fleet=3878 (serve=763 idle=3115) | pax=1241on,282pn,824dn
+[COOLDOWN t=  2310s] board=22  drop=33  | fleet=3870 (serve=745 idle=3125) | pax=1222on,264pn,843dn
+[COOLDOWN t=  2340s] board=11  drop=11  | fleet=3863 (serve=740 idle=3123) | pax=1219on,256pn,845dn
+[COOLDOWN t=  2370s] board=23  drop=33  | fleet=3847 (serve=724 idle=3123) | pax=1207on,238pn,858dn
+[COOLDOWN t=  2400s] board=13  drop=25  | fleet=3829 (serve=703 idle=3126) | pax=1188on,231pn,860dn
+[COOLDOWN t=  2430s] board=10  drop= 9  | fleet=3825 (serve=703 idle=3122) | pax=1186on,227pn,864dn
+[COOLDOWN t=  2460s] board=28  drop=24  | fleet=3814 (serve=693 idle=3121) | pax=1185on,204pn,872dn
+[COOLDOWN t=  2490s] board=20  drop=29  | fleet=3803 (serve=680 idle=3123) | pax=1170on,192pn,885dn
+[COOLDOWN t=  2520s] board=10  drop= 9  | fleet=3802 (serve=684 idle=3118) | pax=1171on,187pn,887dn
+[COOLDOWN t=  2550s] board=19  drop=26  | fleet=3792 (serve=672 idle=3120) | pax=1156on,171pn,895dn
+[COOLDOWN t=  2580s] board=16  drop=26  | fleet=3777 (serve=656 idle=3121) | pax=1139on,159pn,902dn
+[COOLDOWN t=  2610s] board= 8  drop= 7  | fleet=3778 (serve=654 idle=3124) | pax=1136on,153pn,909dn
+[COOLDOWN t=  2640s] board=19  drop=36  | fleet=3755 (serve=633 idle=3122) | pax=1115on,142pn,917dn
+[COOLDOWN t=  2670s] board=10  drop=22  | fleet=3747 (serve=621 idle=3126) | pax=1091on,136pn,918dn
+[COOLDOWN t=  2700s] board= 7  drop=12  | fleet=3743 (serve=614 idle=3129) | pax=1083on,130pn,922dn
+[COOLDOWN t=  2730s] board=16  drop=31  | fleet=3726 (serve=601 idle=3125) | pax=1066on,122pn,939dn
+[COOLDOWN t=  2760s] board=12  drop=17  | fleet=3727 (serve=598 idle=3129) | pax=1056on,113pn,950dn
+[COOLDOWN t=  2790s] board= 9  drop=12  | fleet=3718 (serve=592 idle=3126) | pax=1053on,109pn,948dn
+[COOLDOWN t=  2820s] board=10  drop=30  | fleet=3701 (serve=576 idle=3125) | pax=1030on,107pn,954dn
+[COOLDOWN t=  2850s] board=17  drop=27  | fleet=3691 (serve=568 idle=3123) | pax=1017on,96pn,959dn
+[COOLDOWN t=  2880s] board= 3  drop= 9  | fleet=3690 (serve=568 idle=3122) | pax=1010on,96pn,963dn
+[COOLDOWN t=  2910s] board= 8  drop=27  | fleet=3681 (serve=556 idle=3125) | pax=985on,91pn,976dn
+[COOLDOWN t=  2940s] board=11  drop=21  | fleet=3671 (serve=540 idle=3131) | pax=967on,82pn,984dn
+[COOLDOWN t=  2970s] board= 2  drop= 8  | fleet=3664 (serve=534 idle=3130) | pax=954on,83pn,983dn
+[COOLDOWN t=  3000s] board= 7  drop=31  | fleet=3649 (serve=517 idle=3132) | pax=925on,80pn,985dn
+[COOLDOWN t=  3030s] board=10  drop=16  | fleet=3641 (serve=510 idle=3131) | pax=917on,74pn,978dn
+[COOLDOWN t=  3060s] board= 6  drop= 6  | fleet=3638 (serve=509 idle=3129) | pax=916on,70pn,979dn
+[COOLDOWN t=  3090s] board= 8  drop=34  | fleet=3621 (serve=493 idle=3128) | pax=889on,69pn,994dn
+[COOLDOWN t=  3120s] board= 9  drop=21  | fleet=3618 (serve=487 idle=3131) | pax=873on,64pn,1009dn
+[COOLDOWN t=  3150s] board= 4  drop=12  | fleet=3616 (serve=481 idle=3135) | pax=863on,61pn,1008dn
+[COOLDOWN t=  3180s] board=10  drop=26  | fleet=3596 (serve=462 idle=3134) | pax=839on,56pn,1008dn
+[COOLDOWN t=  3210s] board= 2  drop=20  | fleet=3590 (serve=454 idle=3136) | pax=816on,57pn,1016dn
+[COOLDOWN t=  3240s] board= 3  drop= 7  | fleet=3587 (serve=453 idle=3134) | pax=811on,57pn,1016dn
+[COOLDOWN t=  3270s] board= 6  drop=35  | fleet=3569 (serve=433 idle=3136) | pax=780on,58pn,1032dn
+[COOLDOWN t=  3300s] board= 5  drop=18  | fleet=3563 (serve=430 idle=3133) | pax=760on,59pn,1039dn
+[COOLDOWN t=  3330s] board= 4  drop= 7  | fleet=3565 (serve=434 idle=3131) | pax=756on,58pn,1045dn
+[COOLDOWN t=  3360s] board= 7  drop=28  | fleet=3549 (serve=419 idle=3130) | pax=732on,58pn,1054dn
+[COOLDOWN t=  3390s] board=11  drop=16  | fleet=3548 (serve=414 idle=3134) | pax=724on,51pn,1062dn
+[COOLDOWN t=  3420s] board= 7  drop= 8  | fleet=3547 (serve=414 idle=3133) | pax=721on,46pn,1063dn
+[COOLDOWN t=  3450s] board= 6  drop=32  | fleet=3535 (serve=398 idle=3137) | pax=689on,43pn,1076dn
+[COOLDOWN t=  3480s] board= 4  drop=14  | fleet=3532 (serve=392 idle=3140) | pax=677on,40pn,1080dn
+[COOLDOWN t=  3510s] board= 3  drop= 8  | fleet=3528 (serve=388 idle=3140) | pax=671on,41pn,1087dn
+[COOLDOWN t=  3540s] board= 8  drop=24  | fleet=3523 (serve=378 idle=3145) | pax=653on,34pn,1094dn
+[COOLDOWN t=  3570s] board= 8  drop=16  | fleet=3514 (serve=368 idle=3146) | pax=643on,26pn,1091dn
+[COOLDOWN t=  3600s] board= 0  drop= 8  | fleet=3507 (serve=362 idle=3145) | pax=633on,28pn,1091dn
+[COOLDOWN t=  3630s] board= 3  drop=23  | fleet=3494 (serve=347 idle=3147) | pax=612on,29pn,1092dn
+[COOLDOWN t=  3660s] board= 5  drop=11  | fleet=3486 (serve=338 idle=3148) | pax=602on,29pn,1094dn
+[COOLDOWN t=  3690s] board= 2  drop= 5  | fleet=3486 (serve=337 idle=3149) | pax=597on,29pn,1092dn
+[COOLDOWN t=  3720s] board= 2  drop=21  | fleet=3478 (serve=328 idle=3150) | pax=572on,30pn,1102dn
+[COOLDOWN t=  3750s] board= 2  drop=20  | fleet=3476 (serve=323 idle=3153) | pax=553on,28pn,1109dn
+[COOLDOWN t=  3780s] board= 3  drop= 5  | fleet=3473 (serve=320 idle=3153) | pax=549on,26pn,1112dn
+[COOLDOWN t=  3810s] board= 4  drop=19  | fleet=3462 (serve=312 idle=3150) | pax=531on,26pn,1107dn
+[COOLDOWN t=  3840s] board= 8  drop=18  | fleet=3457 (serve=302 idle=3155) | pax=519on,21pn,1108dn
+[COOLDOWN t=  3870s] board= 1  drop= 7  | fleet=3452 (serve=299 idle=3153) | pax=511on,23pn,1104dn
+[COOLDOWN t=  3900s] board= 6  drop=18  | fleet=3450 (serve=294 idle=3156) | pax=497on,17pn,1106dn
+[COOLDOWN t=  3930s] board= 4  drop= 9  | fleet=3446 (serve=289 idle=3157) | pax=487on,14pn,1107dn
+[COOLDOWN t=  3960s] board= 1  drop= 4  | fleet=3441 (serve=286 idle=3155) | pax=483on,17pn,1108dn
+[COOLDOWN t=  3990s] board= 2  drop=20  | fleet=3435 (serve=279 idle=3156) | pax=464on,18pn,1111dn
+[COOLDOWN t=  4020s] board= 4  drop=14  | fleet=3429 (serve=274 idle=3155) | pax=454on,17pn,1117dn
+[COOLDOWN t=  4050s] board= 1  drop= 8  | fleet=3428 (serve=273 idle=3155) | pax=446on,18pn,1118dn
+[COOLDOWN t=  4080s] board= 4  drop=15  | fleet=3427 (serve=264 idle=3163) | pax=431on,15pn,1127dn
+[COOLDOWN t=  4110s] board= 4  drop=19  | fleet=3418 (serve=251 idle=3167) | pax=415on,12pn,1119dn
+[COOLDOWN t=  4140s] board= 1  drop= 9  | fleet=3411 (serve=245 idle=3166) | pax=406on,13pn,1108dn
+[COOLDOWN t=  4170s] board= 3  drop=20  | fleet=3402 (serve=233 idle=3169) | pax=387on,11pn,1100dn
+[COOLDOWN t=  4200s] board= 3  drop=15  | fleet=3394 (serve=223 idle=3171) | pax=374on,10pn,1099dn
+[COOLDOWN t=  4230s] board= 2  drop= 2  | fleet=3393 (serve=224 idle=3169) | pax=374on,10pn,1099dn
+[COOLDOWN t=  4260s] board= 2  drop=11  | fleet=3387 (serve=219 idle=3168) | pax=363on,11pn,1092dn
+[COOLDOWN t=  4290s] board= 0  drop=18  | fleet=3382 (serve=209 idle=3173) | pax=345on,12pn,1092dn
+[COOLDOWN t=  4320s] board= 2  drop= 9  | fleet=3376 (serve=203 idle=3173) | pax=338on,11pn,1078dn
+[COOLDOWN t=  4350s] board= 1  drop=17  | fleet=3367 (serve=194 idle=3173) | pax=321on,13pn,1082dn
+[COOLDOWN t=  4380s] board= 3  drop=10  | fleet=3367 (serve=191 idle=3176) | pax=311on,10pn,1086dn
+[COOLDOWN t=  4410s] board= 1  drop= 3  | fleet=3366 (serve=189 idle=3177) | pax=309on,9pn,1083dn
+[COOLDOWN t=  4440s] board= 0  drop=16  | fleet=3360 (serve=180 idle=3180) | pax=291on,10pn,1087dn
+[COOLDOWN t=  4470s] board= 3  drop=14  | fleet=3351 (serve=171 idle=3180) | pax=279on,8pn,1079dn
+[COOLDOWN t=  4500s] board= 0  drop= 5  | fleet=3348 (serve=169 idle=3179) | pax=271on,11pn,1083dn
+[COOLDOWN t=  4530s] board= 2  drop= 3  | fleet=3346 (serve=169 idle=3177) | pax=268on,11pn,1080dn
+[COOLDOWN t=  4560s] board= 5  drop=11  | fleet=3345 (serve=166 idle=3179) | pax=262on,7pn,1087dn
+[COOLDOWN t=  4590s] board= 1  drop= 6  | fleet=3344 (serve=164 idle=3180) | pax=257on,6pn,1090dn
+[COOLDOWN t=  4620s] board= 2  drop=11  | fleet=3340 (serve=160 idle=3180) | pax=246on,5pn,1095dn
+[COOLDOWN t=  4650s] board= 3  drop= 5  | fleet=3338 (serve=159 idle=3179) | pax=242on,3pn,1095dn
+[COOLDOWN t=  4680s] board= 0  drop= 2  | fleet=3337 (serve=158 idle=3179) | pax=240on,4pn,1095dn
+[COOLDOWN t=  4710s] board= 0  drop=13  | fleet=3328 (serve=148 idle=3180) | pax=224on,6pn,1077dn
+[COOLDOWN t=  4740s] board= 2  drop= 4  | fleet=3326 (serve=146 idle=3180) | pax=221on,5pn,1074dn
+[COOLDOWN t=  4770s] board= 1  drop= 2  | fleet=3325 (serve=145 idle=3180) | pax=219on,5pn,1070dn
+[COOLDOWN t=  4800s] board= 2  drop= 9  | fleet=3322 (serve=142 idle=3180) | pax=212on,4pn,1068dn
+[COOLDOWN t=  4830s] board= 1  drop= 2  | fleet=3322 (serve=141 idle=3181) | pax=209on,5pn,1070dn
+[COOLDOWN t=  4860s] board= 1  drop= 1  | fleet=3320 (serve=141 idle=3179) | pax=209on,6pn,1067dn
+[COOLDOWN t=  4890s] board= 2  drop= 5  | fleet=3320 (serve=141 idle=3179) | pax=206on,4pn,1068dn
+[COOLDOWN t=  4920s] board= 1  drop= 5  | fleet=3316 (serve=137 idle=3179) | pax=200on,5pn,1069dn
+[COOLDOWN t=  4950s] board= 0  drop= 4  | fleet=3317 (serve=137 idle=3180) | pax=196on,5pn,1066dn
+[COOLDOWN t=  4980s] board= 1  drop= 9  | fleet=3306 (serve=127 idle=3179) | pax=184on,6pn,1053dn
+[COOLDOWN t=  5010s] board= 0  drop= 5  | fleet=3307 (serve=125 idle=3182) | pax=176on,6pn,1057dn
+[COOLDOWN t=  5040s] board= 0  drop= 2  | fleet=3305 (serve=123 idle=3182) | pax=174on,6pn,1055dn
+[COOLDOWN t=  5070s] board= 1  drop=11  | fleet=3297 (serve=115 idle=3182) | pax=164on,6pn,1049dn
+[COOLDOWN t=  5100s] board= 1  drop= 7  | fleet=3295 (serve=113 idle=3182) | pax=158on,5pn,1050dn
+[COOLDOWN t=  5130s] board= 0  drop= 1  | fleet=3292 (serve=111 idle=3181) | pax=156on,6pn,1048dn
+[COOLDOWN t=  5160s] board= 1  drop= 6  | fleet=3287 (serve=106 idle=3181) | pax=148on,6pn,1041dn
+[COOLDOWN t=  5190s] board= 3  drop= 3  | fleet=3285 (serve=105 idle=3180) | pax=147on,5pn,1044dn
+[COOLDOWN t=  5220s] board= 0  drop= 1  | fleet=3281 (serve=106 idle=3175) | pax=146on,10pn,1044dn
+[COOLDOWN t=  5250s] board= 2  drop= 9  | fleet=3279 (serve=105 idle=3174) | pax=139on,9pn,1037dn
+[COOLDOWN t=  5280s] board= 3  drop= 4  | fleet=3276 (serve=102 idle=3174) | pax=137on,8pn,1034dn
+[COOLDOWN t=  5310s] board= 2  drop= 1  | fleet=3277 (serve=103 idle=3174) | pax=138on,7pn,1035dn
+[COOLDOWN t=  5340s] board= 2  drop= 1  | fleet=3276 (serve=102 idle=3174) | pax=137on,6pn,1033dn
+[COOLDOWN t=  5370s] board= 0  drop= 4  | fleet=3277 (serve=102 idle=3175) | pax=133on,6pn,1037dn
+[COOLDOWN t=  5400s] board= 0  drop= 2  | fleet=3275 (serve=100 idle=3175) | pax=131on,6pn,1031dn
+[COOLDOWN t=  5430s] board= 1  drop= 3  | fleet=3272 (serve=98 idle=3174) | pax=129on,6pn,1028dn
+[COOLDOWN t=  5460s] board= 1  drop= 2  | fleet=3272 (serve=98 idle=3174) | pax=128on,5pn,1024dn
+[COOLDOWN t=  5490s] board= 2  drop= 5  | fleet=3270 (serve=95 idle=3175) | pax=125on,3pn,1022dn
+[COOLDOWN t=  5520s] board= 2  drop= 8  | fleet=3264 (serve=88 idle=3176) | pax=118on,1pn,1013dn
+[COOLDOWN t=  5550s] board= 0  drop= 5  | fleet=3262 (serve=84 idle=3178) | pax=112on,1pn,1009dn
+[COOLDOWN t=  5580s] board= 0  drop= 3  | fleet=3260 (serve=82 idle=3178) | pax=109on,2pn,1010dn
+[COOLDOWN t=  5610s] board= 1  drop= 5  | fleet=3256 (serve=78 idle=3178) | pax=105on,2pn,1003dn
+[COOLDOWN t=  5640s] board= 1  drop= 2  | fleet=3255 (serve=78 idle=3177) | pax=104on,2pn,1002dn
+[COOLDOWN t=  5670s] board= 0  drop= 3  | fleet=3255 (serve=77 idle=3178) | pax=101on,2pn,1000dn
+[COOLDOWN t=  5700s] board= 0  drop= 5  | fleet=3253 (serve=74 idle=3179) | pax=96on,2pn,1000dn
+[COOLDOWN t=  5730s] board= 1  drop= 4  | fleet=3250 (serve=69 idle=3181) | pax=92on,1pn,995dn
+[COOLDOWN t=  5760s] board= 0  drop= 3  | fleet=3247 (serve=66 idle=3181) | pax=88on,1pn,989dn
+[COOLDOWN t=  5790s] board= 1  drop= 8  | fleet=3241 (serve=59 idle=3182) | pax=80on,1pn,984dn
+[COOLDOWN t=  5820s] board= 0  drop= 3  | fleet=3240 (serve=57 idle=3183) | pax=77on,1pn,984dn
+[COOLDOWN t=  5850s] board= 0  drop= 1  | fleet=3240 (serve=57 idle=3183) | pax=75on,1pn,985dn
+[COOLDOWN t=  5880s] board= 0  drop= 5  | fleet=3236 (serve=51 idle=3185) | pax=69on,1pn,981dn
+[COOLDOWN t=  5910s] board= 1  drop= 1  | fleet=3234 (serve=50 idle=3184) | pax=69on,1pn,981dn
+[COOLDOWN t=  5940s] board= 0  drop= 4  | fleet=3233 (serve=48 idle=3185) | pax=65on,1pn,976dn
+[COOLDOWN t=  5970s] board= 0  drop= 8  | fleet=3226 (serve=41 idle=3185) | pax=56on,3pn,967dn
+[COOLDOWN t=  6000s] board= 0  drop= 3  | fleet=3227 (serve=42 idle=3185) | pax=53on,3pn,970dn
+[COOLDOWN t=  6030s] board= 0  drop= 0  | fleet=3226 (serve=42 idle=3184) | pax=53on,4pn,970dn
+[COOLDOWN t=  6060s] board= 0  drop= 3  | fleet=3224 (serve=40 idle=3184) | pax=50on,4pn,959dn
+[COOLDOWN t=  6090s] board= 0  drop= 2  | fleet=3223 (serve=39 idle=3184) | pax=48on,4pn,956dn
+[COOLDOWN t=  6120s] board= 1  drop= 0  | fleet=3222 (serve=39 idle=3183) | pax=49on,4pn,956dn
+[COOLDOWN t=  6150s] board= 1  drop= 0  | fleet=3223 (serve=39 idle=3184) | pax=49on,3pn,956dn
+[COOLDOWN t=  6180s] board= 0  drop= 1  | fleet=3223 (serve=39 idle=3184) | pax=47on,3pn,957dn
+[COOLDOWN t=  6210s] board= 0  drop= 0  | fleet=3222 (serve=39 idle=3183) | pax=47on,4pn,957dn
+[COOLDOWN t=  6240s] board= 2  drop= 3  | fleet=3222 (serve=37 idle=3185) | pax=45on,2pn,955dn
+[COOLDOWN t=  6270s] board= 0  drop= 0  | fleet=3222 (serve=37 idle=3185) | pax=45on,2pn,955dn
+[COOLDOWN t=  6300s] board= 0  drop= 0  | fleet=3222 (serve=37 idle=3185) | pax=45on,2pn,955dn
+[COOLDOWN t=  6330s] board= 0  drop= 0  | fleet=3222 (serve=37 idle=3185) | pax=44on,2pn,955dn
+[COOLDOWN t=  6360s] board= 1  drop= 1  | fleet=3222 (serve=37 idle=3185) | pax=44on,1pn,956dn
+[COOLDOWN t=  6390s] board= 1  drop= 0  | fleet=3222 (serve=36 idle=3186) | pax=44on,0pn,956dn
+[COOLDOWN t=  6420s] board= 0  drop= 2  | fleet=3221 (serve=34 idle=3187) | pax=41on,0pn,953dn
+[COOLDOWN t=  6450s] board= 0  drop= 2  | fleet=3220 (serve=33 idle=3187) | pax=39on,0pn,951dn
+[COOLDOWN t=  6480s] board= 0  drop= 2  | fleet=3219 (serve=31 idle=3188) | pax=36on,0pn,952dn
+[COOLDOWN t=  6510s] board= 0  drop= 3  | fleet=3218 (serve=30 idle=3188) | pax=33on,0pn,952dn
+[COOLDOWN t=  6540s] board= 0  drop= 1  | fleet=3217 (serve=29 idle=3188) | pax=31on,0pn,952dn
+[COOLDOWN t=  6570s] board= 0  drop= 0  | fleet=3217 (serve=29 idle=3188) | pax=31on,0pn,952dn
+[COOLDOWN t=  6600s] board= 0  drop= 4  | fleet=3213 (serve=25 idle=3188) | pax=26on,1pn,944dn
+[COOLDOWN t=  6630s] board= 1  drop= 2  | fleet=3213 (serve=24 idle=3189) | pax=25on,0pn,944dn
+[COOLDOWN t=  6660s] board= 0  drop= 0  | fleet=3213 (serve=23 idle=3190) | pax=24on,0pn,944dn
+[COOLDOWN t=  6690s] board= 0  drop= 1  | fleet=3211 (serve=22 idle=3189) | pax=23on,1pn,944dn
+[COOLDOWN t=  6720s] board= 0  drop= 1  | fleet=3210 (serve=20 idle=3190) | pax=20on,1pn,936dn
+[COOLDOWN t=  6750s] board= 0  drop= 1  | fleet=3210 (serve=19 idle=3191) | pax=19on,1pn,937dn
+[COOLDOWN t=  6780s] board= 0  drop= 1  | fleet=3209 (serve=17 idle=3192) | pax=17on,1pn,937dn
+[COOLDOWN t=  6810s] board= 0  drop= 1  | fleet=3209 (serve=16 idle=3193) | pax=16on,1pn,938dn
+[COOLDOWN t=  6840s] board= 0  drop= 0  | fleet=3208 (serve=16 idle=3192) | pax=16on,2pn,938dn
+[COOLDOWN t=  6870s] board= 0  drop= 3  | fleet=3207 (serve=14 idle=3193) | pax=13on,2pn,933dn
+[COOLDOWN t=  6900s] board= 2  drop= 0  | fleet=3207 (serve=13 idle=3194) | pax=14on,0pn,933dn
+[COOLDOWN t=  6930s] board= 0  drop= 0  | fleet=3207 (serve=13 idle=3194) | pax=14on,0pn,933dn
+[COOLDOWN t=  6960s] board= 0  drop= 1  | fleet=3205 (serve=12 idle=3193) | pax=13on,1pn,932dn
+[COOLDOWN t=  6990s] board= 0  drop= 0  | fleet=3206 (serve=12 idle=3194) | pax=11on,1pn,932dn
+[COOLDOWN t=  7020s] board= 1  drop= 0  | fleet=3206 (serve=12 idle=3194) | pax=12on,0pn,932dn
+[COOLDOWN t=  7050s] board= 0  drop= 0  | fleet=3206 (serve=12 idle=3194) | pax=12on,0pn,932dn
+[COOLDOWN t=  7080s] board= 0  drop= 0  | fleet=3206 (serve=12 idle=3194) | pax=12on,0pn,932dn
+[COOLDOWN t=  7110s] board= 0  drop= 0  | fleet=3205 (serve=11 idle=3194) | pax=11on,1pn,932dn
+[COOLDOWN t=  7140s] board= 0  drop= 0  | fleet=3206 (serve=12 idle=3194) | pax=11on,1pn,932dn
+[COOLDOWN t=  7170s] board= 1  drop= 2  | fleet=3206 (serve=8 idle=3198) | pax=8on,0pn,934dn
+[COOLDOWN t=  7200s] board= 0  drop= 0  | fleet=3206 (serve=8 idle=3198) | pax=8on,0pn,934dn
+
+  [COOLDOWN] Safety cap reached (5400s extra). Ending simulation with 8 onboard, 0 assigned, 0 walking, and 0 mid-transfer passengers unfinished.
+
+================================================================================
+ [BIN 01/48 | 00:30 - 01:00] TUESDAY (GCT_LM_TRANSFER)
+  Req:   62 | Done:   42 | Svc%:  67.7% | Rej:  0 (0.0%) | Xfer2Hop: 494
+  Wait: Mean 401.5s, P95 1413.6s | IVTT Mean 739.4s | Detour 3.15x
+  VKT: Total  286.1km, Empty 40.5% | VehKm/PaxKm 1.044 | Park 76.0%
+  Engine: 482.3ms/step | Teleports: 7 | Omega=-0.9625
+================================================================================
+
+
+========================================================================
+Simulation complete.
+  Requests Completed    : 2523 / 2548 (99.02%)
+  Passengers Assigned   : 2544 | Rejected: 13 | Evacuated: 13 | Pending: 4
+  Total VKT / Empty VKT : 16691.99 km / 6480.69 km
+  Transfer 2-Hop Summary: {'transfer_planned': 520, 'transfer_leg1_done': 519, 'transfer_completed_2hop': 512, 'transfer_leg2_stranded': 0, 'transfer_completion_rate_pct': 100.0, 'mean_transfer_walk_m': 177.04, 'mean_transfer_wait_s': 254.02}
+  Route Cache Stats     : {'size': 396, 'max_size': 50000, 'hits': 4798326, 'misses': 241054, 'evictions': 0}
+  Trace XML written to  : C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\simulation_trace_gct_lm_transfer_20261212_160319.xml
+  Summary written to    : C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\simulation_summary_gct_lm_transfer_20261212_160319.md
+  Per-bin CSV written to: C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\metrics_per_bin_gct_lm_transfer.csv
+========================================================================
+
+[POST-PROCESS] Generating 6-panel diurnal curves & macro periods summary...
+Generated chart -> C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\diurnal_curves_gct_lm_transfer.png
+Generated summary -> C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\macro_periods_summary_gct_lm_transfer.md
+========================================================================
+Simulation complete!
+Detailed logs saved to    : C:\Users\Viswa Vignan\Documents\RideSharing\paper\experiments\stage4_sensitivity\ram_dry_run\tuesday_2016-02-09\dryrun_gct_lm_f4000_h1800_s42\simulation_logs_gct_lm_transfer_20261212_160319.txt
+Total script execution time: 300.41 seconds
+========================================================================
+
+# FINISHED: 2026-12-12T10:38:21Z | rc=0 | peak_rss_mb=1093.0

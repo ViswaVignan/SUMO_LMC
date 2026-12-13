@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13T17:46:55Z",
+  "archive": "trace_archive.tar.xz",
+  "archive_sha256": "78a1d73170d709bc4b92c2ffd529f6d86bda937c519d492c32e56e40d3c53131",
+  "archive_bytes": 9529396,
+  "github_push_safe": true,
+  "raw_bytes": 482197928,
+  "compression_ratio": 50.6,
+  "preset": 6,
+  "verified": true,
+  "files": {
+    "simulation_logs_toposcan_matched_20261212_175420.txt": "0a4f1327eaf71a5abf95ce7975e38d38c21616513895991aaa9b93d805ebf3f5",
+    "simulation_trace_toposcan_matched_20261212_175420.xml": "4b0dab6b2df2497ac785ae0ee4ff384f4f6cc355658d08730d984fd25162ddc5"
+  }
+}

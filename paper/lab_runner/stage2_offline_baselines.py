@@ -46,7 +46,7 @@ def build_stage2_jobs(
             "job_id": "toposcan_extract",
             "cmd": [
                 sys.executable,
-                str(REPO_ROOT / "src" / "sumo_lmc" / "train_soft_routes.py"),
+                "-m", "sumo_lmc.train_soft_routes",
                 "--net-xml", str(REPO_ROOT / "configs" / "manhattan_clean.net.xml"),
                 "--vocab-json", str(REPO_ROOT / "data" / "gct_lm_cache" / "vocab.json"),
                 "--trips-json", str(REPO_ROOT / "data" / "gct_lm_cache" / "trips_month_tokenized.json"),
@@ -69,7 +69,7 @@ def build_stage2_jobs(
             "job_id": "markov_and_spatial_bpe",
             "cmd": [
                 sys.executable,
-                str(REPO_ROOT / "src" / "sumo_lmc" / "gct_lm" / "baselines.py"),
+                "-m", "sumo_lmc.gct_lm.baselines",
                 "--method", "all",
                 "--net-xml", str(REPO_ROOT / "configs" / "manhattan_clean.net.xml"),
                 "--lscc-edges", str(REPO_ROOT / "configs" / "lscc_edges.json"),
@@ -96,7 +96,7 @@ def build_stage2_jobs(
             "job_id": "offline_5method_benchmark",
             "cmd": [
                 sys.executable,
-                str(REPO_ROOT / "src" / "sumo_lmc" / "gct_lm" / "benchmark_comparison.py"),
+                "-m", "sumo_lmc.gct_lm.benchmark_comparison",
                 "--net-xml", str(REPO_ROOT / "configs" / "manhattan_clean.net.xml"),
                 "--trips-json", str(REPO_ROOT / "data" / "gct_lm_cache" / "trips_month_tokenized.json"),
                 "--routes-dir", str(routes_dir),

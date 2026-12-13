@@ -1,0 +1,111 @@
+{
+  "checked_at": "2026-12-11T16:57:29Z",
+  "repo_root": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing",
+  "overall_ok": true,
+  "critical_failures": [],
+  "memory_snapshot_gb": {
+    "total_gb": 31.113,
+    "used_gb": 13.999,
+    "available_gb": 17.114,
+    "percent": 45.0,
+    "psutil_available": 1.0
+  },
+  "checks": [
+    {
+      "name": "python_version",
+      "status": "PASS",
+      "critical": true,
+      "detail": "3.11.9 (Windows AMD64)"
+    },
+    {
+      "name": "cpu_budget_awareness",
+      "status": "PASS",
+      "critical": false,
+      "detail": "Host logical CPUs=24; Lab runner enforces <= 5 cores."
+    },
+    {
+      "name": "psutil_installed",
+      "status": "PASS",
+      "critical": true,
+      "detail": "psutil==7.2.2"
+    },
+    {
+      "name": "host_ram_headroom",
+      "status": "PASS",
+      "critical": false,
+      "detail": "RAM gate OK: runner_rss=0.00 GB <= 9.50 GB, host_avail=17.11 GB (host_used=14.00/31.1 GB, runner_ceiling=12.0 GB)"
+    },
+    {
+      "name": "disk_free_space",
+      "status": "PASS",
+      "critical": false,
+      "detail": "409.1 GB free at C:\\Users\\Viswa Vignan\\Documents\\RideSharing"
+    },
+    {
+      "name": "pkg_numpy",
+      "status": "PASS",
+      "critical": true,
+      "detail": "numpy==2.4.6"
+    },
+    {
+      "name": "pkg_scipy",
+      "status": "PASS",
+      "critical": false,
+      "detail": "scipy==1.17.1"
+    },
+    {
+      "name": "pkg_matplotlib",
+      "status": "PASS",
+      "critical": false,
+      "detail": "matplotlib==3.11.2"
+    },
+    {
+      "name": "torch_cuda_gpu",
+      "status": "PASS",
+      "critical": true,
+      "detail": "torch==2.12.0.dev20260408+cu128, CUDA OK: NVIDIA GeForce RTX 5060 Ti (15.9 GB VRAM)"
+    },
+    {
+      "name": "sumo_libsumo",
+      "status": "PASS",
+      "critical": true,
+      "detail": "sumolib=OK, libsumo=OK, SUMO_HOME='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\sumo', sumo_bin='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\sumo.EXE'"
+    },
+    {
+      "name": "config_manhattan_clean.net.xml",
+      "status": "PASS",
+      "critical": true,
+      "detail": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\manhattan_clean.net.xml (34.67 MB)"
+    },
+    {
+      "name": "config_lscc_edges.json",
+      "status": "PASS",
+      "critical": true,
+      "detail": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\lscc_edges.json (0.14 MB)"
+    },
+    {
+      "name": "config_manhattan_boundary.json",
+      "status": "PASS",
+      "critical": true,
+      "detail": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\manhattan_boundary.json (0.00 MB)"
+    },
+    {
+      "name": "dataset_yellow_tripdata_2016-01.csv",
+      "status": "PASS",
+      "critical": true,
+      "detail": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\data\\yellow_tripdata_2016-01.csv (1.59 GB)"
+    },
+    {
+      "name": "dataset_yellow_tripdata_2016-02.csv",
+      "status": "PASS",
+      "critical": true,
+      "detail": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\data\\yellow_tripdata_2016-02.csv (1.66 GB)"
+    },
+    {
+      "name": "unit_test_suite",
+      "status": "PASS",
+      "critical": true,
+      "detail": "rc=0 | OK"
+    }
+  ]
+}

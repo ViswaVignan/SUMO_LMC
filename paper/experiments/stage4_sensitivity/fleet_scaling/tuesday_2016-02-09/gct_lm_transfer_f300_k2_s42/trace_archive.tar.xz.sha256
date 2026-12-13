@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-13T17:42:39Z",
+  "archive": "trace_archive.tar.xz",
+  "archive_sha256": "ae45725b070703a143b882325550ce4152f23b4bdcc3d6010c4eb4ef91d48a5e",
+  "archive_bytes": 8034728,
+  "github_push_safe": true,
+  "raw_bytes": 365512918,
+  "compression_ratio": 45.49,
+  "preset": 6,
+  "verified": true,
+  "files": {
+    "simulation_logs_gct_lm_transfer_20261212_160859.txt": "6f53c7d1bf1c78785f988a07420fee2629c1e7f502b32a74a965d04b5274439a",
+    "simulation_trace_gct_lm_transfer_20261212_160859.xml": "aec23c88e2f1d76580e18cd00485d875c8f4bb3cdff2bb5e7866547ee40b02b3"
+  }
+}

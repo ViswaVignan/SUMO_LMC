@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-12T10:38:21Z",
+  "scale_pct": 100,
+  "scale_fleet": 4000,
+  "dry_run_horizon_s": 1800,
+  "peak_rss_mb": 1092.95,
+  "peak_rss_gb": 1.067,
+  "ram_hard_ceiling_gb": 12.0,
+  "headroom_under_12gb_gb": 10.933,
+  "safe_for_full_24hr_run": true,
+  "status": "ok_within_12gb_budget"
+}

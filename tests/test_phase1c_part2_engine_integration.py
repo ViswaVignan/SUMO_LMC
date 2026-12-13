@@ -323,7 +323,15 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 self.assertEqual(v_dwell.park_resume_time, 315.0)
                 mock_traci.vehicle.remove.assert_called_once_with("v_dwell")
 
-                # Too early at t=310s -> still parked
+                # Too early at t=310s -> still parked; stale-release must NOT drop a curb-dwelling rider
+                p_dwell.t_assigned = 0.0
+                self.assertEqual(
+                    eng.release_stale_assignments({"v_dwell": v_dwell}, {pid_d: p_dwell}, sim_time=2000.0),
+                    0,
+                )
+                self.assertTrue(p_dwell.assigned)
+                self.assertEqual(p_dwell.dropoff_edge, "e_end")
+
                 resumed_early = eng.update_virtually_parked_vehicles(
                     {"v_dwell": v_dwell}, {pid_d: p_dwell}, sim_time=310.0
                 )
