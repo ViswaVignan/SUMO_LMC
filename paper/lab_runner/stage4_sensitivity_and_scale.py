@@ -425,13 +425,13 @@ def main() -> int:
         all_results.extend(ten_res)
 
     if plans["scale_jobs"]:
-        # Large-scale runs strictly single-worker!
+        # Concurrent large-scale execution bounded by RAM gate & CPU affinity
         scale_res = run_job_queue(
             jobs=plans["scale_jobs"],
             stage_name="stage4_large_scale",
             status_store=store,
-            max_workers=1,
-            hard_worker_cap=1,
+            max_workers=min(max(1, int(args.max_workers)), MAX_CONCURRENT_SUMO_WORKERS),
+            hard_worker_cap=MAX_CONCURRENT_SUMO_WORKERS,
             ram_ceiling_gb=RAM_HARD_CEILING_GB - 0.5,
             per_worker_threads=1,
             dry_run=args.dry_run,

@@ -5,7 +5,7 @@
     "ram_launch_ceiling_gb": 9.5,
     "ram_hard_ceiling_gb": 12.0
   },
-  "updated_at": "2026-12-13T17:48:40Z",
+  "updated_at": "2026-12-17T06:06:42Z",
   "stages": {
     "stage0_preflight": {
       "status": "done",
@@ -2687,12 +2687,107 @@
     },
     "stage5_compress_artifacts": {
       "status": "done",
-      "updated_at": "2026-12-13T17:48:40Z",
+      "updated_at": "2026-12-17T06:06:42Z",
       "jobs": {},
-      "archives_count": 51,
-      "total_raw_bytes": 19016154363,
-      "total_archive_bytes": 404400208,
-      "report_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\stage5_compression_report.json"
+      "archives_count": 4,
+      "total_raw_bytes": 17677761774,
+      "total_archive_bytes": 303570816,
+      "report_path": "paper\\tables\\stage5_large_scale_compression_report.json"
+    },
+    "stage4_large_scale": {
+      "status": "done",
+      "updated_at": "2026-12-17T02:58:23Z",
+      "jobs": {
+        "gct_lm_transfer_f4000_s42": {
+          "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42\\runner_gct_lm_transfer_f4000_s42.log",
+          "cmd": [
+            "C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\tools\\run_ridesharing_24hr_engine.py",
+            "--state-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\simulation_state_tuesday_2016-02-09_100pct.jsonl",
+            "--soft-routes-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_weekday_cov100.json",
+            "--overlay-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_weekday_cov100_overlay.json",
+            "--demand-index-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_weekday_cov100_demand_index.json",
+            "--net-xml",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\manhattan_clean.net.xml",
+            "--lscc-edges",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\lscc_edges.json",
+            "--results-dir",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42",
+            "--prefix",
+            "gct_lm_transfer",
+            "--day",
+            "Tuesday",
+            "--fleet-size",
+            "4000",
+            "--dispatch-mode",
+            "boltzmann",
+            "--dwell-time-s",
+            "0.0",
+            "--seed",
+            "42",
+            "--max-subset-size",
+            "2"
+          ],
+          "status": "done",
+          "updated_at": "2026-12-17T02:58:23Z",
+          "returncode": 0,
+          "duration_s": 46559.97,
+          "peak_rss_mb": 2029.56,
+          "required_outputs": [
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42\\simulation_summary_gct_lm_transfer.json",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42\\metrics_per_bin_gct_lm_transfer.csv"
+          ]
+        },
+        "toposcan_matched_f4000_s42": {
+          "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42\\runner_toposcan_matched_f4000_s42.log",
+          "cmd": [
+            "C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\tools\\run_ridesharing_24hr_engine.py",
+            "--state-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\simulation_state_tuesday_2016-02-09_100pct.jsonl",
+            "--soft-routes-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_toposcan_matched_weekday.json",
+            "--overlay-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_toposcan_matched_weekday_overlay.json",
+            "--demand-index-file",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_toposcan_matched_weekday_demand_index.json",
+            "--net-xml",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\manhattan_clean.net.xml",
+            "--lscc-edges",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\lscc_edges.json",
+            "--results-dir",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42",
+            "--prefix",
+            "toposcan_matched",
+            "--day",
+            "Tuesday",
+            "--fleet-size",
+            "4000",
+            "--dispatch-mode",
+            "boltzmann",
+            "--dwell-time-s",
+            "0.0",
+            "--seed",
+            "42",
+            "--max-subset-size",
+            "2"
+          ],
+          "status": "done",
+          "updated_at": "2026-12-16T04:09:01Z",
+          "returncode": 0,
+          "duration_s": 47502.19,
+          "peak_rss_mb": 1942.21,
+          "required_outputs": [
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42\\simulation_summary_toposcan_matched.json",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42\\metrics_per_bin_toposcan_matched.csv"
+          ]
+        }
+      },
+      "effective_workers": 2
     }
   }
 }

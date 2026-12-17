@@ -1,0 +1,84 @@
+{
+  "completed_at": "2026-12-17T06:06:42Z",
+  "dry_run": false,
+  "delete_originals": true,
+  "archives_count": 4,
+  "all_github_push_safe": true,
+  "total_raw_bytes": 17677761774,
+  "total_archive_bytes": 303570816,
+  "overall_compression_ratio": 58.23,
+  "entries": [
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\gct_lm_transfer_f4000_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\gct_lm_transfer_f4000_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\gct_lm_transfer_f4000_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261216_193233.txt",
+        "simulation_trace_gct_lm_transfer_20261216_193233.xml"
+      ],
+      "raw_bytes": 4579711394,
+      "archive_bytes": 80171892,
+      "github_push_safe": true,
+      "compression_ratio": 57.12,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\toposcan_matched_f4000_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\toposcan_matched_f4000_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\saturday_2016-02-13\\toposcan_matched_f4000_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261216_193233.txt",
+        "simulation_trace_toposcan_matched_20261216_193233.xml"
+      ],
+      "raw_bytes": 4507445067,
+      "archive_bytes": 78211828,
+      "github_push_safe": true,
+      "compression_ratio": 57.63,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\gct_lm_transfer_f4000_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_gct_lm_transfer_20261216_193224.txt",
+        "simulation_trace_gct_lm_transfer_20261216_193224.xml"
+      ],
+      "raw_bytes": 4352042965,
+      "archive_bytes": 74153076,
+      "github_push_safe": true,
+      "compression_ratio": 58.69,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    },
+    {
+      "run_dir": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42",
+      "archive_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42\\trace_archive.tar.xz",
+      "manifest_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\large_scale\\tuesday_2016-02-09\\toposcan_matched_f4000_s42\\trace_archive.tar.xz.sha256",
+      "file_count": 2,
+      "files": [
+        "simulation_logs_toposcan_matched_20261215_202718.txt",
+        "simulation_trace_toposcan_matched_20261215_202718.xml"
+      ],
+      "raw_bytes": 4238562348,
+      "archive_bytes": 71034020,
+      "github_push_safe": true,
+      "compression_ratio": 59.67,
+      "verified": true,
+      "deleted_originals": true,
+      "deleted_count": 2,
+      "dry_run": false
+    }
+  ]
+}
