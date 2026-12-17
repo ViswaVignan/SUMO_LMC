@@ -51,8 +51,10 @@ PRIMARY_KPI_KEYS: Tuple[str, ...] = (
     "median_wait_s",
     "p95_wait_s",
     "mean_ivtt_s",
+    "median_ivtt_s",
     "p95_ivtt_s",
     "mean_detour_ratio",
+    "median_detour_ratio",
     "p95_detour_ratio",
     "mean_walk_m",
     "direct_completed",
@@ -77,6 +79,7 @@ def make_resource_limited_env(
     per_worker_threads: int = 1,
     max_total_threads: int = MAX_CPU_CORES,
     extra_env: Optional[Dict[str, str]] = None,
+    hash_seed: int = 42,
 ) -> Dict[str, str]:
     """Builds an environment dictionary strictly enforcing <= max_total_threads."""
     capped = max(1, min(int(per_worker_threads), int(max_total_threads), MAX_CPU_CORES))
@@ -88,6 +91,7 @@ def make_resource_limited_env(
     env["NUMEXPR_NUM_THREADS"] = t_str
     env["VECLIB_MAXIMUM_THREADS"] = t_str
     env["TORCH_NUM_THREADS"] = t_str
+    env["PYTHONHASHSEED"] = str(int(hash_seed))
     env["PYTHONUNBUFFERED"] = "1"
     env["PYTHONIOENCODING"] = "utf-8"
 
@@ -549,10 +553,15 @@ def run_job_queue(
                 cmd=cmd,
             )
             print(f"[LAUNCH] {stage_name}/{jid} ({ram_msg})")
+            job_env = env
+            job_seed = job.get("metadata", {}).get("seed")
+            if job_seed is not None:
+                job_env = dict(env)
+                job_env["PYTHONHASHSEED"] = str(int(job_seed))
             proc = subprocess.Popen(
                 cmd,
                 cwd=cwd,
-                env=env,
+                env=job_env,
                 stdout=log_fh,
                 stderr=subprocess.STDOUT,
                 text=True,

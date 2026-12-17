@@ -31,6 +31,7 @@ if str(RUNNER_DIR) not in sys.path:
     sys.path.insert(0, str(RUNNER_DIR))
 
 import common  # noqa: E402
+import stage2_offline_baselines as stage2  # noqa: E402
 import stage3_sumo_benchmarks as stage3  # noqa: E402
 import stage4_sensitivity_and_scale as stage4  # noqa: E402
 import stage5_compress_artifacts as stage5  # noqa: E402
@@ -57,6 +58,7 @@ class TestPhase1ELabRunner(unittest.TestCase):
         self.assertEqual(env["OMP_NUM_THREADS"], "5")
         self.assertEqual(env["MKL_NUM_THREADS"], "5")
         self.assertEqual(env["TORCH_NUM_THREADS"], "5")
+        self.assertEqual(env["PYTHONHASHSEED"], "42")
         self.assertEqual(env["PYTHONUNBUFFERED"], "1")
 
         ok_low, _ = common.check_ram_gate(
@@ -121,9 +123,10 @@ class TestPhase1ELabRunner(unittest.TestCase):
             jobs = [
                 {
                     "job_id": "j1",
-                    "cmd": [sys.executable, "-c", f"from pathlib import Path; Path(r'{out1}').write_text('ok1'); print('HELLO_J1')"],
+                    "cmd": [sys.executable, "-c", f"import os; from pathlib import Path; Path(r'{out1}').write_text(os.environ.get('PYTHONHASHSEED', '')); print('HELLO_J1')"],
                     "log_path": str(tmp / "logs" / "j1.log"),
                     "required_outputs": [str(out1)],
+                    "metadata": {"seed": 43},
                 },
                 {
                     "job_id": "j2",
@@ -145,7 +148,19 @@ class TestPhase1ELabRunner(unittest.TestCase):
             )
             self.assertEqual([r["status"] for r in res1], ["done", "done"])
             self.assertLessEqual(store.data["stages"]["test_queue"]["effective_workers"], common.MAX_CONCURRENT_SUMO_WORKERS)
+            self.assertEqual(out1.read_text(encoding="utf-8").strip(), "43")
             self.assertIn("HELLO_J1", (tmp / "logs" / "j1.log").read_text(encoding="utf-8"))
+
+            s2_jobs = stage2.build_stage2_jobs(
+                routes_dir=REPO_ROOT / "src" / "sumo_lmc",
+                tables_dir=tmp / "tables",
+                logs_dir=tmp / "logs2",
+                num_workers=4,
+                split_seed=42,
+                matched_max_trunks=28,
+            )
+            self.assertIn("--eval-split", s2_jobs[2]["cmd"])
+            self.assertIn("val", s2_jobs[2]["cmd"])
 
             # Re-run skips already verified jobs
             res2 = common.run_job_queue(

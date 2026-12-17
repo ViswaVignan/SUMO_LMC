@@ -346,6 +346,104 @@ class VehicleState:
     is_rebalancing: bool = False
     park_is_dwell: bool = False
     leg1_dropped_count: int = 0
+    planned_event_order: List[Tuple[str, str]] = field(default_factory=list)
+    last_route_index: int = -1
+    last_route_sig: Tuple[str, str, int] = ("", "", 0)
+
+
+def _reset_route_tracking(veh: VehicleState) -> None:
+    veh.last_route_index = -1
+    veh.last_route_sig = ("", "", 0)
+
+
+def _build_ordered_waypoints(
+    veh: VehicleState,
+    passengers_by_id: Dict[str, Passenger],
+    exclude_edge: Optional[str] = None,
+) -> List[str]:
+    """
+    Constructs the ordered stop edge sequence for *veh* from veh.planned_event_order,
+    dropping stale/completed events and ensuring onboard dropoffs precede any newly
+    appended pickups.
+    """
+    need_pickup: Dict[str, Passenger] = {}
+    for pid in veh.assigned_passengers:
+        p = passengers_by_id.get(pid)
+        if p is not None and not p.completed and not p.rejected and p.pickup_edge:
+            need_pickup[pid] = p
+
+    need_dropoff: Dict[str, Passenger] = {}
+    for pid in list(veh.onboard_passengers) + list(veh.assigned_passengers):
+        p = passengers_by_id.get(pid)
+        if p is not None and not p.completed and not p.rejected and p.dropoff_edge:
+            need_dropoff[pid] = p
+
+    filtered_order: List[Tuple[str, str]] = []
+    seen_events: Set[Tuple[str, str]] = set()
+    picked_or_onboard: Set[str] = set(veh.onboard_passengers)
+
+    for et, pid in list(getattr(veh, "planned_event_order", ()) or ()):
+        if (et, pid) in seen_events:
+            continue
+        if et == "P" and pid in need_pickup:
+            filtered_order.append(("P", pid))
+            seen_events.add(("P", pid))
+            picked_or_onboard.add(pid)
+        elif et == "D" and pid in need_dropoff:
+            if pid in need_pickup and pid not in picked_or_onboard:
+                continue
+            filtered_order.append(("D", pid))
+            seen_events.add(("D", pid))
+
+    # Append missing pending stops safely: onboard dropoffs first, then new pickups, then dropoffs
+    for pid in veh.onboard_passengers:
+        if pid in need_dropoff and ("D", pid) not in seen_events:
+            filtered_order.append(("D", pid))
+            seen_events.add(("D", pid))
+    for pid in veh.assigned_passengers:
+        if pid in need_pickup and ("P", pid) not in seen_events:
+            filtered_order.append(("P", pid))
+            seen_events.add(("P", pid))
+    for pid in veh.assigned_passengers:
+        if pid in need_dropoff and ("D", pid) not in seen_events:
+            filtered_order.append(("D", pid))
+            seen_events.add(("D", pid))
+
+    veh.planned_event_order = filtered_order
+
+    waypoints: List[str] = []
+    for et, pid in filtered_order:
+        p = need_pickup.get(pid) if et == "P" else need_dropoff.get(pid)
+        if p is None:
+            continue
+        edge = p.pickup_edge if et == "P" else p.dropoff_edge
+        if not edge or edge.startswith(":"):
+            continue
+        if not waypoints or waypoints[-1] != edge:
+            waypoints.append(edge)
+
+    while waypoints and exclude_edge and waypoints[0] == exclude_edge:
+        waypoints.pop(0)
+    return waypoints
+
+
+def _waypoints_covered_in_order(remaining: Sequence[str], waypoints: Sequence[str]) -> bool:
+    """Returns True if every edge in *waypoints* appears in *remaining* in the exact relative order."""
+    if not waypoints:
+        return True
+    pos = 0
+    rem_len = len(remaining)
+    for w in waypoints:
+        found = False
+        while pos < rem_len:
+            if remaining[pos] == w:
+                found = True
+                pos += 1
+                break
+            pos += 1
+        if not found:
+            return False
+    return True
 
 
 # ============================================================
@@ -1028,20 +1126,19 @@ def compute_subset_cost(weights, vehicle, subset, assignment, t_in_veh, delta_ne
     return vehicle_detour_cost + alpha * walking_term + beta * trip_term + unused_capacity_penalty - subsidy
 
 
-def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passenger], current_edge: str, weights: Dict[str, float], passengers_by_id: Dict[str, Passenger], trunk_omega: float = 0.0) -> Optional[dict]:
+def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passenger], current_edge: str, weights: Dict[str, float], passengers_by_id: Dict[str, Passenger], trunk_omega: float = 0.0, sim_time: Optional[float] = None) -> Optional[dict]:
     if not subset:
         return None
     current_live_remaining_route = vehicle.current_route if vehicle.current_route else [current_edge]
     if not current_live_remaining_route or current_live_remaining_route[0] != current_edge:
         current_live_remaining_route = [current_edge] + [e for e in current_live_remaining_route if e != current_edge]
-    current_live_len = route_length_for_sequence(current_live_remaining_route)
-    tail_edge = current_live_remaining_route[-1]
 
     # ── Pre-compute all constants ONCE outside the recursion ──────────────
     new_pids = [p.raw["id"] for p in subset]
     existing_assigned = list(vehicle.assigned_passengers)
     existing_onboard = list(vehicle.onboard_passengers)
-    all_pids = new_pids + existing_assigned + existing_onboard
+    # Order onboard dropoffs first so branch search explores serving existing riders first
+    all_pids = existing_onboard + existing_assigned + new_pids
     n_subset = len(all_pids)
 
     reduced_choices = {}
@@ -1071,42 +1168,53 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
     w_gamma = float(weights["gamma"])
     w_mu    = float(weights["mu"])
 
-    # Pre-compute per-passenger T_ideal as float (was 233M float() casts)
-    t_ideal = {pid: float(passengers_by_id[pid].raw["T_ideal"]) for pid in all_pids}
-    pids = all_pids  # Override pids so the rest of the function uses all_pids
-    
-    # Empty vehicle deadheading fix: Do not penalize detour against random far edge for empty vehicles
+    # Pre-compute per-passenger T_ideal (use leg-appropriate horizon for 2-hop transfer legs)
+    t_ideal: Dict[str, float] = {}
+    for pid in all_pids:
+        p_obj = passengers_by_id[pid]
+        full_t_ideal = float(p_obj.raw["T_ideal"])
+        t_stage = p_obj.raw.get("transfer_stage")
+        if t_stage in ("waiting_leg1", "onboard_leg1", "waiting_leg2", "onboard_leg2"):
+            try:
+                ox, oy = p_obj.raw["origin_xy"]
+                dx, dy = p_obj.raw["dest_xy"]
+                leg_dist = math.hypot(float(dx) - float(ox), float(dy) - float(oy))
+                t_ideal[pid] = min(full_t_ideal, max(120.0, (1.3 * leg_dist) / 8.33))
+            except Exception:
+                t_ideal[pid] = full_t_ideal
+        else:
+            t_ideal[pid] = full_t_ideal
+    pids = all_pids
+
+    # Never anchor to a stale tail edge from prior trips/heat-up
+    tail_edge = None
     is_empty = not existing_assigned and not existing_onboard
     if is_empty:
-        tail_edge = None
         current_live_len = 0.0
+    else:
+        existing_wps = _build_ordered_waypoints(vehicle, passengers_by_id, exclude_edge=current_edge)
+        if existing_wps:
+            _, _, current_live_len = stitch_route_through_waypoints(current_edge, existing_wps)
+        else:
+            current_live_len = route_length_for_sequence(current_live_remaining_route)
 
-    # Fixed cost component: μ·(Cap − n)
+    # Fixed cost component: μ·(Cap − n) and Pigouvian subsidy (constant per trunk evaluation)
     fixed_cost = w_mu * (vehicle.capacity - n_subset)
+    subsidy = compute_pigouvian_subsidy(trunk_omega)
 
     # Detour budget
     detour_budget = vehicle.delta_max - vehicle.delta_used
-
-    # Pre-compute tail edge coordinates for Euclidean pruning bounds
-    if tail_edge is not None:
-        try:
-            tail_tx, tail_ty = _get_edge_coord(net, tail_edge)
-        except Exception:
-            tail_tx, tail_ty = None, None
-    else:
-        tail_tx, tail_ty = None, None
+    tail_tx, tail_ty = None, None
 
     # ── Mutable backtracking state ────────────────────────────────────────
-    # Instead of creating new dicts/sets at every recursion level, we mutate
-    # these and undo the mutations on return (classic backtracking pattern).
-    assignment = {}            # pid -> {pickup_node, pickup_edge, dropoff_node, dropoff_edge, walk_pick, walk_drop, d_walk, pick_discomfort, drop_discomfort}
-    pickup_time_accum = {}     # pid -> float (time accumulated since boarding)
-    t_in_veh_final = {}        # pid -> float (total in-vehicle time, set at dropoff)
-    event_order = []           # list of (etype, pid)
+    assignment = {}
+    pickup_time_accum = {}
+    t_in_veh_final = {}
+    event_order = []
     picked = set(existing_onboard)
     dropped = set()
     onboard = set(existing_onboard)
-    
+
     for pid in existing_onboard:
         p = passengers_by_id[pid]
         assignment[pid] = {
@@ -1114,7 +1222,11 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
             "dropoff_node": None, "dropoff_edge": None,
             "walk_pick": 0.0, "walk_drop": 0.0, "d_walk": 0.0
         }
-        pickup_time_accum[pid] = 0.0
+        leg_start = p.t_boarded_current_leg if p.t_boarded_current_leg is not None else p.t_boarded
+        if sim_time is not None and leg_start is not None:
+            pickup_time_accum[pid] = max(0.0, float(sim_time) - float(leg_start))
+        else:
+            pickup_time_accum[pid] = 0.0
 
     best = None
     best_cost = float("inf")
@@ -1124,55 +1236,31 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
 
         if len(dropped) == n_subset:
             # ── Leaf: all passengers picked up and dropped off ────────────
-            if tail_edge:
-                tail_edges, _, tail_len = find_route_cached(cursor_edge, tail_edge)
-                if not tail_edges:
-                    return
-            else:
-                tail_len = 0.0
-                
+            proposed_len = path_len_so_far
             if is_empty:
-                # If the vehicle was completely empty, it has no existing passengers to delay.
-                # We calculate the total distance (deadheading + trip) to penalize excessive driving
-                # in the cost function, but we add ZERO to the vehicle's detour budget.
-                proposed_len = path_len_so_far + tail_len
                 max_ideal_dist = max(t_ideal[pid] * vehicle.speed_m_s for pid in pids)
-                delta_cost = proposed_len - max_ideal_dist
-                if delta_cost < 0.0:
-                    delta_cost = 0.0
-                delta_new = 0.0  # Deadheading does not consume detour budget
+                delta_cost = max(0.0, proposed_len - max_ideal_dist)
+                delta_new = 0.0
             else:
-                proposed_len = path_len_so_far + tail_len
-                delta_new = proposed_len - current_live_len
-                if delta_new < 0.0:
-                    delta_new = 0.0
+                delta_new = max(0.0, proposed_len - current_live_len)
                 if delta_new > detour_budget:
                     return
                 delta_cost = delta_new
 
-            # ── Inline cost computation (was compute_subset_cost) ─────────
-            # Walking term: already accumulated incrementally
-            # Trip term: compute from final t_in_veh values
             trip_term = 0.0
             for pid in pids:
-                # Prevent infinite route chaining by enforcing a hard upper bound on ride time.
-                # If any passenger (new or existing) is forced to stay in the car longer than
-                # 2.5x their ideal time (capped at 40 minutes), REJECT the subset entirely.
                 max_allowed_ride = min(2400.0, max(600.0, t_ideal[pid] * 2.5))
                 if t_in_veh_final[pid] > max_allowed_ride:
-                    return None  # Hard constraint violation
-                
+                    return None
+
                 excess = t_in_veh_final[pid] - t_ideal[pid]
                 if excess > 0.0:
                     trip_term += excess
-                
-                # Penalize wait time (ETA) to prevent starvation of existing assignments
+
                 if "pickup_eta" in assignment[pid]:
                     trip_term += assignment[pid]["pickup_eta"]
 
             vehicle_detour_cost = w_gamma * vehicle.cost_per_km * (delta_cost * 0.001)
-            # V3: Pigouvian Subsidy — subtract surge bonus for stressed routes
-            subsidy = compute_pigouvian_subsidy(trunk_omega)
             pure_cost = vehicle_detour_cost + w_alpha * walk_discomfort_accum + w_beta * trip_term + fixed_cost
             cost = pure_cost - subsidy
 
@@ -1180,12 +1268,12 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
                 final_route, _, _ = stitch_route_through_waypoints(
                     current_edge,
                     [assignment[pid]["pickup_edge"] if et == "P" else assignment[pid]["dropoff_edge"]
-                     for et, pid in event_order] + ([tail_edge] if tail_edge else [])
+                     for et, pid in event_order]
                 )
                 best_cost = cost
                 best = {
                     "subset": subset,
-                    "route": final_route,
+                    "route": final_route or [current_edge],
                     "delta_new": delta_new,
                     "cost": cost,
                     "pure_cost": pure_cost,
@@ -1195,7 +1283,6 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
                 }
             return
 
-        # ── Euclidean lower bound pruning on detour ───────────────────────
         if tail_tx is not None:
             try:
                 cx, cy = _get_edge_coord(net, cursor_edge)
@@ -1205,17 +1292,14 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
             except Exception:
                 pass
 
-        # ── Lower bound cost pruning ──────────────────────────────────────
-        # Trip term lower bound: sum of excess time for passengers currently onboard
+        # ── Lower bound cost pruning (accounts for Pigouvian subsidy!) ───
         lb_trip_term = 0.0
         for onb in onboard:
             excess = pickup_time_accum[onb] - t_ideal[onb]
             if excess > 0.0:
                 lb_trip_term += excess
-                
-        # The minimum possible cost is: fixed_cost + w_alpha * walk_discomfort_accum + w_beta * lb_trip_term
-        # (assuming zero detour, zero additional trip excess for anyone)
-        if fixed_cost + w_alpha * walk_discomfort_accum + w_beta * lb_trip_term >= best_cost:
+
+        if fixed_cost + w_alpha * walk_discomfort_accum + w_beta * lb_trip_term - subsidy >= best_cost:
             return
 
         # ── Generate next events ──────────────────────────────────────────
@@ -1226,12 +1310,13 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
                     if pid in assignment:
                         continue
                     next_edge = pick_choice["edge"]
-                    _, seg_tt, seg_len = find_route_cached(cursor_edge, next_edge)
+                    seg_edges, seg_tt, seg_len = find_route_cached(cursor_edge, next_edge)
+                    if not seg_edges:
+                        continue
 
                     new_walk_discomfort = walk_discomfort_accum + pick_choice["pick_discomfort"]
 
                     # ── Check Wait Timeout Constraint ─────────────────────────
-                    # If the vehicle cannot arrive before the passenger abandons the request, skip this assignment.
                     arrival_time = path_time_so_far + seg_tt
                     if arrival_time > passengers_by_id[pid].wait_remaining:
                         continue
@@ -1247,7 +1332,6 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
                         "d_walk": pick_choice["walk_pick"],
                         "pickup_eta": arrival_time,
                     }
-                    # Update time accumulators for onboard passengers
                     old_accums = {}
                     for onb in onboard:
                         old_accums[onb] = pickup_time_accum[onb]
@@ -1259,7 +1343,6 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
 
                     recurse(next_edge, path_len_so_far + seg_len, path_time_so_far + seg_tt, new_walk_discomfort)
 
-                    # ── Undo mutations ────────────────────────────────────
                     event_order.pop()
                     onboard.discard(pid)
                     picked.discard(pid)
@@ -1272,7 +1355,9 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
                 # ── DROPOFF ───────────────────────────────────────────────
                 for drop_choice in reduced_choices[pid]["dropoff"]:
                     next_edge = drop_choice["edge"]
-                    _, seg_tt, seg_len = find_route_cached(cursor_edge, next_edge)
+                    seg_edges, seg_tt, seg_len = find_route_cached(cursor_edge, next_edge)
+                    if not seg_edges:
+                        continue
 
                     new_walk_discomfort = walk_discomfort_accum + drop_choice["drop_discomfort"]
 
@@ -1316,6 +1401,9 @@ def evaluate_subset(net, node_coords, vehicle: VehicleState, subset: List[Passen
 
     recurse(cursor_edge=current_edge, path_len_so_far=0.0, path_time_so_far=0.0, walk_discomfort_accum=0.0)
     return best
+
+
+MIN_LIVE_TRANSFER_DIST_M = 2500.0
 
 
 def choose_best_assignments(net, node_coords, vehicles, active_passengers,
@@ -1408,6 +1496,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
     # Build vehicle records for unified all-vehicle effective supply
     vehicle_records = []
+    trunk_cap_vids: Dict[int, int] = {}
     for vid, veh in vehicles.items():
         if vid not in live_vids and not getattr(veh, "is_virtually_parked", False):
             continue
@@ -1421,13 +1510,27 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             "rebalance_target_trunk": getattr(veh, "rebalance_target_trunk", None),
             "is_virtually_parked": getattr(veh, "is_virtually_parked", False),
         })
+        if (veh.capacity - len(veh.assigned_passengers) - len(veh.onboard_passengers)) > 0:
+            for tidx in t_set:
+                trunk_cap_vids[tidx] = trunk_cap_vids.get(tidx, 0) + 1
 
-    # ── Online 3-Stage Triage (1-Hop Direct -> 2-Hop Layer-2 Transfer -> Fallback) ──
+    global _trunk_demand, _trunk_supply
+    num_active_trunks = len(active_trunks)
+    eff_supply: Dict[int, float] = {}
+    if _equilibrium_controller is not None and num_active_trunks > 0:
+        eff_supply = _equilibrium_controller.compute_effective_supply(vehicle_records, num_active_trunks)
+    else:
+        for v_rec in vehicle_records:
+            for tidx in v_rec["trunks"]:
+                eff_supply[tidx] = eff_supply.get(tidx, 0.0) + 1.0
+
+    # ── Online 3-Stage Triage (1-Hop Direct -> Supply-Gated 2-Hop Transfer -> Fallback) ──
     trunk_passengers: Dict[int, List[Passenger]] = {}
     fallback_passengers: List[Passenger] = []
-    num_active_trunks = len(active_trunks)
+    planned_hop2_load: Dict[int, int] = {}
 
-    for p in available.values():
+    for pid in sorted(available.keys()):
+        p = available[pid]
         t_stage = p.raw.get("transfer_stage")
         if t_stage == "walking_transfer":
             continue
@@ -1459,14 +1562,9 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             if active_trunks and orig_bin == current_bin and hop1 is not None and 0 <= int(hop1) < num_active_trunks:
                 trunk_passengers.setdefault(int(hop1), []).append(p)
                 continue
-            # Bin rolled over before Leg-1 pickup: restore original destination and re-triage
-            if "_final_dest_node" in p.raw:
-                p.raw["dest_node"] = p.raw.pop("_final_dest_node")
-                p.raw["dest_xy"] = p.raw.pop("_final_dest_xy")
-                p.raw["S_p_dropoff"] = p.raw.pop("_final_S_p_dropoff")
-                p.raw["dropoff_walk_dists"] = p.raw.pop("_final_dropoff_walk_dists")
-            p.raw["transfer_stage"] = "none"
-            _reduced_choices_cache.pop(p.raw["id"], None)
+            # Bin rolled over before Leg-1 pickup: restore original destination and re-triage cleanly
+            _transfer_sm.revert_unboarded_leg1(p.raw)
+            _reduced_choices_cache.pop(pid, None)
 
         # Case C: Fresh passenger triage
         if not active_trunks or _transfer_router is None:
@@ -1494,22 +1592,31 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             p.raw["routing_mode"] = "direct"
             trunk_passengers.setdefault(int(res["trunk_id"]), []).append(p)
         elif res["mode"] == "transfer":
+            hop1 = int(res["hop1_trunk"])
+            hop2 = int(res["hop2_trunk"])
+            trip_dist_m = float(p.raw.get("ideal_dist_m") or math.hypot(float(dx) - float(ox), float(dy) - float(oy)))
+            hop2_sup = eff_supply.get(hop2, 0.0)
+            hop1_has_supply = (eff_supply.get(hop1, 0.0) >= 1.0) and (trunk_cap_vids.get(hop1, 0) >= 1)
+            hop2_has_supply = (hop2_sup >= 1.0) and (planned_hop2_load.get(hop2, 0) < max(2, int(2.0 * hop2_sup)))
+
             egress_edge = res.get("transfer_egress_edge", "")
             access_edge = res.get("transfer_access_edge", "")
-            try:
-                egress_node = net.getEdge(egress_edge).getToNode().getID()
-                access_node = net.getEdge(access_edge).getFromNode().getID()
-                e_check = node_to_edge(net, egress_node)
-                a_check = node_to_edge(net, access_node)
-                valid_hub = (
-                    e_check is not None
-                    and a_check is not None
-                    and egress_node != p.raw.get("origin_node")
-                    and access_node != p.raw.get("dest_node")
-                )
-            except Exception:
-                egress_node = access_node = None
-                valid_hub = False
+            valid_hub = False
+            if trip_dist_m >= MIN_LIVE_TRANSFER_DIST_M and hop1_has_supply and hop2_has_supply:
+                try:
+                    egress_node = net.getEdge(egress_edge).getToNode().getID()
+                    access_node = net.getEdge(access_edge).getFromNode().getID()
+                    e_check = node_to_edge(net, egress_node)
+                    a_check = node_to_edge(net, access_node)
+                    valid_hub = (
+                        e_check is not None
+                        and a_check is not None
+                        and egress_node != p.raw.get("origin_node")
+                        and access_node != p.raw.get("dest_node")
+                    )
+                except Exception:
+                    egress_node = access_node = None
+                    valid_hub = False
 
             if valid_hub:
                 _transfer_sm.initialize_leg1(
@@ -1521,8 +1628,9 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                     transfer_access_xy=node_coords[access_node],
                     origin_bin=current_bin,
                 )
-                _reduced_choices_cache.pop(p.raw["id"], None)
-                trunk_passengers.setdefault(int(res["hop1_trunk"]), []).append(p)
+                planned_hop2_load[hop2] = planned_hop2_load.get(hop2, 0) + 1
+                _reduced_choices_cache.pop(pid, None)
+                trunk_passengers.setdefault(hop1, []).append(p)
             else:
                 p.raw["routing_mode"] = "fallback"
                 fallback_passengers.append(p)
@@ -1531,14 +1639,12 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             fallback_passengers.append(p)
 
     # ── Per-Trunk Demand, Effective Supply & Unified Omega_k(t) Equilibrium ──
-    global _trunk_demand, _trunk_supply
     _trunk_demand = {tidx: len(pax_list) for tidx, pax_list in trunk_passengers.items()}
 
     trunk_omega: Dict[int, float] = {}
     trunk_match_prob: Dict[int, float] = {}
 
     if _equilibrium_controller is not None and num_active_trunks > 0:
-        eff_supply = _equilibrium_controller.compute_effective_supply(vehicle_records, num_active_trunks)
         _trunk_supply = {k: round(v, 3) for k, v in eff_supply.items() if v > 0}
         _, trunk_omega = _equilibrium_controller.compute_equilibrium_indices(
             sim_time=current_time,
@@ -1552,11 +1658,8 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                 _trunk_demand.get(tidx, 0), int(round(eff_supply.get(tidx, 0.0)))
             )
     else:
-        _trunk_supply = {}
-        for v_rec in vehicle_records:
-            for tidx in v_rec["trunks"]:
-                _trunk_supply[tidx] = _trunk_supply.get(tidx, 0) + 1
-        for tidx in set(list(_trunk_demand.keys()) + list(_trunk_supply.keys())):
+        _trunk_supply = {k: int(round(v)) for k, v in eff_supply.items() if v > 0}
+        for tidx in sorted(set(list(_trunk_demand.keys()) + list(_trunk_supply.keys()))):
             d_i = _trunk_demand.get(tidx, 0)
             s_i = _trunk_supply.get(tidx, 0)
             trunk_omega[tidx] = compute_market_disequilibrium(d_i, s_i)
@@ -1566,7 +1669,8 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
     locally_assigned_vids = set()
 
     # ── Phase 1: Trunk-matched assignments using V3 GTC + Ω ──
-    for trunk_idx, t_passengers in trunk_passengers.items():
+    for trunk_idx in sorted(trunk_passengers.keys()):
+        t_passengers = trunk_passengers[trunk_idx]
         omega_i = trunk_omega.get(trunk_idx, 0.0)
         p_match = trunk_match_prob.get(trunk_idx, 0.0)
         has_leg2 = any(p.raw.get("transfer_stage") == "waiting_leg2" for p in t_passengers)
@@ -1578,9 +1682,11 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                     fallback_passengers.append(p)
             continue
 
-        # Get vehicles on this trunk
-        trunk_vids = [vid for vid, t_set in vehicle_trunk_map.items()
-                      if trunk_idx in t_set and vid in vehicle_positions]
+        # Get vehicles on this trunk (deterministic sorted order)
+        trunk_vids = sorted(
+            vid for vid, t_set in vehicle_trunk_map.items()
+            if trunk_idx in t_set and vid in vehicle_positions
+        )
         if not trunk_vids:
             for p in t_passengers:
                 if p.raw["id"] in available:
@@ -1618,8 +1724,9 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                 gtc = compute_gtc(travel_time_est, dist_m)
                 trunk_veh_candidates.setdefault(vid, []).append((gtc, p))
 
-        # Sequential evaluation (ThreadPoolExecutor removed — Python GIL makes it slower)
-        for vid, cand_list in trunk_veh_candidates.items():
+        # Sequential evaluation (sorted vid order for bit-for-bit determinism)
+        for vid in sorted(trunk_veh_candidates.keys()):
+            cand_list = trunk_veh_candidates[vid]
             if vid in locally_assigned_vids:
                 continue
                 
@@ -1633,7 +1740,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             if not cand_list:
                 continue
 
-            cand_list.sort(key=lambda x: x[0])
+            cand_list.sort(key=lambda x: (x[0], x[1].raw["id"]))
             group_index = _build_group_index([cp for _, cp in cand_list])
             multi_gids = {gid for gid, members in group_index.items() if len(members) >= 2}
 
@@ -1642,7 +1749,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                 is_leg2 = 1 if cp.raw.get("transfer_stage") == "waiting_leg2" else 0
                 key = (cp.raw["origin_node"], cp.raw["dest_node"])
                 is_multi = 1 if key in multi_gids else 0
-                return (-is_leg2, -is_multi, gtc_val)
+                return (-is_leg2, -is_multi, gtc_val, cp.raw["id"])
 
             cand_list.sort(key=_sort_key)
 
@@ -1653,10 +1760,10 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             subsets = sample_subsets(candidate_pool, search_capacity, N_SUBSETS_DEFAULT)
             best = None
             for subset in subsets:
-                # V3: Pass trunk_omega to evaluate_subset for Pigouvian subsidy
+                # V3: Pass trunk_omega and sim_time to evaluate_subset
                 result = evaluate_subset(net, node_coords, veh, subset,
                                          current_edge, weights, passengers_by_id,
-                                         trunk_omega=omega_i)
+                                         trunk_omega=omega_i, sim_time=current_time)
                 if result is None:
                     continue
                 if best is None or result["cost"] < best["cost"]:
@@ -1678,11 +1785,17 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
     MAX_VEHICLES_PER_PASSENGER = 5
     expand_cells = 5
 
-    # Anyone not assigned in Phase 1 falls back to proximity search (Leg-2 riders prioritized;
-    # riders currently walking between hubs are excluded until ready at transfer_access).
+    # Anyone not assigned in Phase 1 falls back to direct point-to-point search:
+    # revert unboarded waiting_leg1 plans first so fallback delivers to true final destination.
+    for _rem_pid in sorted(available.keys()):
+        _rem_p = available[_rem_pid]
+        if _rem_p.raw.get("transfer_stage") == "waiting_leg1":
+            if _transfer_sm.revert_unboarded_leg1(_rem_p.raw):
+                _reduced_choices_cache.pop(_rem_pid, None)
+
     ordered_fallback = sorted(
         (p for p in available.values() if p.raw.get("transfer_stage") != "walking_transfer"),
-        key=lambda p: (0 if p.raw.get("transfer_stage") == "waiting_leg2" else 1, p.wait_remaining),
+        key=lambda p: (0 if p.raw.get("transfer_stage") == "waiting_leg2" else 1, p.wait_remaining, p.raw["id"]),
     )
 
     for p in ordered_fallback:
@@ -1727,7 +1840,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             # Dead-zone passengers: omega=0 (no subsidy, standard cost)
             result = evaluate_subset(net, node_coords, veh, [p],
                                      current_edge, weights, passengers_by_id,
-                                     trunk_omega=0.0)
+                                     trunk_omega=0.0, sim_time=current_time)
             if result is not None:
                 assignments.append((vid, result))
                 locally_assigned_vids.add(vid)
@@ -1747,7 +1860,7 @@ RESCUE_WAIT_THRESHOLD = 180.0   # seconds remaining before timeout
 RESCUE_RADIUS_SQ = 5000.0 ** 2  # 5km squared
 
 def rescue_stranded_passengers(net, node_coords, vehicles, stranded_passengers,
-                               weights, passengers_by_id):
+                               weights, passengers_by_id, sim_time: Optional[float] = None):
     """
     For passengers about to timeout, find the nearest idle vehicle within 2km
     and assign them directly (single-passenger, no subset search needed).
@@ -1814,7 +1927,8 @@ def rescue_stranded_passengers(net, node_coords, vehicles, stranded_passengers,
 
         # Simple single-passenger evaluation
         result = evaluate_subset(net, node_coords, veh, [p],
-                                 current_edge, weights, passengers_by_id)
+                                 current_edge, weights, passengers_by_id,
+                                 sim_time=sim_time)
         if result is not None:
             assignments.append((vid, result))
 
@@ -1829,27 +1943,16 @@ def rescue_stranded_passengers(net, node_coords, vehicles, stranded_passengers,
 # **NEW**: STALE ASSIGNMENT RELEASE
 # ============================================================
 
-# Stale-assignment timeout: a passenger assigned but not boarded within this
-# many seconds is released back to the pool.
-# With 3-passenger corridor groups, the 3rd pickup can be ~400s from start.
-# 1500s (25 mins) ensures taxis have enough time to navigate Manhattan traffic
-STALE_ASSIGNMENT_TIMEOUT_S = 1500.0
+# Stale-assignment timeout aligned with W_max (10 minutes)
+STALE_ASSIGNMENT_TIMEOUT_S = 600.0
 
 
 def release_stale_assignments(vehicles: Dict[str, VehicleState],
                               passengers_by_id: Dict[str, Passenger],
                               sim_time: float) -> int:
     """
-    A passenger may be assigned to a vehicle but never boarded if:
-      - The vehicle's pickup_edge isn't reached because route was extended
-      - The pickup_edge isn't actually on the live SUMO route
-      - SUMO routed around the pickup edge
-
-    Either way: if too much time passes since assignment with no boarding,
-    release the passenger so another vehicle can pick them up. The vehicle
-    also frees the capacity slot.
-
-    Returns count of releases this step.
+    Releases assigned passengers if they remain unboarded beyond STALE_ASSIGNMENT_TIMEOUT_S
+    (outside active curb dwell) and debits their waited time against wait_remaining.
     """
     released = 0
     for vid, veh in vehicles.items():
@@ -1860,13 +1963,15 @@ def release_stale_assignments(vehicles: Dict[str, VehicleState],
             p = passengers_by_id.get(pid)
             if p is None or p.rejected or p.completed:
                 veh.assigned_passengers.remove(pid)
+                veh.planned_event_order = [ev for ev in veh.planned_event_order if ev[1] != pid]
                 continue
             if p.t_assigned is None:
                 continue
             wait_since_assigned = sim_time - p.t_assigned
             if wait_since_assigned > STALE_ASSIGNMENT_TIMEOUT_S:
-                # release the passenger back to the pool
+                # Release back to pool and debit elapsed assigned wait so stale riders cannot loop past W_max
                 veh.assigned_passengers.remove(pid)
+                veh.planned_event_order = [ev for ev in veh.planned_event_order if ev[1] != pid]
                 if hasattr(veh, "park_waiting_pids") and pid in veh.park_waiting_pids:
                     veh.park_waiting_pids.remove(pid)
                 p.assigned = False
@@ -1876,10 +1981,8 @@ def release_stale_assignments(vehicles: Dict[str, VehicleState],
                 p.pickup_node = None
                 p.dropoff_node = None
                 p.t_assigned = None
-                # leave wait_remaining as-is — it will continue to decrement
-                # naturally and they will time out eventually if not picked up
+                p.wait_remaining = max(0.0, p.wait_remaining - wait_since_assigned)
                 released += 1
-                # Clean up the walking person entity so it doesn't linger
                 remove_pickup_walker(pid)
                 log_detail(f"  [RELEASE] t={sim_time:6.0f}s  "
                       f"vehicle={vid:5s}  passenger={pid:6s}  "
@@ -1992,7 +2095,8 @@ def update_virtually_parked_vehicles(vehicles: Dict[str, VehicleState],
                                      sim_time: float) -> List[str]:
     """
     Resumes vehicles virtually parked at curb (waiting for walking riders or stop dwell)
-    using reusable static per-edge TraCI route IDs (r_edge_{eid}).
+    using reusable static per-edge TraCI route IDs (r_edge_{eid}) and re-applies the
+    ordered stop sequence via set_vehicle_route so intermediate dropoffs are never truncated.
     """
     boarded_pids = []
     for vid, veh in list(vehicles.items()):
@@ -2008,7 +2112,8 @@ def update_virtually_parked_vehicles(vehicles: Dict[str, VehicleState],
         elif waiting_pids and not getattr(veh, 'park_is_dwell', False):
             can_resume = all(
                 (passengers_by_id.get(p_id) and (
-                    passengers_by_id[p_id].logical_state == "waiting_at_pickup" or
+                    passengers_by_id[p_id].logical_state in ("waiting_at_pickup", "waiting_leg2") or
+                    passengers_by_id[p_id].raw.get("transfer_stage") == "waiting_leg2" or
                     (passengers_by_id[p_id].pickup_ready_time is not None and sim_time >= passengers_by_id[p_id].pickup_ready_time)
                 ))
                 for p_id in waiting_pids
@@ -2016,35 +2121,8 @@ def update_virtually_parked_vehicles(vehicles: Dict[str, VehicleState],
 
         if can_resume:
             park_edge = getattr(veh, 'park_edge', None) or (veh.current_route[0] if veh.current_route else _FALLBACK_SAFE_EDGE)
-            # If dropoff dwell expired with no pending work, stay virtually parked off-road (0 empty VKT)
-            if getattr(veh, 'park_is_dwell', False) and not waiting_pids and not veh.onboard_passengers and not veh.assigned_passengers:
-                veh.park_is_dwell = False
-                veh.park_resume_time = None
-                veh.park_timestamp = sim_time
-                continue
 
-            route_edges = [park_edge]
-            if veh.current_route and park_edge in veh.current_route:
-                idx = veh.current_route.index(park_edge)
-                route_edges = veh.current_route[idx:]
-            if not route_edges:
-                route_edges = [park_edge]
-
-            r_id = ensure_static_edge_route(park_edge)
-            try:
-                traci.vehicle.add(vid, r_id, depart="now", departPos="free", departSpeed="max", departLane="best")
-                if len(route_edges) > 1:
-                    try:
-                        traci.vehicle.setRoute(vid, route_edges)
-                    except Exception:
-                        set_vehicle_route(vid, [route_edges[-1]])
-            except Exception as e:
-                log_detail(f"  [WARN] Failed to re-inject virtually parked vehicle {vid}: {e}")
-
-            veh.is_virtually_parked = False
-            veh.park_resume_time = None
-            veh.park_is_dwell = False
-
+            # Commit curb boardings before computing remaining stops
             for p_id in waiting_pids:
                 p = passengers_by_id.get(p_id)
                 if (
@@ -2063,6 +2141,42 @@ def update_virtually_parked_vehicles(vehicles: Dict[str, VehicleState],
                     )
             veh.park_waiting_pids = []
 
+            # Stay virtually parked with 0 empty VKT if no stops remain
+            if not veh.onboard_passengers and not veh.assigned_passengers:
+                veh.park_is_dwell = False
+                veh.park_resume_time = None
+                veh.park_timestamp = sim_time
+                veh.planned_event_order = []
+                veh.delta_used = 0.0
+                _reset_route_tracking(veh)
+                continue
+
+            ordered_waypoints = _build_ordered_waypoints(veh, passengers_by_id, exclude_edge=park_edge)
+
+            r_id = ensure_static_edge_route(park_edge)
+            try:
+                traci.vehicle.add(vid, r_id, depart="now", departPos="free", departSpeed="max", departLane="best")
+                if ordered_waypoints:
+                    set_vehicle_route(vid, ordered_waypoints)
+                    try:
+                        live_route = list(traci.vehicle.getRoute(vid))
+                        if live_route:
+                            veh.current_route = live_route
+                            veh.planned_route = list(live_route)
+                    except Exception:
+                        veh.current_route = [park_edge] + ordered_waypoints
+                        veh.planned_route = list(veh.current_route)
+                else:
+                    veh.current_route = [park_edge]
+                    veh.planned_route = [park_edge]
+                _reset_route_tracking(veh)
+            except Exception as e:
+                log_detail(f"  [WARN] Failed to re-inject virtually parked vehicle {vid}: {e}")
+
+            veh.is_virtually_parked = False
+            veh.park_resume_time = None
+            veh.park_is_dwell = False
+
     return boarded_pids
 
 
@@ -2073,32 +2187,27 @@ def detect_pickups_and_dropoffs(vehicles: Dict[str, VehicleState],
                                 live_vids_set: Optional[Set[str]] = None) -> Tuple[List[str], List[str]]:
     """
     For every vehicle currently in TraCI:
-      - If its pickup_edge for any assigned passenger was traversed since
-        the last delta_t step:
-          * If passenger is already at the curb, board immediately.
-          * If passenger is still walking, pull vehicle off-road into Virtual Parking
-            to prevent blocking narrow single-lane streets. When the passenger finishes
-            walking, update_virtually_parked_vehicles re-injects the vehicle and boards them.
-      - If its dropoff_edge for any onboard passenger was traversed,
-        deboard that passenger and record true t_deboarded.
+      - Tracks exact edges newly traversed since the previous micro-step via
+        veh.last_route_index (no stale 100-edge lookback window).
+      - Pulls into curb virtual parking when DWELL_TIME_S > 0 or waiting for walking
+        riders (co-travelers matched on the same step join park_waiting_pids).
+      - Blocks instant 0-second teleport drops on newly boarded riders unless the
+        dropoff edge occurs downstream in the same micro-step.
 
     Returns (boardings_this_step, dropoffs_this_step).
     """
-    EDGE_LOOKBACK = 100  # Manhattan edges can be very short (e.g. 10m). At 15m/s, 30s = 450m = up to 45 edges.
+    FALLBACK_LOOKBACK = 12
     boarded_pids = []
     dropped_pids = []
-    # Accept pre-computed live set to avoid redundant TraCI call
     live_vehicles = live_vids_set if live_vids_set is not None else set(traci.vehicle.getIDList())
 
     for vid, veh in vehicles.items():
         if vid not in live_vehicles:
-            # Let _rescue_stuck_vehicles_and_passengers handle respawning vanished vehicles.
             continue
 
-        # ── Fast path: skip TraCI queries if vehicle has no passengers to process ──
         if not veh.assigned_passengers and not veh.onboard_passengers and not getattr(veh, "evacuate_needed", False):
             continue
-            
+
         if getattr(veh, "evacuate_needed", False):
             veh.evacuate_needed = False
             for pid in list(veh.onboard_passengers):
@@ -2109,7 +2218,7 @@ def detect_pickups_and_dropoffs(vehicles: Dict[str, VehicleState],
                     p.evacuated = True
                     p.rejected = True
                     p.rejection_reason = "routing_failure_onboard"
-                    if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer"):
+                    if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                         _transfer_sm.on_leg2_stranded(p.raw, sim_time)
                     evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                     log_detail(f"  [EVAC-DROP] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s}")
@@ -2121,12 +2230,13 @@ def detect_pickups_and_dropoffs(vehicles: Dict[str, VehicleState],
                     p.assigned_vehicle = None
                     p.rejected = True
                     p.rejection_reason = "routing_failure_assigned"
-                    if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer"):
+                    if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                         _transfer_sm.on_leg2_stranded(p.raw, sim_time)
                     evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                     log_detail(f"  [EVAC-REJECT] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s}")
+            veh.planned_event_order = []
+            _reset_route_tracking(veh)
             try:
-                import random
                 safe_edge = random.choice(_far_edge_candidates)[2] if _far_edge_candidates else _FALLBACK_SAFE_EDGE
                 traci.vehicle.changeTarget(vid, safe_edge)
                 traci.vehicle.resume(vid)
@@ -2143,86 +2253,99 @@ def detect_pickups_and_dropoffs(vehicles: Dict[str, VehicleState],
         if not current_edge or current_edge.startswith(":"):
             continue
 
-        # ── Build the set of edges recently traversed ───────────────────────
-        traversed: Set[str] = {current_edge}
-        if veh.last_road_id and not veh.last_road_id.startswith(":"):
-            traversed.add(veh.last_road_id)
-        if route_index is not None and route_index >= 0:
-            lb_start = max(0, route_index - EDGE_LOOKBACK)
-            for e in route[lb_start: route_index + 1]:
-                if not e.startswith(":"):
-                    traversed.add(e)
+        # ── Build exact ordered edges traversed since the previous step ──────
+        route_sig = (route[0], route[-1], len(route)) if route else ("", "", 0)
+        if route_index is not None and route_index >= 0 and route:
+            if route_sig == veh.last_route_sig and 0 <= veh.last_route_index <= route_index:
+                lb_start = veh.last_route_index
+            else:
+                lb_start = max(0, route_index - FALLBACK_LOOKBACK)
+            step_edges = [
+                e for e in route[lb_start : min(len(route), route_index + 1)]
+                if not e.startswith(":")
+            ]
+        else:
+            step_edges = []
 
-        # Update last_road_id for the next step
+        if not step_edges or step_edges[-1] != current_edge:
+            step_edges.append(current_edge)
+
+        traversed: Set[str] = set(step_edges)
+        first_pos: Dict[str, int] = {}
+        for idx_e, eid in enumerate(step_edges):
+            if eid not in first_pos:
+                first_pos[eid] = idx_e
+
+        veh.last_route_sig = route_sig
+        veh.last_route_index = route_index if (route_index is not None and route_index >= 0) else -1
         veh.last_road_id = current_edge
 
-        # ---- check pickups ----
+        # ---- check pickups (board ready riders or park/dwell all co-travelers) ----
         vehicle_pulled_over = False
+        newly_boarded_pos: Dict[str, int] = {}
+        park_candidates: List[Tuple[Passenger, bool]] = []
+
         for pid in list(veh.assigned_passengers):
             p = passengers_by_id.get(pid)
-            if p is None or p.completed or p.rejected:
+            if p is None or p.completed or p.rejected or p.pickup_edge is None:
                 continue
-            if p.pickup_edge is None:
+            if p.pickup_edge not in traversed:
                 continue
-            if p.pickup_edge in traversed:
-                if p.t_pickup_veh_arrived is None:
-                    p.t_pickup_veh_arrived = sim_time
 
-                is_ready = (
-                    (p.logical_state in ("waiting_at_pickup", "waiting_leg2"))
-                    or (p.raw.get("transfer_stage") == "waiting_leg2")
-                    or (p.pickup_ready_time is not None and sim_time >= p.pickup_ready_time)
+            if p.t_pickup_veh_arrived is None:
+                p.t_pickup_veh_arrived = sim_time
+
+            is_ready = (
+                (p.logical_state in ("waiting_at_pickup", "waiting_leg2"))
+                or (p.raw.get("transfer_stage") == "waiting_leg2")
+                or (p.pickup_ready_time is not None and sim_time >= p.pickup_ready_time)
+            )
+
+            if is_ready and DWELL_TIME_S <= 0.0:
+                _board_passenger_on_vehicle(veh, p, sim_time)
+                boarded_pids.append(pid)
+                newly_boarded_pos[pid] = first_pos.get(p.pickup_edge, len(step_edges) - 1)
+                log_detail(
+                    f"  [BOARD]  t={sim_time:6.0f}s  vehicle={vid:5s}  passenger={pid:6s}  "
+                    f"edge={p.pickup_edge}{'  (logical)' if p.is_logical else ''}"
                 )
+            else:
+                park_candidates.append((p, is_ready))
 
-                if is_ready:
-                    if DWELL_TIME_S > 0.0:
-                        veh.is_virtually_parked = True
-                        veh.park_edge = p.pickup_edge
-                        veh.park_timestamp = sim_time
-                        veh.park_resume_time = max(getattr(veh, "park_resume_time", 0.0) or 0.0, sim_time + DWELL_TIME_S)
-                        veh.park_is_dwell = True
-                        if not hasattr(veh, "park_waiting_pids"):
-                            veh.park_waiting_pids = []
-                        if pid not in veh.park_waiting_pids:
-                            veh.park_waiting_pids.append(pid)
-                        try:
-                            traci.vehicle.remove(vid)
-                        except Exception:
-                            pass
-                        log_detail(
-                            f"  [DWELL-PICKUP] t={sim_time:6.0f}s vehicle={vid:5s} edge={p.pickup_edge} "
-                            f"dwell={DWELL_TIME_S:.1f}s passenger={pid}"
-                        )
-                        vehicle_pulled_over = True
-                        break
-
-                    _board_passenger_on_vehicle(veh, p, sim_time)
-                    boarded_pids.append(pid)
+        if park_candidates:
+            veh.is_virtually_parked = True
+            veh.park_edge = current_edge
+            veh.park_timestamp = sim_time
+            if not hasattr(veh, "park_waiting_pids") or veh.park_waiting_pids is None:
+                veh.park_waiting_pids = []
+            max_resume = getattr(veh, "park_resume_time", 0.0) or 0.0
+            all_ready = True
+            for p_cand, cand_ready in park_candidates:
+                cpid = p_cand.raw["id"]
+                if cpid not in veh.park_waiting_pids:
+                    veh.park_waiting_pids.append(cpid)
+                if cand_ready:
+                    max_resume = max(max_resume, sim_time + DWELL_TIME_S)
                     log_detail(
-                        f"  [BOARD]  t={sim_time:6.0f}s  vehicle={vid:5s}  passenger={pid:6s}  "
-                        f"edge={p.pickup_edge}{'  (logical)' if p.is_logical else ''}"
+                        f"  [DWELL-PICKUP] t={sim_time:6.0f}s vehicle={vid:5s} edge={p_cand.pickup_edge} "
+                        f"dwell={DWELL_TIME_S:.1f}s passenger={cpid}"
                     )
                 else:
-                    veh.is_virtually_parked = True
-                    veh.park_edge = p.pickup_edge
-                    veh.park_timestamp = sim_time
-                    veh.park_is_dwell = False
-                    ready_t = p.pickup_ready_time if p.pickup_ready_time is not None else sim_time
-                    veh.park_resume_time = max(getattr(veh, 'park_resume_time', 0.0) or 0.0, ready_t + DWELL_TIME_S)
-                    if not hasattr(veh, 'park_waiting_pids'):
-                        veh.park_waiting_pids = []
-                    if pid not in veh.park_waiting_pids:
-                        veh.park_waiting_pids.append(pid)
-
-                    try:
-                        traci.vehicle.remove(vid)
-                    except Exception:
-                        pass
-
+                    all_ready = False
+                    ready_t = p_cand.pickup_ready_time if p_cand.pickup_ready_time is not None else sim_time
+                    max_resume = max(max_resume, ready_t + DWELL_TIME_S)
                     wait_sec = ready_t - sim_time
-                    log_detail(f"  [VIRTUAL-PARK] t={sim_time:6.0f}s vehicle={vid:5s} pulled off-road at {p.pickup_edge}, waiting {wait_sec:.1f}s for passenger={pid}")
-                    vehicle_pulled_over = True
-                    break
+                    log_detail(
+                        f"  [VIRTUAL-PARK] t={sim_time:6.0f}s vehicle={vid:5s} pulled off-road at "
+                        f"{current_edge}, waiting {wait_sec:.1f}s for passenger={cpid}"
+                    )
+            veh.park_resume_time = max_resume
+            veh.park_is_dwell = all_ready and (DWELL_TIME_S > 0.0)
+            try:
+                traci.vehicle.remove(vid)
+            except Exception:
+                pass
+            vehicle_pulled_over = True
 
         if vehicle_pulled_over:
             continue
@@ -2231,16 +2354,20 @@ def detect_pickups_and_dropoffs(vehicles: Dict[str, VehicleState],
         needs_dropoff_dwell = False
         for pid in list(veh.onboard_passengers):
             p = passengers_by_id.get(pid)
-            if p is None or p.completed or p.rejected:
+            if p is None or p.completed or p.rejected or p.dropoff_edge is None:
                 continue
-            if p.dropoff_edge is None:
+            if p.dropoff_edge not in traversed:
                 continue
-            if p.dropoff_edge in traversed:
-                counted_final, needs_dwell = _handle_passenger_deboard(net, veh, p, sim_time)
-                if counted_final:
-                    dropped_pids.append(pid)
-                if needs_dwell:
-                    needs_dropoff_dwell = True
+            # Never instant-drop on the same micro-step as boarding unless dropoff appears strictly after pickup
+            if pid in newly_boarded_pos:
+                b_pos = newly_boarded_pos[pid]
+                if not any(step_edges[idx] == p.dropoff_edge for idx in range(b_pos + 1, len(step_edges))):
+                    continue
+            counted_final, needs_dwell = _handle_passenger_deboard(net, veh, p, sim_time)
+            if counted_final:
+                dropped_pids.append(pid)
+            if needs_dwell:
+                needs_dropoff_dwell = True
 
         if needs_dropoff_dwell and (veh.onboard_passengers or veh.assigned_passengers):
             veh.is_virtually_parked = True
@@ -2320,6 +2447,8 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
             veh.park_edge = safe_edge
             veh.current_route = [safe_edge]
             veh.planned_route = [safe_edge]
+            veh.planned_event_order = []
+            _reset_route_tracking(veh)
             veh.immortality_until = 0.0
             veh._respawn_time = 0.0
             veh.delta_used = 0.0
@@ -2336,31 +2465,27 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
             if safe_drop_edge.startswith(":"):
                 safe_drop_edge = _FALLBACK_SAFE_EDGE
 
-        # 1. Rescue Onboard Passengers (Dropoff failure)
+        # 1. Rescue Onboard Passengers (measure current leg duration so Leg-2 riders retain full budget)
         for pid in list(veh.onboard_passengers):
             p = passengers_by_id.get(pid)
             if not p or p.completed or p.rejected:
                 continue
-                
-            # If they've been in the car significantly longer than ideal
-            time_in_car = sim_time - (p.t_boarded or sim_time)
-            # Allow passengers to sit in realistic traffic without being aggressively evicted.
-            # Only trigger a deadlock evacuation if they have been trapped in the vehicle 
-            # for over 1.5 hours (5400 seconds), which indicates a true simulation bug rather than traffic.
+
+            leg_start = p.t_boarded_current_leg if p.t_boarded_current_leg is not None else p.t_boarded
+            time_in_car = sim_time - (leg_start if leg_start is not None else sim_time)
             max_allowed_time = 5400.0
-            
+
             if time_in_car > max_allowed_time:
-                # The vehicle is stuck or looping. Evacuate them!
                 veh.onboard_passengers.remove(pid)
                 veh.evacuated_passengers.append(pid)
                 p.evacuated = True
                 p.rejected = True
                 p.rejection_reason = "deadlock_timeout_onboard"
                 forced_rejections.append(p)
-                if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer"):
+                if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                     _transfer_sm.on_leg2_stranded(p.raw, sim_time)
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
-                
+
                 log_detail(f"  [RESCUE-EVAC] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s} "
                            f"edge={safe_drop_edge} (Evacuated due to deadlock)")
 
@@ -2369,9 +2494,7 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
             p = passengers_by_id.get(pid)
             if not p or p.completed or p.rejected:
                 continue
-            
-            # If they've been waiting for this specific vehicle for > 1.5 hours, 
-            # the vehicle is truly deadlocked and won't ever arrive.
+
             time_waiting = sim_time - (p.t_assigned or float(p.raw["t_req"]))
             if time_waiting > 5400.0:
                 veh.assigned_passengers.remove(pid)
@@ -2380,7 +2503,7 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
                 p.rejected = True
                 p.rejection_reason = "vehicle_deadlocked_before_pickup"
                 forced_rejections.append(p)
-                if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer"):
+                if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                     _transfer_sm.on_leg2_stranded(p.raw, sim_time)
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                 log_detail(f"  [RESCUE-REJECT] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s} "
@@ -2799,91 +2922,52 @@ def maybe_extend_vehicle(net, real_edges, veh: VehicleState, sim_time: float,
             remaining = route[idx:]
             if not remaining or remaining[0] != current_edge:
                 remaining = [current_edge] + [e for e in remaining if e != current_edge]
-        if len(remaining) <= 50 and sim_time >= veh.immortality_until:
-            cur_to_node = net.getEdge(current_edge).getToNode()
-            cx, cy = cur_to_node.getCoord()
+        ordered_waypoints = _build_ordered_waypoints(veh, passengers_by_id, exclude_edge=current_edge)
 
-            # Build the list of pending pickup edges (assigned passengers).
-            # Always include these — the vehicle must visit them to board
-            # the passengers, regardless of normal or cooldown mode.
-            pending_pickups = []
-            for pid in veh.assigned_passengers:
-                p = passengers_by_id.get(pid)
-                if p is not None and not p.completed and not p.rejected and p.pickup_edge:
-                    if p.pickup_edge not in pending_pickups and p.pickup_edge != current_edge:
-                        pending_pickups.append(p.pickup_edge)
-
-            # Build the list of pending dropoff edges from currently onboard
-            # passengers.  We MUST visit these, otherwise onboard passengers
-            # ride forever.
-            pending_dropoffs = []
-            for pid in veh.onboard_passengers:
-                p = passengers_by_id.get(pid)
-                if p is not None and not p.completed and p.dropoff_edge:
-                    if p.dropoff_edge not in pending_dropoffs and p.dropoff_edge != current_edge:
-                        pending_dropoffs.append(p.dropoff_edge)
-
-            # Also include dropoff edges for assigned passengers (they'll
-            # board at their pickup edge en route).
-            for pid in veh.assigned_passengers:
-                p = passengers_by_id.get(pid)
-                if p is not None and not p.completed and not p.rejected and p.dropoff_edge:
-                    if p.dropoff_edge not in pending_dropoffs and p.dropoff_edge != current_edge:
-                        pending_dropoffs.append(p.dropoff_edge)
-
-            all_waypoints = pending_pickups + pending_dropoffs
-
-            if all_waypoints:
-                try:
-                    set_vehicle_route(veh.vid, all_waypoints)
-                    new_route = list(traci.vehicle.getRoute(veh.vid))
-                except Exception as e:
-                    if "RoutingFailedError" in str(e):
-                        veh.evacuate_needed = True
-                    log_detail(f"  [WARN] maybe_extend_vehicle failed routing for {veh.vid}: {e}")
-                    new_route = all_waypoints
-
-                label = "EXTEND-STOPS"
-                log_detail(f"  [{label}] t={sim_time:6.0f}s  vehicle={veh.vid:5s}  "
-                      f"routing through {len(pending_pickups)} pickups + "
-                      f"{len(pending_dropoffs)} dropoffs")
-
-            else:
-                # Rule D (Clean Terminus Re-Parking & Zero Empty Cruising):
-                # If performing an equilibrium rebalance move with remaining edges > 2, continue driving to target.
-                if getattr(veh, "rebalance_target_trunk", None) is not None and len(remaining) > 2 and not cooldown_mode:
-                    veh.immortality_until = sim_time + 10.0
-                    return
-
-                # Otherwise enter Virtual Parking locally with zero empty VKT
-                veh.is_virtually_parked = True
-                veh.park_edge = current_edge
-                veh.park_timestamp = sim_time
-                veh.park_is_dwell = False
-                veh.is_rebalancing = False
-                veh.rebalance_target_trunk = None
-                try:
-                    traci.vehicle.remove(veh.vid)
-                except Exception:
-                    pass
-                veh.immortality_until = sim_time + 10.0
-                veh.delta_used = 0.0
+        if ordered_waypoints:
+            needs_reroute = (len(remaining) <= 5) or (not _waypoints_covered_in_order(remaining, ordered_waypoints))
+            if not needs_reroute or sim_time < veh.immortality_until:
                 return
-            
-            # Refresh the vehicle's route from SUMO (it may differ from new_route)
+
             try:
+                set_vehicle_route(veh.vid, ordered_waypoints)
                 actual_route = list(traci.vehicle.getRoute(veh.vid))
                 veh.current_route = actual_route
                 veh.planned_route = actual_route
+                _reset_route_tracking(veh)
+                log_detail(
+                    f"  [EXTEND-STOPS] t={sim_time:6.0f}s  vehicle={veh.vid:5s}  "
+                    f"preserving ordered waypoints ({len(ordered_waypoints)} stops)"
+                )
+            except Exception as e:
+                if "RoutingFailedError" in str(e):
+                    veh.evacuate_needed = True
+                log_detail(f"  [WARN] maybe_extend_vehicle failed routing for {veh.vid}: {e}")
+
+            veh.immortality_until = sim_time + 10.0
+            return
+
+        if len(remaining) <= 50 and sim_time >= veh.immortality_until:
+            # Rule D (Clean Terminus Re-Parking & Zero Empty Cruising):
+            if getattr(veh, "rebalance_target_trunk", None) is not None and len(remaining) > 2 and not cooldown_mode:
+                veh.immortality_until = sim_time + 10.0
+                return
+
+            veh.is_virtually_parked = True
+            veh.park_edge = current_edge
+            veh.park_timestamp = sim_time
+            veh.park_is_dwell = False
+            veh.is_rebalancing = False
+            veh.rebalance_target_trunk = None
+            veh.planned_event_order = []
+            _reset_route_tracking(veh)
+            try:
+                traci.vehicle.remove(veh.vid)
             except Exception:
                 pass
-            # Per PDF: δ_v(t) ≤ Δmax_v must remain binding while passengers
-            # are onboard.  Only reset the detour budget when the vehicle is
-            # empty (no onboard or pending passengers), i.e. when the base
-            # route reference genuinely resets to a fresh corridor.
-            if not veh.onboard_passengers and not veh.assigned_passengers:
-                veh.delta_used = 0.0
             veh.immortality_until = sim_time + 10.0
+            veh.delta_used = 0.0
+            return
     except Exception:
         return
 
@@ -2961,7 +3045,8 @@ def run_equilibrium_rebalancing_step(
                     xy = _get_edge_coord(net, edge)
                 except Exception:
                     continue
-            curr_trunk = next(iter(_trunk_edge_index.get(edge, ())), None)
+            t_cand = _trunk_edge_index.get(edge)
+            curr_trunk = min(t_cand) if t_cand else None
             donor_candidates.append({
                 "vid": vid,
                 "park_edge": edge,
@@ -3058,25 +3143,7 @@ def _route_vehicle_to_pending_stops(net, real_edges, vid: str,
     if not current_edge or current_edge.startswith(":"):
         return
 
-    # Collect waypoints: pickups first, then dropoffs
-    waypoints: List[str] = []
-
-    # Assigned-but-not-boarded passengers: visit their pickup edges first
-    for pid in list(veh.assigned_passengers):
-        p = passengers_by_id.get(pid)
-        if p and not p.completed and not p.rejected and p.pickup_edge:
-            if p.pickup_edge not in waypoints:
-                waypoints.append(p.pickup_edge)
-
-    # Onboard passengers: visit their dropoff edges
-    # Also include assigned passengers' dropoff edges (they'll board en route)
-    all_pids_needing_dropoff = list(veh.onboard_passengers) + list(veh.assigned_passengers)
-    for pid in all_pids_needing_dropoff:
-        p = passengers_by_id.get(pid)
-        if p and not p.completed and not p.rejected and p.dropoff_edge:
-            if p.dropoff_edge not in waypoints:
-                waypoints.append(p.dropoff_edge)
-
+    waypoints = _build_ordered_waypoints(veh, passengers_by_id, exclude_edge=current_edge)
     if not waypoints:
         return
 
@@ -3086,6 +3153,7 @@ def _route_vehicle_to_pending_stops(net, real_edges, vid: str,
             set_vehicle_route(vid, waypoints)
             veh.current_route = list(stitched)
             veh.planned_route = list(stitched)
+            _reset_route_tracking(veh)
         except Exception:
             pass
 
@@ -3220,18 +3288,15 @@ def run_cooldown_phase(net, real_edges, vehicles: Dict[str, VehicleState],
             if active_leg2:
                 _route_cache.clear()
                 cd_assignments = rescue_stranded_passengers(
-                    net, node_coords, vehicles, active_leg2, weights, passengers_by_id
+                    net, node_coords, vehicles, active_leg2, weights, passengers_by_id, sim_time=current_time
                 )
                 for vid, best in cd_assignments:
                     veh = vehicles[vid]
                     waypoints = []
                     for et, pid in best["event_order"]:
-                        waypoints.append(
-                            best["stop_assignment"][pid]["pickup_edge" if et == "P" else "dropoff_edge"]
-                        )
-                    tail_edge = best["route"][-1] if best["route"] else None
-                    if tail_edge and (not waypoints or tail_edge != waypoints[-1]):
-                        waypoints.append(tail_edge)
+                        w_edge = best["stop_assignment"][pid]["pickup_edge" if et == "P" else "dropoff_edge"]
+                        if not waypoints or waypoints[-1] != w_edge:
+                            waypoints.append(w_edge)
                     try:
                         if getattr(veh, "is_virtually_parked", False):
                             r_id = ensure_static_edge_route(veh.park_edge)
@@ -3241,6 +3306,8 @@ def run_cooldown_phase(net, real_edges, vehicles: Dict[str, VehicleState],
                         veh.park_is_dwell = False
                         veh.current_route = list(best["route"])
                         veh.planned_route = list(best["route"])
+                        veh.planned_event_order = list(best["event_order"])
+                        _reset_route_tracking(veh)
                         veh.delta_used += float(best["delta_new"])
                         for p in best["subset"]:
                             pid = p.raw["id"]
@@ -3444,7 +3511,7 @@ class TimeBinMetricsTracker:
                     step_vkt_km: float = 0.0, step_empty_vkt_km: float = 0.0,
                     step_pax_km: float = 0.0, step_compute_ms: float = 0.0,
                     step_teleports: int = 0, transfer_telemetry=None):
-        bin_idx = int((current_time % 86400) // 1800)
+        bin_idx = 47 if (86400.0 <= current_time < 86460.0 and self.active_bin == 47) else int((current_time % 86400) // 1800)
         if bin_idx != self.active_bin and self.active_bin >= 0:
             self._finalize_bin(self.active_bin)
             self._init_bin_accumulators(bin_idx)
@@ -3797,16 +3864,17 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
     completed = sum(1 for p in passengers if p.completed)
     rejected = sum(1 for p in passengers if p.rejected)
     evacuated = sum(1 for p in passengers if getattr(p, 'evacuated', False))
-    pending = sum(1 for p in passengers if not p.assigned and not p.rejected and not p.completed)
+    unfinished_in_transit = sum(1 for p in passengers if p.assigned and not p.completed and not p.rejected)
+    pending = max(0, total_requests - completed - rejected)
     service_rate_pct = (completed / total_requests * 100.0) if total_requests > 0 else 0.0
 
     waits = [p.t_boarded - float(p.raw["t_req"]) for p in passengers if p.t_boarded is not None]
     trips = [
         (p.total_ivtt_s if p.total_ivtt_s > 0.0 else (p.t_deboarded - p.t_boarded))
         for p in passengers
-        if (p.total_ivtt_s > 0.0 or (p.t_deboarded is not None and p.t_boarded is not None))
+        if p.completed and (p.total_ivtt_s > 0.0 or (p.t_deboarded is not None and p.t_boarded is not None))
     ]
-    journeys = [p.t_completed - float(p.raw["t_req"]) for p in passengers if p.t_completed is not None]
+    journeys = [p.t_completed - float(p.raw["t_req"]) for p in passengers if p.completed and p.t_completed is not None]
     detour_ratios = [
         (p.total_ivtt_s / float(p.raw["T_ideal"]))
         for p in passengers
@@ -3840,6 +3908,7 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         "rejected_requests": rejected,
         "evacuated_requests": evacuated,
         "pending_requests": pending,
+        "unfinished_in_transit": unfinished_in_transit,
         "service_rate_pct": round(service_rate_pct, 2),
         "direct_completed": n_direct,
         "transfer_2hop_completed": n_transfer,
@@ -3853,9 +3922,11 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         "median_wait_s": round(float(np.median(waits)), 2) if waits else 0.0,
         "p95_wait_s": round(float(np.percentile(waits, 95)), 2) if waits else 0.0,
         "mean_ivtt_s": round(float(np.mean(trips)), 2) if trips else 0.0,
+        "median_ivtt_s": round(float(np.median(trips)), 2) if trips else 0.0,
         "p95_ivtt_s": round(float(np.percentile(trips, 95)), 2) if trips else 0.0,
         "mean_journey_s": round(float(np.mean(journeys)), 2) if journeys else 0.0,
         "mean_detour_ratio": round(float(np.mean(detour_ratios)), 3) if detour_ratios else 0.0,
+        "median_detour_ratio": round(float(np.median(detour_ratios)), 3) if detour_ratios else 0.0,
         "p95_detour_ratio": round(float(np.percentile(detour_ratios, 95)), 3) if detour_ratios else 0.0,
         "mean_walk_m": round(float(np.mean(walks_m)), 1) if walks_m else 0.0,
         "mean_step_compute_ms": round(float(kpis.get("mean_step_compute_ms", 0.0)), 2),
@@ -3875,12 +3946,12 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         f.write("## Primary Physical ITS Metrics\n")
         f.write(f"- Total Requests: {total_requests}\n")
         f.write(f"- Completed Requests: {completed} ({service_rate_pct:.2f}% service rate)\n")
-        f.write(f"- Rejected Requests: {rejected} | Evacuated: {evacuated} | Pending: {pending}\n")
+        f.write(f"- Rejected Requests: {rejected} | Evacuated: {evacuated} | Pending: {pending} (In-Transit: {unfinished_in_transit})\n")
         f.write(f"- Total Fleet VKT: {total_vkt:.2f} km | Empty VKT: {empty_vkt:.2f} km ({empty_vkt_pct:.2f}%)\n")
         f.write(f"- Passenger-km: {pax_km:.2f} km | Veh-km / Pax-km: {vkm_per_pkm:.3f}\n")
         f.write(f"- Wait Time: Mean {summary_payload['mean_wait_s']:.1f}s | Median {summary_payload['median_wait_s']:.1f}s | P95 {summary_payload['p95_wait_s']:.1f}s\n")
-        f.write(f"- In-Vehicle Travel Time: Mean {summary_payload['mean_ivtt_s']:.1f}s | P95 {summary_payload['p95_ivtt_s']:.1f}s\n")
-        f.write(f"- Detour Ratio: Mean {summary_payload['mean_detour_ratio']:.3f}x | P95 {summary_payload['p95_detour_ratio']:.3f}x\n")
+        f.write(f"- In-Vehicle Travel Time: Mean {summary_payload['mean_ivtt_s']:.1f}s | Median {summary_payload['median_ivtt_s']:.1f}s | P95 {summary_payload['p95_ivtt_s']:.1f}s\n")
+        f.write(f"- Detour Ratio: Mean {summary_payload['mean_detour_ratio']:.3f}x | Median {summary_payload['median_detour_ratio']:.3f}x | P95 {summary_payload['p95_detour_ratio']:.3f}x\n")
         f.write(f"- Mean Walk Distance: {summary_payload['mean_walk_m']:.1f} m\n")
         f.write(f"- Mean Dispatch Compute Time / 30s step: {summary_payload['mean_step_compute_ms']:.2f} ms\n")
         f.write(f"- Total SUMO Teleports: {summary_payload['total_teleports']}\n")
@@ -4262,6 +4333,8 @@ def main():
                                 veh.park_timestamp = _micro_time
                                 veh.is_rebalancing = False
                                 veh.rebalance_target_trunk = None
+                                veh.planned_event_order = []
+                                _reset_route_tracking(veh)
                                 try:
                                     traci.vehicle.remove(vid)
                                 except Exception:
@@ -4327,6 +4400,7 @@ def main():
                         if p and not p.completed and not p.rejected:
                             p.assigned = False
                             p.assigned_vehicle = None
+                        remove_pickup_walker(pid)
                     a_veh.assigned_passengers = []
 
                     a_veh.is_virtually_parked = True
@@ -4337,6 +4411,8 @@ def main():
                     a_veh.rebalance_target_trunk = None
                     a_veh.current_route = [dest_edge]
                     a_veh.planned_route = [dest_edge]
+                    a_veh.planned_event_order = []
+                    _reset_route_tracking(a_veh)
                     a_veh.immortality_until = 0.0
                     a_veh._respawn_time = 0.0
                     a_veh.delta_used = 0.0
@@ -4422,7 +4498,7 @@ def main():
             p_new.append(p_obj)
             p_new_ids.add(pid)
 
-        for pid in list(active_pids):
+        for pid in sorted(list(active_pids)):
             p = passengers_by_id[pid]
             if p.completed or p.rejected:
                 active_pids.discard(pid)
@@ -4464,7 +4540,7 @@ def main():
 
         p_active = [
             passengers_by_id[pid]
-            for pid in active_pids
+            for pid in sorted(active_pids)
             if not passengers_by_id[pid].assigned
             and not passengers_by_id[pid].rejected
             and not passengers_by_id[pid].completed
@@ -4501,14 +4577,9 @@ def main():
 
             waypoints = []
             for et, pid in best["event_order"]:
-                if et == "P":
-                    waypoints.append(best["stop_assignment"][pid]["pickup_edge"])
-                else:
-                    waypoints.append(best["stop_assignment"][pid]["dropoff_edge"])
-
-            tail_edge = best["route"][-1] if best["route"] else None
-            if tail_edge and (not waypoints or tail_edge != waypoints[-1]):
-                waypoints.append(tail_edge)
+                w_edge = best["stop_assignment"][pid]["pickup_edge" if et == "P" else "dropoff_edge"]
+                if not waypoints or waypoints[-1] != w_edge:
+                    waypoints.append(w_edge)
 
             try:
                 if getattr(veh, 'is_virtually_parked', False):
@@ -4544,6 +4615,8 @@ def main():
 
             veh.current_route = list(best["route"])
             veh.planned_route = list(best["route"])
+            veh.planned_event_order = list(best["event_order"])
+            _reset_route_tracking(veh)
             veh.delta_used += float(best["delta_new"])
 
             for p in best["subset"]:
@@ -4571,22 +4644,18 @@ def main():
             p for p in p_active
             if not p.assigned and not p.rejected and p.wait_remaining <= RESCUE_WAIT_THRESHOLD
         ]
-        stranded.sort(key=lambda p: (0 if p.raw.get("transfer_stage") == "waiting_leg2" else 1, p.wait_remaining))
+        stranded.sort(key=lambda p: (0 if p.raw.get("transfer_stage") == "waiting_leg2" else 1, p.wait_remaining, p.raw["id"]))
         rescue_assignments = rescue_stranded_passengers(
-            net, node_coords, vehicles, stranded, weights, passengers_by_id
+            net, node_coords, vehicles, stranded, weights, passengers_by_id, sim_time=current_time
         )
 
         for vid, best in rescue_assignments:
             veh = vehicles[vid]
             waypoints = []
             for et, pid in best["event_order"]:
-                if et == "P":
-                    waypoints.append(best["stop_assignment"][pid]["pickup_edge"])
-                else:
-                    waypoints.append(best["stop_assignment"][pid]["dropoff_edge"])
-            tail_edge = best["route"][-1] if best["route"] else None
-            if tail_edge and (not waypoints or tail_edge != waypoints[-1]):
-                waypoints.append(tail_edge)
+                w_edge = best["stop_assignment"][pid]["pickup_edge" if et == "P" else "dropoff_edge"]
+                if not waypoints or waypoints[-1] != w_edge:
+                    waypoints.append(w_edge)
             try:
                 if getattr(veh, 'is_virtually_parked', False):
                     r_id = ensure_static_edge_route(veh.park_edge)
@@ -4601,6 +4670,8 @@ def main():
                 continue
             veh.current_route = list(best["route"])
             veh.planned_route = list(best["route"])
+            veh.planned_event_order = list(best["event_order"])
+            _reset_route_tracking(veh)
             veh.delta_used += float(best["delta_new"])
             for p in best["subset"]:
                 pid = p.raw["id"]
@@ -4755,7 +4826,7 @@ def main():
     completed = sum(1 for p in passengers if p.completed)
     rejected = sum(1 for p in passengers if p.rejected)
     evacuated = sum(1 for p in passengers if getattr(p, 'evacuated', False))
-    pending = sum(1 for p in passengers if not p.assigned and not p.rejected and not p.completed)
+    pending = max(0, len(passengers) - completed - rejected)
 
     print("\n" + "=" * 72)
     print("Simulation complete.")

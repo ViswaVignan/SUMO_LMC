@@ -32,6 +32,7 @@ from ..corridor_geometry import (
     DEFAULT_MAX_CIRCUITY_RATIO,
     evaluate_bin_reachability,
     extract_edge_geometry_from_net,
+    split_tokenized_dict,
 )
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -238,6 +239,7 @@ def export_benchmark_tables(method_summaries: List[dict], out_dir: str) -> Tuple
         "method_key",
         "display_name",
         "day_type",
+        "eval_split",
         "evaluated_trips",
         "total_trunks",
         "avg_trunks_per_bin",
@@ -267,12 +269,14 @@ def run_benchmark(
     routes_dir: str = LMC_DIR,
     out_dir: str = DEFAULT_TABLES_DIR,
     strict_all_methods: bool = False,
+    eval_split: str = "val",
+    split_seed: int = 42,
 ):
     if sumolib is None:
         raise ImportError("sumolib is required to run offline benchmark comparison CLI.")
 
     print("=" * 95)
-    print("       UNIFIED 5-METHOD OFFLINE CORRIDOR BENCHMARK (STRICT FORWARD PROGRESSION)")
+    print(f"       UNIFIED 5-METHOD OFFLINE CORRIDOR BENCHMARK (SPLIT={eval_split.upper()})")
     print("=" * 95)
 
     print(f"[Init] Loading SUMO network: {net_xml}")
@@ -281,11 +285,16 @@ def run_benchmark(
 
     print(f"[Init] Loading tokenized trips: {trips_json}")
     with open(trips_json, "r", encoding="utf-8") as f:
-        trips_data = json.load(f)
+        raw_trips_data = json.load(f)
+
+    if eval_split == "val":
+        _, trips_data = split_tokenized_dict(raw_trips_data, split_seed=split_seed)
+    else:
+        trips_data = raw_trips_data
 
     weekday_trip_cnt = sum(len(trips_data.get(str(b), [])) for b in range(48))
     weekend_trip_cnt = sum(len(trips_data.get(str(b + 48), [])) for b in range(48))
-    print(f"[Init] Trips census: {weekday_trip_cnt:,} weekday + {weekend_trip_cnt:,} weekend = {weekday_trip_cnt + weekend_trip_cnt:,} total.")
+    print(f"[Init] Trips census ({eval_split}): {weekday_trip_cnt:,} weekday + {weekend_trip_cnt:,} weekend = {weekday_trip_cnt + weekend_trip_cnt:,} total.")
 
     specs = get_default_method_specs(routes_dir)
     flat_rows: List[dict] = []
@@ -328,6 +337,7 @@ def run_benchmark(
                 "method_key": spec["method_key"],
                 "display_name": spec["display_name"],
                 "day_type": day_label,
+                "eval_split": eval_split,
                 "evaluated_trips": reach["evaluated_trips"],
                 "total_trunks": audit["total_trunks"],
                 "avg_trunks_per_bin": audit["avg_trunks_per_bin"],
@@ -374,6 +384,8 @@ if __name__ == "__main__":
     parser.add_argument("--routes-dir", type=str, default=LMC_DIR)
     parser.add_argument("--out-dir", type=str, default=DEFAULT_TABLES_DIR)
     parser.add_argument("--strict-all-methods", action="store_true")
+    parser.add_argument("--eval-split", type=str, default="val", choices=["val", "all"])
+    parser.add_argument("--split-seed", type=int, default=42)
     args = parser.parse_args()
 
     run_benchmark(
@@ -382,4 +394,6 @@ if __name__ == "__main__":
         routes_dir=args.routes_dir,
         out_dir=args.out_dir,
         strict_all_methods=args.strict_all_methods,
+        eval_split=args.eval_split,
+        split_seed=args.split_seed,
     )

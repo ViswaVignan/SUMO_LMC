@@ -37,9 +37,9 @@ class TrajectoryDataset(Dataset):
 
     def __init__(self, tokenized_dict: dict):
         self.samples = []
-        for key, trips in tokenized_dict.items():
-            if key == "metadata":
-                continue
+        slice_keys = sorted((k for k in tokenized_dict.keys() if k != "metadata"), key=lambda k: int(k))
+        for key in slice_keys:
+            trips = tokenized_dict[key]
             slice_id = int(key)
             if slice_id >= 48:
                 day_type = 1
@@ -198,7 +198,8 @@ def evaluate_validation(
 
                         if has_valid_gt.any():
                             c_log_probs = torch.log_softmax(c_logits[has_valid_gt], dim=-1)
-                            gt_log_prob = (c_log_probs * gt_match[has_valid_gt].float()).sum(dim=1)
+                            # Zero-out masked/non-GT slots via masked_fill instead of multiplying -inf * 0.0 -> NaN
+                            gt_log_prob = c_log_probs.masked_fill(~gt_match[has_valid_gt], 0.0).sum(dim=1)
                             total_nll_topo += float((-gt_log_prob).sum().item())
                             total_road_valid_gt += int(has_valid_gt.sum().item())
 

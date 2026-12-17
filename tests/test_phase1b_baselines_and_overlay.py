@@ -251,18 +251,25 @@ class TestPhase1B(unittest.TestCase):
         edges, edge_lengths, edge_midpoints = _make_straight_corridor("bpe", coords, seg_len_m=250.0)
         valid_adj = {(edges[i], edges[i + 1]) for i in range(len(edges) - 1)}
 
-        paths = [list(edges) for _ in range(10)] + [["bpe_e0", "bpe_e0", "bpe_e0"] for _ in range(4)]
+        paths = (
+            [list(edges) for _ in range(10)]
+            + [["bpe_e0", "bpe_e0", "bpe_e0"] for _ in range(4)]
+            + [[f"u_e{i}" for i in range(8)]]  # 1-off unique trip (freq=1 < min_pair_freq=3)
+        )
+        u_lengths = {**edge_lengths, **{f"u_e{i}": 250.0 for i in range(8)}}
         cands = SpatialBPEBaseline.extract_slice_candidates(
             edge_paths=paths,
-            edge_lengths=edge_lengths,
+            edge_lengths=u_lengths,
             min_length_km=1.5,
             max_merges=50,
             min_pair_freq=3,
         )
         self.assertTrue(len(cands) >= 1)
+        # Bug 8 regression: unique 1-off raw trips must NOT be dumped directly as BPE candidates
+        self.assertNotIn([f"u_e{i}" for i in range(8)], cands)
         for corr in cands:
             self.assertEqual(len(corr), len(set(corr)))  # strictly loop-free
-            self.assertGreaterEqual(sum(edge_lengths[e] for e in corr) / 1000.0, 1.5)
+            self.assertGreaterEqual(sum(u_lengths[e] for e in corr) / 1000.0, 1.5)
             for i in range(len(corr) - 1):
                 self.assertIn((corr[i], corr[i + 1]), valid_adj)
 
@@ -301,6 +308,7 @@ class TestPhase1B(unittest.TestCase):
         self.assertNotIn("150681", src)
         self.assertNotIn("75,340", src)
         self.assertNotIn("75,341", src)
+        self.assertIn('default="val"', src)
 
         nb_e, nb_l, nb_m = _make_straight_corridor("nb", [(0.0, k * 250.0) for k in range(8)])
         outgoing = {nb_e[i]: {nb_e[i + 1]} for i in range(len(nb_e) - 1)}

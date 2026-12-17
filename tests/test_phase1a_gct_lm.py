@@ -29,6 +29,7 @@ from sumo_lmc.corridor_geometry import (
     load_boundary_config,
     points_in_polygon,
     sample_corridor_stations,
+    split_tokenized_dict,
 )
 
 HAS_TORCH = importlib.util.find_spec("torch") is not None
@@ -311,6 +312,34 @@ class TestPhase1ACore(unittest.TestCase):
         # [BOS, e1, e2] has 3 tokens -> road_len = 2 -> divide by 2**gamma
         self.assertAlmostEqual(fn(-4.0, 3, 0.7, has_bos=True), -4.0 / (2 ** 0.7), places=6)
         self.assertAlmostEqual(fn(-4.0, 3, 0.0, has_bos=True), -4.0, places=6)
+
+    def test_canonical_split_and_topo_masked_no_nan(self):
+        # Verify canonical integer slice order & disjoint 90/10 split
+        tok_dict = {
+            "10": [{"tokens": [1, 10, 11, 2], "id": i} for i in range(15)],
+            "2": [{"tokens": [1, 3, 4, 2], "id": 100 + i} for i in range(15)],
+        }
+        tr_a, va_a = split_tokenized_dict(tok_dict, split_seed=42)
+        tr_b, va_b = split_tokenized_dict(tok_dict, split_seed=42)
+        self.assertEqual(tr_a, tr_b)
+        self.assertEqual(va_a, va_b)
+        tr_ids = {x["id"] for k in tr_a for x in tr_a[k]}
+        va_ids = {x["id"] for k in va_a for x in va_a[k]}
+        self.assertTrue(tr_ids.isdisjoint(va_ids))
+        self.assertEqual(len(tr_ids) + len(va_ids), 30)
+        self.assertEqual(len(va_ids), 3)
+
+        # Bug 7 regression: (-inf) * 0.0 creates IEEE-754 NaN; masked_fill stays finite
+        with open(os.path.join(PROJECT_ROOT, "src/sumo_lmc/gct_lm/train.py"), encoding="utf-8") as tf:
+            train_src = tf.read()
+        self.assertIn("c_log_probs.masked_fill(~gt_match[has_valid_gt], 0.0).sum(dim=1)", train_src)
+        self.assertNotIn("(c_log_probs * gt_match[has_valid_gt].float())", train_src)
+
+        c_log_probs = np.array([[-0.5, -1.2, -np.inf]], dtype=np.float64)
+        gt_mask = np.array([[True, False, False]])
+        safe_val = float(np.where(gt_mask, c_log_probs, 0.0).sum())
+        self.assertTrue(math.isfinite(safe_val))
+        self.assertAlmostEqual(safe_val, -0.5, places=6)
 
 
 @unittest.skipUnless(HAS_TORCH, "PyTorch is not installed in this local environment")

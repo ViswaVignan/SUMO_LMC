@@ -31,6 +31,7 @@ try:
         evaluate_direct_coverage_mask,
         extract_edge_geometry_from_net,
         sample_corridor_stations,
+        split_tokenized_dict,
     )
 except ImportError:
     from corridor_geometry import (
@@ -43,6 +44,7 @@ except ImportError:
         evaluate_direct_coverage_mask,
         extract_edge_geometry_from_net,
         sample_corridor_stations,
+        split_tokenized_dict,
     )
 
 # ==============================================================================
@@ -342,6 +344,8 @@ def main():
     parser.add_argument("--num-workers", type=int, default=DEFAULT_NUM_WORKERS)
     parser.add_argument("--alpha", type=int, default=ALPHA)
     parser.add_argument("--min-length-km", type=float, default=MIN_TRUNK_LENGTH_KM)
+    parser.add_argument("--split-seed", type=int, default=42)
+    parser.add_argument("--use-full-data", action="store_true", help="Fit on 100% of trips instead of the 90% train split")
     args = parser.parse_args()
 
     if sumolib is None:
@@ -362,7 +366,12 @@ def main():
     token2edge = {str(k): v for k, v in vocab["token2edge"].items()}
 
     with open(args.trips_json, "r", encoding="utf-8") as f:
-        trips_by_slice = json.load(f)
+        full_trips_by_slice = json.load(f)
+
+    if args.use_full_data:
+        trips_by_slice = full_trips_by_slice
+    else:
+        trips_by_slice, _ = split_tokenized_dict(full_trips_by_slice, split_seed=args.split_seed)
 
     stem, _ = os.path.splitext(args.trips_json)
     meta_path = f"{stem}_metadata.json"
@@ -372,7 +381,8 @@ def main():
             raw_slice_counts = json.load(mf).get("raw_slice_counts", {})
 
     total_trips = sum(len(v) for k, v in trips_by_slice.items() if k != "metadata")
-    print(f"Loaded {total_trips:,} trips across 96 slices.")
+    split_tag = "100% full" if args.use_full_data else f"90% train split (seed={args.split_seed})"
+    print(f"Loaded {total_trips:,} trips across 96 slices [{split_tag}].")
 
     tasks = []
     for slice_id in range(96):

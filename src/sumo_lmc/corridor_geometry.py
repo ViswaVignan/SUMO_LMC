@@ -14,6 +14,11 @@ from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 import numpy as np
 
 try:
+    import torch
+except Exception:
+    torch = None
+
+try:
     from matplotlib.path import Path as MplPath
     _HAS_MPL_PATH = True
 except Exception:
@@ -770,3 +775,53 @@ def compute_corridor_demand_metadata(
         "station_spacing_m": float(station_spacing_m),
         "bins": result_bins,
     }
+
+
+def split_train_val_indices(total_samples: int, split_seed: int = 42) -> Tuple[List[int], List[int]]:
+    """
+    Canonical deterministic 90/10 train/validation split shared across GCT-LM,
+    TopoScan, Markov-1, Spatial-BPE, and out-of-sample offline evaluation.
+    Uses PyTorch randperm when torch is installed to guarantee 100% parity with
+    train.py (torch.utils.data.random_split), with pure NumPy fallback.
+    """
+    if total_samples < 2:
+        return list(range(total_samples)), []
+    val_size = min(total_samples - 1, max(1, int(0.10 * total_samples)))
+    train_size = total_samples - val_size
+    if torch is not None:
+        perm = torch.randperm(total_samples, generator=torch.Generator().manual_seed(int(split_seed))).tolist()
+    else:
+        rng = np.random.default_rng(int(split_seed))
+        perm = rng.permutation(total_samples).tolist()
+    return perm[:train_size], perm[train_size:]
+
+
+def split_tokenized_dict(tokenized_dict: dict, split_seed: int = 42) -> Tuple[dict, dict]:
+    """
+    Splits a 96-slice trajectory dictionary into disjoint (train_dict, val_dict)
+    in canonical integer slice order ("0".."95"), filtering valid trajectories
+    with len(tokens) >= 3 to match TrajectoryDataset exactly.
+    """
+    slice_keys = sorted((k for k in tokenized_dict.keys() if k != "metadata"), key=lambda k: int(k))
+    flat_samples: List[Tuple[str, object]] = []
+    train_dict: dict = {}
+    val_dict: dict = {}
+
+    for key in slice_keys:
+        out_key = str(key)
+        train_dict[out_key] = []
+        val_dict[out_key] = []
+        for item in tokenized_dict.get(key, []):
+            tokens = item["tokens"] if isinstance(item, dict) else item
+            if len(tokens) >= 3:
+                flat_samples.append((out_key, item))
+
+    train_idx, val_idx = split_train_val_indices(len(flat_samples), split_seed=split_seed)
+    for idx in train_idx:
+        out_key, item = flat_samples[idx]
+        train_dict[out_key].append(item)
+    for idx in val_idx:
+        out_key, item = flat_samples[idx]
+        val_dict[out_key].append(item)
+
+    return train_dict, val_dict

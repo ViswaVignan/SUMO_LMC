@@ -19,7 +19,7 @@ from .model import ABLATION_CONFIGS, GCTLM
 from .train import select_best_device, train_model
 from .beam_search import ConstrainedBeamSearchExtractor
 from .verify import verify_soft_routes, verify_transfer_overlay
-from ..corridor_geometry import evaluate_bin_reachability
+from ..corridor_geometry import evaluate_bin_reachability, split_tokenized_dict
 
 
 ABLATION_ORDER = [
@@ -221,6 +221,7 @@ def run_gct_lm_pipeline(
     print(f"[VERIFIED GATE 2]: Topological mask verified ({tokenizer.vocab_size} tokens, threads={eff_threads}).")
 
     modes_to_run = list(ABLATION_ORDER) if ablation == "all" else [ablation]
+    train_tokenized_dict, val_tokenized_dict = split_tokenized_dict(tokenized_dataset, split_seed=split_seed)
     ablation_rows = []
     full_checkpoint_path = None
     full_training_log = None
@@ -264,7 +265,7 @@ def run_gct_lm_pipeline(
         tiers = (0.60, 0.70, 0.80, 0.90, 0.95, 1.00) if is_full_mode else (1.00,)
 
         generated = extractor.generate_all_bins(
-            tokenized_dict=tokenized_dataset,
+            tokenized_dict=train_tokenized_dict,
             min_length_km=1.5,
             jaccard_threshold=0.70,
             coverage_tiers=tiers,
@@ -274,14 +275,14 @@ def run_gct_lm_pipeline(
             write_default_prod=is_full_mode,
         )
 
-        # Evaluate strict offline metrics (100% arterial pool = full extracted set per mode)
+        # Evaluate strict out-of-sample offline metrics on held-out 10% validation trips
         wkday_routes = generated[("weekday", 1.0)]
         wkday_overlay = generated[("weekday", "overlay_1.0")]
         wknd_routes = generated[("weekend", 1.0)]
         wknd_overlay = generated[("weekend", "overlay_1.0")]
 
-        wkday_stats = _evaluate_corridor_set_offline(wkday_routes, wkday_overlay, tokenized_dataset, extractor, day_offset=0)
-        wknd_stats = _evaluate_corridor_set_offline(wknd_routes, wknd_overlay, tokenized_dataset, extractor, day_offset=48)
+        wkday_stats = _evaluate_corridor_set_offline(wkday_routes, wkday_overlay, val_tokenized_dict, extractor, day_offset=0)
+        wknd_stats = _evaluate_corridor_set_offline(wknd_routes, wknd_overlay, val_tokenized_dict, extractor, day_offset=48)
 
         ablation_rows.append({
             "ablation": mode,

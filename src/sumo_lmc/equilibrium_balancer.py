@@ -612,7 +612,25 @@ class TransferExecutionStateMachine:
             self.telemetry.transfer_waits_s.append(float(p_raw.get("transfer_wait_s", 0.0)))
 
     def on_leg2_stranded(self, p_raw: dict, sim_time: float) -> None:
-        if p_raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer"):
+        if p_raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
             p_raw["transfer_stage"] = "stranded_leg2"
             p_raw["t_leg2_stranded"] = float(sim_time)
             self.telemetry.transfer_leg2_stranded += 1
+
+    def revert_unboarded_leg1(self, p_raw: dict) -> bool:
+        """
+        Reverts an unboarded waiting_leg1 passenger back to direct/fallback routing,
+        restoring their true final destination fields and adjusting planned telemetry.
+        """
+        if p_raw.get("transfer_stage") != "waiting_leg1":
+            return False
+        if "_final_dest_node" in p_raw:
+            p_raw["dest_node"] = p_raw.pop("_final_dest_node")
+            p_raw["dest_xy"] = p_raw.pop("_final_dest_xy")
+            p_raw["S_p_dropoff"] = p_raw.pop("_final_S_p_dropoff")
+            p_raw["dropoff_walk_dists"] = p_raw.pop("_final_dropoff_walk_dists")
+        p_raw["transfer_stage"] = "none"
+        p_raw["routing_mode"] = "fallback"
+        p_raw.pop("transfer_plan", None)
+        self.telemetry.transfer_planned = max(0, self.telemetry.transfer_planned - 1)
+        return True

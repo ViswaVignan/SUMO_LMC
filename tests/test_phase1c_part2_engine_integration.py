@@ -338,7 +338,8 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 self.assertEqual(resumed_early, [])
                 self.assertTrue(v_dwell.is_virtually_parked)
 
-                mock_traci.vehicle.setRoute.reset_mock()
+                mock_traci.vehicle.changeTarget.reset_mock()
+                mock_traci.vehicle.setVia.reset_mock()
                 # Dwell expired at t=315s -> re-injected via static route and boards rider
                 resumed_ok = eng.update_virtually_parked_vehicles(
                     {"v_dwell": v_dwell}, {pid_d: p_dwell}, sim_time=315.0
@@ -347,7 +348,7 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 self.assertFalse(v_dwell.is_virtually_parked)
                 self.assertIn(pid_d, v_dwell.onboard_passengers)
                 self.assertEqual(mock_traci.vehicle.add.call_args.args[1], "r_edge_e_curb")
-                mock_traci.vehicle.setRoute.assert_called_with("v_dwell", ["e_curb", "e_end"])
+                mock_traci.vehicle.changeTarget.assert_called_with("v_dwell", "e_end")
 
                 # 4. HEATUP_SEC (900s) clock-skew guard in choose_best_assignments
                 # Without subtracting HEATUP_SEC, traci.simulation.getTime() == 1800.0 would jump to bin "1".
@@ -440,6 +441,316 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 self.assertEqual(summary_data["veh_km_per_pax_km"], 0.75)
             finally:
                 eng.DWELL_TIME_S = orig_dwell
+
+    def test_post_run_forensic_bug_fixes(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            eng, mock_traci = _load_engine_with_mocks(tmpdir)
+            eng.RESULTS_DIR = tmpdir
+            eng.SUMMARY_MD_FILE = os.path.join(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.md")
+            eng._route_cache.clear()
+            eng._reduced_choices_cache.clear()
+            eng._transfer_telemetry = eng.TransferTelemetry()
+            eng._transfer_sm = eng.TransferExecutionStateMachine(eng._transfer_telemetry)
+            orig_dwell = eng.DWELL_TIME_S
+
+            try:
+                weights = {"alpha": 1.0, "beta": 0.001, "gamma": 1.0, "mu": 1.5, "lambda": 50.0}
+
+                class _FakeRoute:
+                    def __init__(self, edges, travelTime=30.0, length=300.0):
+                        self.edges = edges
+                        self.travelTime = travelTime
+                        self.length = length
+
+                # 1. Bug 1A/1C/5: disconnected segment rejected, onboard elapsed time enforced, subsidy lower bound safe
+                def _find_route(src, dst, vType="DEFAULT_VEHTYPE", routingMode=1):
+                    if dst == "e_disc" or src == "e_disc":
+                        return _FakeRoute([], 0.0, 0.0)
+                    if src == dst:
+                        return _FakeRoute([src], 0.0, 0.0)
+                    return _FakeRoute([src, dst], 60.0, 600.0)
+
+                mock_traci.simulation.findRoute.side_effect = _find_route
+                for nid, eid in (("n_p", "e_p"), ("n_d", "e_d"), ("n_disc", "e_disc"), ("n_o", "e_o"), ("n_od", "e_od")):
+                    eng._node_to_edge_cache[(nid, "passenger")] = eid
+
+                # Disconnected candidate must return None (never 0s/0m teleport)
+                eng._route_cache.clear()
+                v_emp = eng.VehicleState(vid="v_emp", capacity=4, delta_max=500.0, cost_per_km=1.0, speed_m_s=10.0, current_route=["e0", "e_tail"])
+                p_disc = eng.Passenger(
+                    raw={
+                        "id": "p_disc", "t_req": 0.0, "T_ideal": 100.0, "W_max": 600.0,
+                        "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_disc"],
+                        "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_disc": 0.0},
+                    },
+                    wait_remaining=600.0,
+                )
+                self.assertIsNone(
+                    eng.evaluate_subset(None, {}, v_emp, [p_disc], "e0", weights, {"p_disc": p_disc}, sim_time=100.0)
+                )
+
+                # Stale tail_edge removed & Pigouvian subsidy > 0 still evaluates cleanly
+                eng._route_cache.clear()
+                p_ok = eng.Passenger(
+                    raw={
+                        "id": "p_ok", "t_req": 0.0, "T_ideal": 100.0, "W_max": 600.0,
+                        "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                        "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                    },
+                    wait_remaining=600.0,
+                )
+                res_ok = eng.evaluate_subset(None, {}, v_emp, [p_ok], "e0", weights, {"p_ok": p_ok}, trunk_omega=0.8, sim_time=100.0)
+                self.assertIsNotNone(res_ok)
+                self.assertNotIn("e_tail", res_ok["route"])
+
+                # Onboard elapsed ride time prevents infinite chaining (2360s already onboard + 60s seg_tt = 2420s > 2400s cap)
+                eng._route_cache.clear()
+                p_old_onb = eng.Passenger(
+                    raw={"id": "p_onb", "t_req": 0.0, "T_ideal": 100.0},
+                    assigned=True, pickup_edge="e_o", dropoff_edge="e_od",
+                    pickup_node="n_o", dropoff_node="n_od",
+                    t_boarded=100.0, t_boarded_current_leg=100.0,
+                )
+                v_busy = eng.VehicleState(
+                    vid="v_busy", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0,
+                    onboard_passengers=["p_onb"], current_route=["e0", "e_od"],
+                )
+                self.assertIsNone(
+                    eng.evaluate_subset(
+                        None, {}, v_busy, [p_ok], "e0", weights,
+                        {"p_onb": p_old_onb, "p_ok": p_ok}, trunk_omega=0.8, sim_time=2460.0
+                    )
+                )
+
+                # 2. Bug 1B: maybe_extend_vehicle skips healthy route and preserves dropoff-first planned_event_order
+                eng.DWELL_TIME_S = 0.0
+                p1 = eng.Passenger(raw={"id": "p1", "t_req": 0.0, "T_ideal": 100.0}, dropoff_edge="e_d1")
+                p2 = eng.Passenger(raw={"id": "p2", "t_req": 0.0, "T_ideal": 100.0}, pickup_edge="e_p2", dropoff_edge="e_d2")
+                pax_map = {"p1": p1, "p2": p2}
+                v_ext = eng.VehicleState(
+                    vid="v_ext", capacity=4, delta_max=300.0, cost_per_km=1.0, speed_m_s=10.0,
+                    onboard_passengers=["p1"], assigned_passengers=["p2"],
+                    planned_event_order=[("D", "p1"), ("P", "p2"), ("D", "p2")],
+                )
+                mock_traci.vehicle.changeTarget.reset_mock()
+                mock_traci.vehicle.setVia.reset_mock()
+                mock_traci.vehicle.getRoadID.side_effect = lambda vid: "e0"
+                mock_traci.vehicle.getRoute.side_effect = lambda vid: ["e0", "e_d1", "e_p2", "e_d2", "e4", "e5", "e6"]
+                mock_traci.vehicle.getRouteIndex.side_effect = lambda vid: 0
+                eng.maybe_extend_vehicle(None, [], v_ext, 100.0, pax_map, live_vids_set={"v_ext"})
+                mock_traci.vehicle.changeTarget.assert_not_called()
+
+                mock_traci.vehicle.getRoute.side_effect = lambda vid: ["e0", "e1"]
+                eng.maybe_extend_vehicle(None, [], v_ext, 120.0, pax_map, live_vids_set={"v_ext"})
+                mock_traci.vehicle.setVia.assert_called_with("v_ext", ["e_d1", "e_p2"])
+                mock_traci.vehicle.changeTarget.assert_called_with("v_ext", "e_d2")
+
+                # 3. Bug 2A: Leg-2 deadlock check uses t_boarded_current_leg + counts onboard_leg2 in transfer_leg2_stranded
+                eng._transfer_telemetry = eng.TransferTelemetry()
+                eng._transfer_sm = eng.TransferExecutionStateMachine(eng._transfer_telemetry)
+                p_leg2_ok = eng.Passenger(
+                    raw={"id": "p_l2_ok", "t_req": 0.0, "T_ideal": 100.0, "transfer_stage": "onboard_leg2"},
+                    t_boarded=100.0, t_boarded_current_leg=5000.0,
+                )
+                p_leg2_stuck = eng.Passenger(
+                    raw={"id": "p_l2_bad", "t_req": 0.0, "T_ideal": 100.0, "transfer_stage": "onboard_leg2"},
+                    t_boarded=100.0, t_boarded_current_leg=100.0,
+                )
+                v_l2 = eng.VehicleState(
+                    vid="v_l2", capacity=4, delta_max=300.0, cost_per_km=1.0, speed_m_s=10.0,
+                    onboard_passengers=["p_l2_ok", "p_l2_bad"],
+                )
+                _, _, forced_rej = eng._rescue_stuck_vehicles_and_passengers(
+                    None, {"v_l2": v_l2}, {"p_l2_ok": p_leg2_ok, "p_l2_bad": p_leg2_stuck},
+                    sim_time=5600.0, live_vehicles={"v_l2"},
+                )
+                self.assertEqual([r.raw["id"] for r in forced_rej], ["p_l2_bad"])
+                self.assertFalse(p_leg2_ok.rejected)
+                self.assertEqual(eng._transfer_telemetry.transfer_leg2_stranded, 1)
+
+                # 4. Bug 3: detect_pickups_and_dropoffs prevents same-step 0s instant teleport-drop on prior history
+                p_inst = eng.Passenger(
+                    raw={"id": "p_inst", "t_req": 0.0, "T_ideal": 60.0},
+                    assigned=True, pickup_edge="e_pick", dropoff_edge="e_old_drop",
+                    assigned_vehicle="v_inst", logical_state="waiting_at_pickup", pickup_ready_time=0.0,
+                )
+                v_inst = eng.VehicleState(
+                    vid="v_inst", capacity=4, delta_max=300.0, cost_per_km=1.0, speed_m_s=10.0,
+                    assigned_passengers=["p_inst"],
+                )
+                mock_traci.vehicle.getRoadID.side_effect = lambda vid: "e_pick"
+                mock_traci.vehicle.getRoute.side_effect = lambda vid: ["e_old_drop", "e_pick", "e_next"]
+                mock_traci.vehicle.getRouteIndex.side_effect = lambda vid: 1
+                b_ids, d_ids = eng.detect_pickups_and_dropoffs(
+                    {"v_inst": v_inst}, {"p_inst": p_inst}, sim_time=200.0, net=None, live_vids_set={"v_inst"}
+                )
+                self.assertEqual(b_ids, ["p_inst"])
+                self.assertEqual(d_ids, [])
+                self.assertIn("p_inst", v_inst.onboard_passengers)
+                self.assertFalse(p_inst.completed)
+
+                # 5. Bug 4: Co-traveler curb dwell & multi-stop preservation on resume
+                eng.DWELL_TIME_S = 15.0
+                mock_traci.vehicle.remove.reset_mock()
+                mock_traci.vehicle.setVia.reset_mock()
+                mock_traci.vehicle.changeTarget.reset_mock()
+                pc1 = eng.Passenger(
+                    raw={"id": "pc1", "t_req": 0.0, "T_ideal": 60.0},
+                    assigned=True, pickup_edge="e_shared", dropoff_edge="e_d_first",
+                    assigned_vehicle="v_co", logical_state="waiting_at_pickup", pickup_ready_time=0.0,
+                )
+                pc2 = eng.Passenger(
+                    raw={"id": "pc2", "t_req": 0.0, "T_ideal": 60.0},
+                    assigned=True, pickup_edge="e_shared", dropoff_edge="e_d_second",
+                    assigned_vehicle="v_co", logical_state="waiting_at_pickup", pickup_ready_time=0.0,
+                )
+                v_co = eng.VehicleState(
+                    vid="v_co", capacity=4, delta_max=300.0, cost_per_km=1.0, speed_m_s=10.0,
+                    assigned_passengers=["pc1", "pc2"],
+                    planned_event_order=[("P", "pc1"), ("P", "pc2"), ("D", "pc1"), ("D", "pc2")],
+                )
+                mock_traci.vehicle.getRoadID.side_effect = lambda vid: "e_shared"
+                mock_traci.vehicle.getRoute.side_effect = lambda vid: ["e_shared", "e_d_first", "e_d_second"]
+                mock_traci.vehicle.getRouteIndex.side_effect = lambda vid: 0
+                eng.detect_pickups_and_dropoffs(
+                    {"v_co": v_co}, {"pc1": pc1, "pc2": pc2}, sim_time=300.0, net=None, live_vids_set={"v_co"}
+                )
+                self.assertEqual(v_co.park_waiting_pids, ["pc1", "pc2"])
+                mock_traci.vehicle.remove.assert_called_once_with("v_co")
+
+                resumed_co = eng.update_virtually_parked_vehicles(
+                    {"v_co": v_co}, {"pc1": pc1, "pc2": pc2}, sim_time=315.0
+                )
+                self.assertEqual(resumed_co, ["pc1", "pc2"])
+                mock_traci.vehicle.setVia.assert_called_with("v_co", ["e_d_first"])
+                mock_traci.vehicle.changeTarget.assert_called_with("v_co", "e_d_second")
+
+                # 6. Bug 6: Strict accounting conservation & medians exclude uncompleted riders
+                p_done = eng.Passenger(raw={"id": "p_done", "t_req": 0.0, "T_ideal": 50.0, "routing_mode": "direct"}, completed=True, total_ivtt_s=100.0)
+                p_rej = eng.Passenger(raw={"id": "p_rej", "t_req": 0.0, "T_ideal": 50.0}, rejected=True)
+                p_pend = eng.Passenger(raw={"id": "p_pend", "t_req": 0.0, "T_ideal": 50.0})
+                p_intransit = eng.Passenger(raw={"id": "p_tr", "t_req": 0.0, "T_ideal": 50.0}, assigned=True, total_ivtt_s=9999.0)
+                eng.write_summary_md(1.0, [p_done, p_rej, p_pend, p_intransit], {}, [], physical_kpis={})
+                sdata = json.loads(Path(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.json").read_text(encoding="utf-8"))
+                self.assertEqual(sdata["completed_requests"], 1)
+                self.assertEqual(sdata["rejected_requests"], 1)
+                self.assertEqual(sdata["pending_requests"], 2)
+                self.assertEqual(sdata["unfinished_in_transit"], 1)
+                self.assertEqual(
+                    sdata["completed_requests"] + sdata["rejected_requests"] + sdata["pending_requests"],
+                    sdata["total_requests"],
+                )
+                self.assertEqual(sdata["mean_ivtt_s"], 100.0)
+                self.assertEqual(sdata["median_ivtt_s"], 100.0)
+                self.assertEqual(sdata["median_detour_ratio"], 2.0)
+
+                # 7. Bug 2B: live transfer gate skips short (< 2500m) trips & starved hop2, and reverts waiting_leg1 before Phase-2 fallback
+                orig_routes = eng._dynamic_soft_routes
+                orig_idx = eng._trunk_edge_index
+                orig_eq = eng._equilibrium_controller
+                orig_tr = eng._transfer_router
+                try:
+                    class _FakeEdge:
+                        def __init__(self, eid, ncoord):
+                            self._eid = eid
+                            self._c = ncoord
+                        def getFromNode(self):
+                            nc = self._c
+                            class _N:
+                                def getID(self_inner): return f"n_{self._eid}"
+                                def getCoord(self_inner): return nc
+                            return _N()
+                        def getToNode(self):
+                            return self.getFromNode()
+
+                    class _FakeNet:
+                        def getEdge(self, eid):
+                            return _FakeEdge(eid, (0.0, 0.0))
+
+                    class _DummyTransferRouter:
+                        def route_passenger(self, origin_xy, dest_xy, time_bin, allow_transfers=True, direct_ideal_distance_m=None):
+                            return {
+                                "mode": "transfer",
+                                "hop1_trunk": 0,
+                                "hop2_trunk": 1,
+                                "transfer_egress_edge": "e_x1",
+                                "transfer_access_edge": "e_x2",
+                                "walk_distance_m": 50.0,
+                                "walk_time_s": 40.0,
+                            }
+
+                    eng._dynamic_soft_routes = {"0": [["e_t0"], ["e_t1"]]}
+                    eng._trunk_edge_index_bin = None
+                    eng._equilibrium_controller = None
+                    eng._transfer_router = _DummyTransferRouter()
+                    eng._transfer_telemetry = eng.TransferTelemetry()
+                    eng._transfer_sm = eng.TransferExecutionStateMachine(eng._transfer_telemetry)
+                    eng._edge_coord_cache["e_t0"] = (0.0, 0.0)
+                    eng._node_to_edge_cache.update({
+                        ("n_p", "passenger"): "e_p",
+                        ("n_d", "passenger"): "e_d",
+                        ("n_x1", "passenger"): "e_x1",
+                        ("n_x2", "passenger"): "e_x2",
+                    })
+
+                    v_t0 = eng.VehicleState(vid="v_t0", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0)
+                    mock_traci.vehicle.getIDList.return_value = ["v_t0"]
+                    mock_traci.vehicle.getRoadID.side_effect = lambda vid: "e_t0"
+
+                    # Short 1000m trip must bypass 2-hop transfer (MIN_LIVE_TRANSFER_DIST_M = 2500m)
+                    p_short = eng.Passenger(
+                        raw={
+                            "id": "p_short", "t_req": 0.0, "T_ideal": 120.0, "W_max": 600.0,
+                            "origin_xy": [0.0, 0.0], "dest_xy": [1000.0, 0.0], "ideal_dist_m": 1000.0,
+                            "origin_node": "n_p", "dest_node": "n_d",
+                            "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                            "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                        },
+                        wait_remaining=600.0,
+                    )
+                    # Even a 4000m trip must skip 2-hop transfer when hop2_trunk (1) has 0 supply,
+                    # and revert any stale waiting_leg1 before Phase-2 fallback assigns direct!
+                    p_starved = eng.Passenger(
+                        raw={
+                            "id": "p_starved", "t_req": 0.0, "T_ideal": 480.0, "W_max": 600.0,
+                            "origin_xy": [0.0, 0.0], "dest_xy": [4000.0, 0.0], "ideal_dist_m": 4000.0,
+                            "origin_node": "n_p", "dest_node": "n_d",
+                            "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                            "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                        },
+                        wait_remaining=600.0,
+                    )
+                    eng._transfer_sm.initialize_leg1(
+                        p_starved.raw,
+                        {"hop1_trunk": 99, "hop2_trunk": 1, "walk_distance_m": 50.0, "walk_time_s": 40.0},
+                        "n_x1", "n_x2", (10.0, 0.0), (20.0, 0.0), origin_bin="99",
+                    )
+
+                    assns = eng.choose_best_assignments(
+                        net=_FakeNet(), node_coords={"n_e_x1": (0.0, 0.0), "n_e_x2": (0.0, 0.0)},
+                        vehicles={"v_t0": v_t0},
+                        active_passengers=[p_short, p_starved],
+                        weights=weights,
+                        passengers_by_id={"p_short": p_short, "p_starved": p_starved},
+                        sim_time=10.0,
+                    )
+                    self.assertEqual(eng._transfer_telemetry.transfer_planned, 0)
+                    self.assertEqual(p_short.raw["routing_mode"], "fallback")
+                    self.assertEqual(p_starved.raw["routing_mode"], "fallback")
+                    self.assertEqual(p_starved.raw["transfer_stage"], "none")
+                    self.assertEqual(p_starved.raw["dest_node"], "n_d")
+                    self.assertTrue(len(assns) >= 1)
+                finally:
+                    eng._dynamic_soft_routes = orig_routes
+                    eng._trunk_edge_index = orig_idx
+                    eng._equilibrium_controller = orig_eq
+                    eng._transfer_router = orig_tr
+            finally:
+                eng.DWELL_TIME_S = orig_dwell
+                mock_traci.simulation.findRoute.side_effect = None
+                mock_traci.vehicle.getRoadID.side_effect = None
+                mock_traci.vehicle.getRoute.side_effect = None
+                mock_traci.vehicle.getRouteIndex.side_effect = None
 
 
 if __name__ == "__main__":

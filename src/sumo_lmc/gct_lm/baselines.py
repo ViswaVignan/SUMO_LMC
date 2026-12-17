@@ -42,11 +42,15 @@ from ..corridor_geometry import (
     extract_edge_geometry_from_net,
     get_direct_coverage_indices,
     sample_corridor_stations,
+    split_tokenized_dict,
+    split_train_val_indices,
 )
 
 PAD_TOKEN = 0
 BOS_TOKEN = 1
 EOS_TOKEN = 2
+
+_split_train_val_indices = split_train_val_indices
 
 
 def _jaccard_overlap(trunk_a: Sequence[str], trunk_b: Sequence[str]) -> float:
@@ -54,19 +58,6 @@ def _jaccard_overlap(trunk_a: Sequence[str], trunk_b: Sequence[str]) -> float:
     set_b = set(trunk_b)
     union = len(set_a | set_b)
     return (len(set_a & set_b) / union) if union > 0 else 0.0
-
-
-def _split_train_val_indices(total_samples: int, split_seed: int = 42) -> Tuple[List[int], List[int]]:
-    if total_samples < 2:
-        return list(range(total_samples)), []
-    val_size = min(total_samples - 1, max(1, int(0.10 * total_samples)))
-    train_size = total_samples - val_size
-    if torch is not None:
-        perm = torch.randperm(total_samples, generator=torch.Generator().manual_seed(int(split_seed))).tolist()
-    else:
-        rng = np.random.default_rng(int(split_seed))
-        perm = rng.permutation(total_samples).tolist()
-    return perm[:train_size], perm[train_size:]
 
 
 def select_corridors_greedy_set_cover(
@@ -310,7 +301,7 @@ class Markov1Baseline:
 
     def fit(self, tokenized_dict: dict, split_seed: int = 42):
         samples: List[Tuple[List[int], int, int]] = []
-        for key in sorted(k for k in tokenized_dict.keys() if k != "metadata"):
+        for key in sorted((k for k in tokenized_dict.keys() if k != "metadata"), key=lambda k: int(k)):
             slice_id = int(key)
             day_type = 1 if slice_id >= 48 else 0
             time_bin = slice_id - 48 if slice_id >= 48 else slice_id
@@ -494,7 +485,10 @@ class Markov1Baseline:
         max_trunks: int = 28,
         beam_width: int = 5,
         length_penalty: float = 0.7,
+        split_seed: Optional[int] = None,
     ) -> Tuple[Dict[str, List[List[str]]], Dict[str, List[List[str]]]]:
+        if split_seed is not None:
+            tokenized_dict, _ = split_tokenized_dict(tokenized_dict, split_seed=int(split_seed))
         weekday_routes: Dict[str, List[List[str]]] = {}
         weekend_routes: Dict[str, List[List[str]]] = {}
 
@@ -659,15 +653,6 @@ class SpatialBPEBaseline:
 
             pair_to_seqs.pop(best_pair, None)
 
-        # Also include long raw edge paths if any
-        for path in edge_paths:
-            tup = tuple(path)
-            if tup not in seen_candidates:
-                l_km = sum(float(edge_lengths.get(e, 0.0)) for e in tup) / 1000.0
-                if l_km >= min_length_km and len(set(tup)) == len(tup):
-                    seen_candidates.add(tup)
-                    candidates.append(list(tup))
-
         return candidates
 
     def extract_all_bins(
@@ -679,7 +664,10 @@ class SpatialBPEBaseline:
         min_length_km: float = 1.5,
         jaccard_threshold: float = 0.70,
         max_trunks: int = 28,
+        split_seed: Optional[int] = None,
     ) -> Tuple[Dict[str, List[List[str]]], Dict[str, List[List[str]]]]:
+        if split_seed is not None:
+            tokenized_dict, _ = split_tokenized_dict(tokenized_dict, split_seed=int(split_seed))
         weekday_routes: Dict[str, List[List[str]]] = {}
         weekend_routes: Dict[str, List[List[str]]] = {}
 
@@ -780,6 +768,9 @@ def main():
             lscc_edges = json.load(lf)
         legal_transitions = _build_transitions_from_net(net, edge2token, lscc_edges)
 
+    # Separate train vs val cleanly (same 90/10 split seed as GCT-LM)
+    train_dict, _ = split_tokenized_dict(tokenized_dict, split_seed=args.split_seed)
+
     if args.method in ("markov", "all"):
         t0 = time.time()
         print("\n>>> Running 1st-Order Markov + Constrained Beam Search Baseline...")
@@ -792,7 +783,7 @@ def main():
             json.dump(val_metrics, mf, indent=2)
 
         wkday_mk, wknd_mk = mk.extract_all_bins(
-            tokenized_dict=tokenized_dict,
+            tokenized_dict=train_dict,
             token2edge=token2edge,
             legal_transitions=legal_transitions,
             edge_lengths=edge_lengths,
@@ -805,7 +796,7 @@ def main():
             prefix_name="dynamic_soft_routes_markov",
             weekday_routes=wkday_mk,
             weekend_routes=wknd_mk,
-            tokenized_dict=tokenized_dict,
+            tokenized_dict=train_dict,
             edge_lengths=edge_lengths,
             edge_midpoints=edge_midpoints,
             raw_slice_counts=raw_slice_counts,
@@ -814,10 +805,10 @@ def main():
 
     if args.method in ("spatial_bpe", "all"):
         t0 = time.time()
-        print("\n>>> Running Spatial-BPE Baseline...")
+        print("\n>>> Running Spatial-BPE Baseline (Train-Split Only, Genuine BPE Merges)...")
         bpe = SpatialBPEBaseline(max_merges=args.max_merges, min_pair_freq=args.min_pair_freq)
         wkday_bpe, wknd_bpe = bpe.extract_all_bins(
-            tokenized_dict=tokenized_dict,
+            tokenized_dict=train_dict,
             token2edge=token2edge,
             edge_lengths=edge_lengths,
             edge_midpoints=edge_midpoints,
@@ -829,7 +820,7 @@ def main():
             prefix_name="dynamic_soft_routes_spatial_bpe",
             weekday_routes=wkday_bpe,
             weekend_routes=wknd_bpe,
-            tokenized_dict=tokenized_dict,
+            tokenized_dict=train_dict,
             edge_lengths=edge_lengths,
             edge_midpoints=edge_midpoints,
             raw_slice_counts=raw_slice_counts,

@@ -360,6 +360,53 @@ class TestPhase1CPart1(unittest.TestCase):
         self.assertAlmostEqual(summary["mean_transfer_walk_m"], 124.0, places=2)
         self.assertAlmostEqual(summary["mean_transfer_wait_s"], 45.0, places=2)
 
+    def test_transfer_onboard_leg2_stranded_and_revert_unboarded_leg1(self):
+        telem = TransferTelemetry()
+        sm = TransferExecutionStateMachine(telemetry=telem)
+        plan = {
+            "hop1_trunk": 0,
+            "hop2_trunk": 1,
+            "transfer_walk_time_s": 10.0,
+            "transfer_walk_distance_m": 12.0,
+        }
+
+        # Evacuated onboard_leg2 rider must be recorded as transfer_leg2_stranded
+        p_onb = {
+            "id": "p_onb_l2",
+            "dest_node": "fd",
+            "dest_xy": [100.0, 200.0],
+            "S_p_dropoff": ["fd"],
+            "dropoff_walk_dists": {"fd": 0.0},
+        }
+        sm.initialize_leg1(p_onb, plan, "xo", "xi", (0.0, 0.0), (10.0, 0.0), "8")
+        sm.on_leg1_boarded(p_onb, 100.0)
+        sm.on_leg1_deboarded(p_onb, 150.0)
+        sm.check_walking_ready(p_onb, 165.0)
+        sm.on_leg2_boarded(p_onb, 200.0)
+        self.assertEqual(p_onb["transfer_stage"], "onboard_leg2")
+        sm.on_leg2_stranded(p_onb, 6000.0)
+        self.assertEqual(p_onb["transfer_stage"], "stranded_leg2")
+        self.assertEqual(telem.transfer_leg2_stranded, 1)
+
+        # Unboarded waiting_leg1 revert restores final dest and decrements transfer_planned
+        p_rev = {
+            "id": "p_rev",
+            "dest_node": "orig_final_n",
+            "dest_xy": [500.0, 600.0],
+            "S_p_dropoff": ["orig_final_n"],
+            "dropoff_walk_dists": {"orig_final_n": 15.0},
+        }
+        sm.initialize_leg1(p_rev, plan, "xo", "xi", (0.0, 0.0), (10.0, 0.0), "8")
+        self.assertEqual(telem.transfer_planned, 2)
+        self.assertEqual(p_rev["S_p_dropoff"], ["xo"])
+        self.assertTrue(sm.revert_unboarded_leg1(p_rev))
+        self.assertEqual(p_rev["transfer_stage"], "none")
+        self.assertEqual(p_rev["routing_mode"], "fallback")
+        self.assertEqual(p_rev["dest_node"], "orig_final_n")
+        self.assertEqual(p_rev["S_p_dropoff"], ["orig_final_n"])
+        self.assertNotIn("transfer_plan", p_rev)
+        self.assertEqual(telem.transfer_planned, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
