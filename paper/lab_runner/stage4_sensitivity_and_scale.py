@@ -421,6 +421,7 @@ def main() -> int:
     if plans["ten_pct_jobs"]:
         eff_cores = max(1, int(args.cpu_affinity_cores))
         eff_cap = max(MAX_CONCURRENT_SUMO_WORKERS, eff_cores)
+        hard_rss_cap = max(RAM_HARD_CEILING_GB, float(args.ram_ceiling_gb) + 2.0)
         ten_res = run_job_queue(
             jobs=plans["ten_pct_jobs"],
             stage_name="stage4_sensitivity_10pct",
@@ -428,7 +429,7 @@ def main() -> int:
             max_workers=min(max(1, int(args.max_workers)), eff_cap),
             hard_worker_cap=eff_cap,
             ram_ceiling_gb=args.ram_ceiling_gb,
-            hard_rss_ceiling_gb=min(RAM_HARD_CEILING_GB, float(args.ram_ceiling_gb) + 1.0),
+            hard_rss_ceiling_gb=hard_rss_cap,
             per_worker_threads=1,
             dry_run=args.dry_run,
             force=args.force,

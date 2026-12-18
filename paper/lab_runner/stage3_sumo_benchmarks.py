@@ -297,6 +297,7 @@ def main() -> int:
     )
     eff_cores = max(1, int(args.cpu_affinity_cores))
     eff_cap = max(MAX_CONCURRENT_SUMO_WORKERS, eff_cores)
+    hard_rss_cap = max(RAM_HARD_CEILING_GB, float(args.ram_ceiling_gb) + 2.0)
     sim_res = run_job_queue(
         jobs=sim_jobs,
         stage_name="stage3_sumo_benchmarks",
@@ -304,7 +305,7 @@ def main() -> int:
         max_workers=min(max(1, int(args.max_workers)), eff_cap),
         hard_worker_cap=eff_cap,
         ram_ceiling_gb=args.ram_ceiling_gb,
-        hard_rss_ceiling_gb=min(RAM_HARD_CEILING_GB, float(args.ram_ceiling_gb) + 1.0),
+        hard_rss_ceiling_gb=hard_rss_cap,
         per_worker_threads=1,
         dry_run=args.dry_run,
         force=args.force,
