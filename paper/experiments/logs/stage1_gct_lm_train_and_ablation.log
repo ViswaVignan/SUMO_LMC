@@ -1,6 +1,6 @@
 # JOB: stage1_train_and_ablations/gct_lm_train_and_5row_ablation
 # CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -m sumo_lmc.gct_lm.run_pipeline --ablation all --epochs 5 --max-trips 1800 --seed 42 --split-seed 42 --num-workers 4 --num-threads 5 --csv-path C:\Users\Viswa Vignan\Documents\RideSharing\data\yellow_tripdata_2016-01.csv --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --lscc-edges C:\Users\Viswa Vignan\Documents\RideSharing\configs\lscc_edges.json --boundary-json C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_boundary.json --output-prefix C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes --cache-dir C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache --model-dir C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm --ablation-out-dir C:\Users\Viswa Vignan\Documents\RideSharing\paper\tables
-# STARTED: 2026-12-11T16:58:21Z
+# STARTED: 2026-12-17T07:02:57Z
 
 [Training Hardware] Activated GPU: NVIDIA GeForce RTX 5060 Ti (15.9 GB VRAM) | CPU threads cap: 5
 
@@ -13,153 +13,9 @@
 [Tokenizer] Building directed edge connectivity graph...
 [Tokenizer] LSCC Graph: 10137 nodes, 22004 transitions.
 [Tokenizer] Saved vocabulary to C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\vocab.json
-==========================================================================
-    EXTRACTING FULL-MONTH NYC TAXI TRIPS (JANUARY 2016)
-    SPLIT: 48 WEEKDAY BINS (0..47) + 48 WEEKEND BINS (48..95)
-    BOUNDARY: C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_boundary.json | EXCLUDED DAYS: [23, 24]
-==========================================================================
-Streaming from: C:\Users\Viswa Vignan\Documents\RideSharing\data\yellow_tripdata_2016-01.csv ...
-  Scanned 1,000,000 rows | kept 733,048 | excluded outliers 0
-  Scanned 2,000,000 rows | kept 1,571,656 | excluded outliers 0
-  Scanned 3,000,000 rows | kept 2,358,782 | excluded outliers 0
-  Scanned 4,000,000 rows | kept 3,201,605 | excluded outliers 130
-  Scanned 5,000,000 rows | kept 3,989,579 | excluded outliers 130
-  Scanned 6,000,000 rows | kept 4,778,095 | excluded outliers 130
-  Scanned 7,000,000 rows | kept 5,617,757 | excluded outliers 130
-  Scanned 8,000,000 rows | kept 6,399,838 | excluded outliers 130
-  Scanned 9,000,000 rows | kept 7,193,209 | excluded outliers 130
-  Scanned 10,000,000 rows | kept 7,844,870 | excluded outliers 237,863
-
-Extraction complete: Scanned 10,906,858 rows.
-Excluded blizzard/outlier rows (days=[23, 24]): 237,899
-Kept 8,596,639 valid trips (6,228,630 weekday, 2,368,009 weekend).
-
-[Parallel Path Reconstruction] Dispatching 96 slices across 4 CPU workers (cap=5)...
-[Tokenizer] Vocab size: 10140 (3 special + 10137 LSCC edges)
-[Tokenizer] Loading SUMO network from C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml...
-[Tokenizer] Vocab size: 10140 (3 special + 10137 LSCC edges)
-[Tokenizer] Loading SUMO network from C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml...
-[Tokenizer] Vocab size: 10140 (3 special + 10137 LSCC edges)
-[Tokenizer] Loading SUMO network from C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml...
-[Tokenizer] Vocab size: 10140 (3 special + 10137 LSCC edges)
-[Tokenizer] Loading SUMO network from C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml...
-[Tokenizer] Indexed 10137 true-midpoint LSCC edges for spatial snapping.
-[Tokenizer] Building directed edge connectivity graph...
-[Tokenizer] LSCC Graph: 10137 nodes, 22004 transitions.
-[Tokenizer] Indexed 10137 true-midpoint LSCC edges for spatial snapping.
-[Tokenizer] Building directed edge connectivity graph...
-[Tokenizer] Indexed 10137 true-midpoint LSCC edges for spatial snapping.
-[Tokenizer] Building directed edge connectivity graph...
-[Tokenizer] LSCC Graph: 10137 nodes, 22004 transitions.
-[Tokenizer] Indexed 10137 true-midpoint LSCC edges for spatial snapping.
-[Tokenizer] Building directed edge connectivity graph...
-[Tokenizer] LSCC Graph: 10137 nodes, 22004 transitions.
-[Tokenizer] LSCC Graph: 10137 nodes, 22004 transitions.
-  Slice 00 (Weekday Bin 00): 1800/78,104 reconstructed
-  Slice 01 (Weekday Bin 01): 1800/63,859 reconstructed
-  Slice 02 (Weekday Bin 02): 1800/51,653 reconstructed
-  Slice 03 (Weekday Bin 03): 1800/41,345 reconstructed
-  Slice 04 (Weekday Bin 04): 1800/34,311 reconstructed
-  Slice 05 (Weekday Bin 05): 1800/28,081 reconstructed
-  Slice 06 (Weekday Bin 06): 1800/23,232 reconstructed
-  Slice 07 (Weekday Bin 07): 1800/19,788 reconstructed
-  Slice 09 (Weekday Bin 09): 1800/15,877 reconstructed
-  Slice 10 (Weekday Bin 10): 1800/18,121 reconstructed
-  Slice 11 (Weekday Bin 11): 1800/35,655 reconstructed
-  Slice 08 (Weekday Bin 08): 1800/19,399 reconstructed
-  Slice 13 (Weekday Bin 13): 1800/104,200 reconstructed
-  Slice 12 (Weekday Bin 12): 1800/56,294 reconstructed
-  Slice 14 (Weekday Bin 14): 1800/133,676 reconstructed
-  Slice 15 (Weekday Bin 15): 1800/170,696 reconstructed
-  Slice 16 (Weekday Bin 16): 1800/179,432 reconstructed
-  Slice 18 (Weekday Bin 18): 1800/171,555 reconstructed
-  Slice 17 (Weekday Bin 17): 1800/182,757 reconstructed
-  Slice 19 (Weekday Bin 19): 1800/162,151 reconstructed
-  Slice 21 (Weekday Bin 21): 1800/146,880 reconstructed
-  Slice 22 (Weekday Bin 22): 1800/141,235 reconstructed
-  Slice 20 (Weekday Bin 20): 1800/146,770 reconstructed
-  Slice 23 (Weekday Bin 23): 1800/154,842 reconstructed
-  Slice 26 (Weekday Bin 26): 1800/146,055 reconstructed
-  Slice 25 (Weekday Bin 25): 1800/152,050 reconstructed
-  Slice 24 (Weekday Bin 24): 1800/156,401 reconstructed
-  Slice 27 (Weekday Bin 27): 1800/155,021 reconstructed
-  Slice 29 (Weekday Bin 29): 1800/168,523 reconstructed
-  Slice 30 (Weekday Bin 30): 1800/166,287 reconstructed
-  Slice 28 (Weekday Bin 28): 1800/156,224 reconstructed
-  Slice 31 (Weekday Bin 31): 1800/155,561 reconstructed
-  Slice 32 (Weekday Bin 32): 1800/142,949 reconstructed
-  Slice 33 (Weekday Bin 33): 1800/139,141 reconstructed
-  Slice 35 (Weekday Bin 35): 1800/186,687 reconstructed
-  Slice 34 (Weekday Bin 34): 1800/159,916 reconstructed
-  Slice 36 (Weekday Bin 36): 1800/208,190 reconstructed
-  Slice 37 (Weekday Bin 37): 1800/216,503 reconstructed
-  Slice 39 (Weekday Bin 39): 1800/205,498 reconstructed
-  Slice 38 (Weekday Bin 38): 1800/215,455 reconstructed
-  Slice 41 (Weekday Bin 41): 1800/185,181 reconstructed
-  Slice 40 (Weekday Bin 40): 1800/194,470 reconstructed
-  Slice 43 (Weekday Bin 43): 1800/178,245 reconstructed
-  Slice 42 (Weekday Bin 42): 1800/183,373 reconstructed
-  Slice 44 (Weekday Bin 44): 1800/173,756 reconstructed
-  Slice 45 (Weekday Bin 45): 1800/155,739 reconstructed
-  Slice 46 (Weekday Bin 46): 1800/135,162 reconstructed
-  Slice 47 (Weekday Bin 47): 1800/112,330 reconstructed
-  Slice 48 (Weekend Bin 00): 1800/66,982 reconstructed
-  Slice 49 (Weekend Bin 01): 1800/61,301 reconstructed
-  Slice 50 (Weekend Bin 02): 1800/57,233 reconstructed
-  Slice 51 (Weekend Bin 03): 1800/52,899 reconstructed
-  Slice 52 (Weekend Bin 04): 1800/48,236 reconstructed
-  Slice 54 (Weekend Bin 06): 1800/34,760 reconstructed
-  Slice 53 (Weekend Bin 05): 1800/41,922 reconstructed
-  Slice 55 (Weekend Bin 07): 1800/29,934 reconstructed
-  Slice 56 (Weekend Bin 08): 1800/23,589 reconstructed
-  Slice 57 (Weekend Bin 09): 1800/12,475 reconstructed
-  Slice 58 (Weekend Bin 10): 1800/8,054 reconstructed
-  Slice 59 (Weekend Bin 11): 1800/6,760 reconstructed
-  Slice 61 (Weekend Bin 13): 1800/11,183 reconstructed
-  Slice 60 (Weekend Bin 12): 1800/7,282 reconstructed
-  Slice 62 (Weekend Bin 14): 1800/12,425 reconstructed
-  Slice 63 (Weekend Bin 15): 1800/18,059 reconstructed
-  Slice 65 (Weekend Bin 17): 1800/30,038 reconstructed
-  Slice 64 (Weekend Bin 16): 1800/20,925 reconstructed
-  Slice 66 (Weekend Bin 18): 1800/33,639 reconstructed
-  Slice 67 (Weekend Bin 19): 1800/44,249 reconstructed
-  Slice 68 (Weekend Bin 20): 1800/46,494 reconstructed
-  Slice 69 (Weekend Bin 21): 1800/56,940 reconstructed
-  Slice 70 (Weekend Bin 22): 1800/56,604 reconstructed
-  Slice 71 (Weekend Bin 23): 1800/64,599 reconstructed
-  Slice 73 (Weekend Bin 25): 1800/69,263 reconstructed
-  Slice 74 (Weekend Bin 26): 1800/67,469 reconstructed
-  Slice 72 (Weekend Bin 24): 1800/66,157 reconstructed
-  Slice 75 (Weekend Bin 27): 1800/66,135 reconstructed
-  Slice 76 (Weekend Bin 28): 1800/63,165 reconstructed
-  Slice 77 (Weekend Bin 29): 1800/65,602 reconstructed
-  Slice 78 (Weekend Bin 30): 1800/63,267 reconstructed
-  Slice 80 (Weekend Bin 32): 1800/64,757 reconstructed
-  Slice 81 (Weekend Bin 33): 1800/62,293 reconstructed
-  Slice 79 (Weekend Bin 31): 1800/69,075 reconstructed
-  Slice 82 (Weekend Bin 34): 1800/63,957 reconstructed
-  Slice 83 (Weekend Bin 35): 1800/69,920 reconstructed
-  Slice 84 (Weekend Bin 36): 1800/72,141 reconstructed
-  Slice 85 (Weekend Bin 37): 1800/73,970 reconstructed
-  Slice 86 (Weekend Bin 38): 1800/71,749 reconstructed
-  Slice 87 (Weekend Bin 39): 1800/67,049 reconstructed
-  Slice 88 (Weekend Bin 40): 1800/60,147 reconstructed
-  Slice 89 (Weekend Bin 41): 1800/57,335 reconstructed
-  Slice 90 (Weekend Bin 42): 1800/55,487 reconstructed
-  Slice 91 (Weekend Bin 43): 1800/56,529 reconstructed
-  Slice 92 (Weekend Bin 44): 1800/57,398 reconstructed
-  Slice 94 (Weekend Bin 46): 1800/52,708 reconstructed
-  Slice 93 (Weekend Bin 45): 1800/56,116 reconstructed
-  Slice 95 (Weekend Bin 47): 1800/49,738 reconstructed
-
-Total reconstructed & tokenized trips across all 96 slices: 172,800
-[Dataset] Saved tokenized dataset to C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json
-[Dataset] Saved extraction metadata to C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized_metadata.json
+[Dataset] Loading cached tokenized trips from C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json...
 [VERIFIED GATE 1]: 172,800 reconstructed trajectories loaded across 96 slices.
-[TopologicalMask] Extracting legal outgoing turns from SUMO network...
-[TopologicalMask] Transition graph built for 10137 road tokens.
-  Avg outgoing degree: 3.17 turns/road (min: 2, max: 7)
-[TopologicalMask] Cached transitions to C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\topo_transitions.json
+[TopologicalMask] Loaded cached transitions from C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\topo_transitions.json
 [VERIFIED GATE 2]: Topological mask verified (10140 tokens, threads=5).
 [Training Hardware] Activated GPU: NVIDIA GeForce RTX 5060 Ti (15.9 GB VRAM) | CPU threads cap: 5
 [Training:full] Dataset: 172,800 trips (155,520 train, 17,280 val)
@@ -167,13 +23,13 @@ Total reconstructed & tokenized trips across all 96 slices: 172,800
 C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\gct_lm\model.py:166: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=self.n_layers)
 [Training:full] Model params: 8,436,380 | AMP: torch.bfloat16
-Epoch 01/05 | Train Loss: 1.8236 | Val Loss: 0.6377 | Val PPL: 1.89 | Topo PPL: nan | Topo Acc: 89.5% | Illegal Mass: 1.56% | Time: 44.3s
-Epoch 02/05 | Train Loss: 0.5991 | Val Loss: 0.5738 | Val PPL: 1.77 | Topo PPL: nan | Topo Acc: 90.0% | Illegal Mass: 0.53% | Time: 43.6s
-Epoch 03/05 | Train Loss: 0.5454 | Val Loss: 0.5531 | Val PPL: 1.74 | Topo PPL: nan | Topo Acc: 90.2% | Illegal Mass: 0.32% | Time: 43.7s
-Epoch 04/05 | Train Loss: 0.5233 | Val Loss: 0.5419 | Val PPL: 1.72 | Topo PPL: nan | Topo Acc: 90.5% | Illegal Mass: 0.24% | Time: 43.6s
-Epoch 05/05 | Train Loss: 0.5116 | Val Loss: 0.5372 | Val PPL: 1.71 | Topo PPL: nan | Topo Acc: 90.5% | Illegal Mass: 0.23% | Time: 43.5s
+Epoch 01/05 | Train Loss: 1.8229 | Val Loss: 0.6366 | Val PPL: 1.89 | Topo PPL: 1.46 | Topo Acc: 89.5% | Illegal Mass: 1.49% | Time: 44.1s
+Epoch 02/05 | Train Loss: 0.5989 | Val Loss: 0.5710 | Val PPL: 1.77 | Topo PPL: 1.39 | Topo Acc: 90.0% | Illegal Mass: 0.50% | Time: 43.5s
+Epoch 03/05 | Train Loss: 0.5457 | Val Loss: 0.5476 | Val PPL: 1.73 | Topo PPL: 1.37 | Topo Acc: 90.2% | Illegal Mass: 0.31% | Time: 43.6s
+Epoch 04/05 | Train Loss: 0.5233 | Val Loss: 0.5412 | Val PPL: 1.72 | Topo PPL: 1.36 | Topo Acc: 90.4% | Illegal Mass: 0.23% | Time: 43.8s
+Epoch 05/05 | Train Loss: 0.5117 | Val Loss: 0.5369 | Val PPL: 1.71 | Topo PPL: 1.36 | Topo Acc: 90.5% | Illegal Mass: 0.22% | Time: 43.7s
 
-[Training Complete:full] Time: 3.65 min | Best Val Loss: 0.5372
+[Training Complete:full] Time: 3.65 min | Best Val Loss: 0.5369
 Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_best.pt | Log: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\training_log_full.json
 C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\gct_lm\model.py:166: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
   self.transformer = nn.TransformerEncoder(encoder_layer, num_layers=self.n_layers)
@@ -184,54 +40,54 @@ C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\gct_lm\model.py:166: Us
 ==========================================================================
 
 >>> PROCESSING WEEKDAY SCHEDULE (48 TIME BINS)...
-  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (978/1800)
-  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (1013/1800)
-  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (947/1800)
-  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (923/1800)
-  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (980/1800)
-  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (925/1800)
-  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
-  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.6% (911/1800)
-  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekday Bin 09: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 50.0% (900/1800)
-  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.2% (831/1800)
-  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (964/1800)
-  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (953/1800)
-  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.4% (1070/1800)
-  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (897/1800)
-  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (995/1800)
-  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (1038/1800)
-  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.5% (999/1800)
-  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (1006/1800)
-  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (972/1800)
-  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (971/1800)
-  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.1% (1064/1800)
-  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (1018/1800)
-  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (1007/1800)
-  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (1029/1800)
-  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1027/1800)
-  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
-  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.2% (1066/1800)
-  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1034/1800)
-  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1027/1800)
-  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.2% (1047/1800)
-  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1027/1800)
-  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (939/1800)
-  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.3% (1085/1800)
-  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.2% (1102/1800)
-  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1028/1800)
-  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (1055/1800)
-  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.1% (1010/1800)
-  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (1023/1800)
-  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (1067/1800)
-  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (940/1800)
-  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.9% (1042/1800)
-  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (927/1800)
-  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (988/1800)
-  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (951/1800)
-  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (958/1800)
+  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (910/1635)
+  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (881/1611)
+  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (844/1637)
+  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.9% (799/1602)
+  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (872/1609)
+  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (882/1625)
+  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (838/1628)
+  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.4% (814/1614)
+  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (828/1615)
+  Weekday Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.0% (768/1633)
+  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (879/1630)
+  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.0% (919/1611)
+  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (891/1624)
+  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (939/1638)
+  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.0% (920/1615)
+  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.5% (869/1624)
+  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (923/1621)
+  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.5% (863/1613)
+  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (884/1626)
+  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (945/1634)
+  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (932/1626)
+  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (919/1608)
+  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (948/1620)
+  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (950/1625)
+  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (915/1613)
+  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (903/1605)
+  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (927/1603)
+  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (887/1615)
+  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.5% (872/1600)
+  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (894/1620)
+  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (949/1601)
+  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (912/1623)
+  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.6% (964/1617)
+  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (958/1626)
+  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (868/1634)
+  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.4% (965/1624)
+  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.6% (964/1617)
+  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (956/1623)
+  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.3% (958/1643)
+  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (878/1627)
+  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.0% (932/1607)
+  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (965/1626)
+  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (877/1623)
+  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (903/1608)
+  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (825/1624)
+  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (903/1622)
+  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (852/1609)
+  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (799/1617)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov60.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov60_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov60_demand_index.json
@@ -252,54 +108,54 @@ C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\gct_lm\model.py:166: Us
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100_demand_index.json
 
 >>> PROCESSING WEEKEND SCHEDULE (48 TIME BINS)...
-  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (988/1800)
-  Weekend Bin 01: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 47.7% (859/1800)
-  Weekend Bin 02: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (996/1800)
-  Weekend Bin 03: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekend Bin 04: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (890/1800)
-  Weekend Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 62.1% (1118/1800)
-  Weekend Bin 06: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
-  Weekend Bin 07: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1001/1800)
-  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.5% (945/1800)
-  Weekend Bin 10: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 48.9% (880/1800)
-  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (949/1800)
-  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.4% (872/1800)
-  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.6% (874/1800)
-  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.2% (849/1800)
-  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.9% (862/1800)
-  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.7% (894/1800)
-  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (873/1800)
-  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.9% (898/1800)
-  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.7% (859/1800)
-  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (926/1800)
-  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (977/1800)
-  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (975/1800)
-  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (964/1800)
-  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (990/1800)
-  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (957/1800)
-  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
-  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (1003/1800)
-  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.2% (885/1800)
-  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (997/1800)
-  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1034/1800)
-  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (1023/1800)
-  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1033/1800)
-  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (984/1800)
-  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (966/1800)
-  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (969/1800)
-  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (1036/1800)
-  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1040/1800)
-  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (1014/1800)
-  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (965/1800)
-  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (1025/1800)
-  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (979/1800)
-  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (948/1800)
-  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (906/1800)
-  Weekend Bin 44: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (915/1800)
-  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.2% (886/1800)
-  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.6% (857/1800)
-  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.6% (910/1800)
+  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (843/1620)
+  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (830/1636)
+  Weekend Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (874/1622)
+  Weekend Bin 03: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (883/1624)
+  Weekend Bin 04: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (872/1618)
+  Weekend Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 64.5% (1040/1613)
+  Weekend Bin 06: 20 max-pool trunks | Citywide 1-Hop Direct Pool: 51.0% (831/1630)
+  Weekend Bin 07: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (912/1620)
+  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (874/1621)
+  Weekend Bin 09: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 48.2% (766/1589)
+  Weekend Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (829/1622)
+  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (865/1607)
+  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.2% (816/1593)
+  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.0% (821/1609)
+  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.3% (795/1645)
+  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (812/1614)
+  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.8% (757/1618)
+  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.6% (823/1625)
+  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (818/1627)
+  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (854/1620)
+  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (850/1637)
+  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (873/1619)
+  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (858/1636)
+  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (899/1622)
+  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.2% (979/1626)
+  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (876/1617)
+  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (866/1609)
+  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (917/1623)
+  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (856/1616)
+  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (914/1616)
+  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (903/1614)
+  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (916/1644)
+  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (927/1634)
+  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (865/1606)
+  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (898/1632)
+  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (892/1633)
+  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (933/1629)
+  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (932/1613)
+  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (889/1609)
+  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (926/1618)
+  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (922/1601)
+  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (890/1613)
+  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (836/1612)
+  Weekend Bin 43: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 45.9% (752/1638)
+  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (800/1589)
+  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (836/1620)
+  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.5% (814/1646)
+  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.9% (811/1624)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekend_cov60.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekend_cov60_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekend_cov60_demand_index.json
@@ -328,28 +184,28 @@ Loading SUMO network from: C:\Users\Viswa Vignan\Documents\RideSharing\configs\m
 Loading generated routes from: C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes.json ...
 
 --- RESULTS FOR GENERATED GCT-LM ROUTES ---
-Total Corridors Extracted: 1,340
-Total Road Transitions:   105,638
-Continuity / Routability: 100.00% (105638/105638 valid turns)
+Total Corridors Extracted: 1,342
+Total Road Transitions:   105,827
+Continuity / Routability: 100.00% (105827/105827 valid turns)
 24-Hour Coverage:         48/48 bins active (100.0%)
-Average Corridor Length:  4.45 km (min: 3.35 km, max: 5.93 km)
+Average Corridor Length:  4.42 km (min: 3.38 km, max: 5.93 km)
 
 >>> SUCCESS: ZERO DISCONNECTED EDGES! 100% MATHEMATICALLY ROUTABLE IN SUMO.
 
 --- LAYER-2 STATION-INDEXED TRANSFER OVERLAY VERIFICATION ---
-Verified 37,005 Layer-2 transfer links across 48 bins | Violations: 0
+Verified 38,197 Layer-2 transfer links across 48 bins | Violations: 0
 >>> SUCCESS: Layer-2 transfer overlay invariants verified 100%.
 [Training Hardware] Activated GPU: NVIDIA GeForce RTX 5060 Ti (15.9 GB VRAM) | CPU threads cap: 5
 [Training:no_harmonic_time] Dataset: 172,800 trips (155,520 train, 17,280 val)
 [Training:no_harmonic_time] Batch size: 256 | Device: cuda | Threads: 5 | Seed: 42
 [Training:no_harmonic_time] Model params: 8,440,220 | AMP: torch.bfloat16
-Epoch 01/05 | Train Loss: 1.9987 | Val Loss: 0.6667 | Val PPL: 1.95 | Topo PPL: nan | Topo Acc: 89.5% | Illegal Mass: 1.67% | Time: 43.7s
-Epoch 02/05 | Train Loss: 0.6171 | Val Loss: 0.5837 | Val PPL: 1.79 | Topo PPL: nan | Topo Acc: 89.9% | Illegal Mass: 0.53% | Time: 43.6s
-Epoch 03/05 | Train Loss: 0.5563 | Val Loss: 0.5691 | Val PPL: 1.77 | Topo PPL: nan | Topo Acc: 90.1% | Illegal Mass: 0.32% | Time: 43.6s
-Epoch 04/05 | Train Loss: 0.5319 | Val Loss: 0.5532 | Val PPL: 1.74 | Topo PPL: nan | Topo Acc: 90.3% | Illegal Mass: 0.26% | Time: 43.8s
-Epoch 05/05 | Train Loss: 0.5196 | Val Loss: 0.5503 | Val PPL: 1.73 | Topo PPL: nan | Topo Acc: 90.4% | Illegal Mass: 0.23% | Time: 43.9s
+Epoch 01/05 | Train Loss: 1.9924 | Val Loss: 0.6642 | Val PPL: 1.94 | Topo PPL: 1.49 | Topo Acc: 89.4% | Illegal Mass: 1.55% | Time: 43.7s
+Epoch 02/05 | Train Loss: 0.6170 | Val Loss: 0.5870 | Val PPL: 1.80 | Topo PPL: 1.42 | Topo Acc: 89.9% | Illegal Mass: 0.52% | Time: 43.5s
+Epoch 03/05 | Train Loss: 0.5562 | Val Loss: 0.5622 | Val PPL: 1.75 | Topo PPL: 1.39 | Topo Acc: 90.2% | Illegal Mass: 0.31% | Time: 43.6s
+Epoch 04/05 | Train Loss: 0.5319 | Val Loss: 0.5528 | Val PPL: 1.74 | Topo PPL: 1.38 | Topo Acc: 90.3% | Illegal Mass: 0.24% | Time: 43.5s
+Epoch 05/05 | Train Loss: 0.5197 | Val Loss: 0.5497 | Val PPL: 1.73 | Topo PPL: 1.37 | Topo Acc: 90.4% | Illegal Mass: 0.21% | Time: 43.5s
 
-[Training Complete:no_harmonic_time] Time: 3.65 min | Best Val Loss: 0.5503
+[Training Complete:no_harmonic_time] Time: 3.63 min | Best Val Loss: 0.5497
 Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_harmonic_time_best.pt | Log: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\training_log_no_harmonic_time.json
 ==========================================================================
     GRAPH-CONSTRAINED BEAM SEARCH DEMAND-COVERAGE EXTRACTION
@@ -358,107 +214,107 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_
 ==========================================================================
 
 >>> PROCESSING WEEKDAY SCHEDULE (48 TIME BINS)...
-  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (962/1800)
-  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (964/1800)
-  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (985/1800)
-  Weekday Bin 03: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (936/1800)
-  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (941/1800)
-  Weekday Bin 05: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (878/1800)
-  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (962/1800)
-  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.9% (880/1800)
-  Weekday Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.9% (916/1800)
-  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (964/1800)
-  Weekday Bin 11: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (968/1800)
-  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (975/1800)
-  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (951/1800)
-  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (1046/1800)
-  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (952/1800)
-  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1001/1800)
-  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.9% (1079/1800)
-  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (985/1800)
-  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (970/1800)
-  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (1011/1800)
-  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.7% (1075/1800)
-  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.1% (1064/1800)
-  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (972/1800)
-  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (1061/1800)
-  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (976/1800)
-  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (1016/1800)
-  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (1046/1800)
-  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (1019/1800)
-  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (1036/1800)
-  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (1039/1800)
-  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (962/1800)
-  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.2% (1083/1800)
-  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.9% (1097/1800)
-  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (995/1800)
-  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (1054/1800)
-  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.1% (1009/1800)
-  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1033/1800)
-  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.6% (1073/1800)
-  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (954/1800)
-  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1027/1800)
-  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (958/1800)
-  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (957/1800)
-  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (949/1800)
-  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
+  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (863/1635)
+  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.5% (878/1611)
+  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (927/1637)
+  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (853/1602)
+  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (884/1609)
+  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (872/1625)
+  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (858/1628)
+  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (803/1614)
+  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.7% (787/1615)
+  Weekday Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (864/1633)
+  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (845/1630)
+  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (913/1611)
+  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.5% (902/1624)
+  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (921/1638)
+  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (879/1615)
+  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (835/1624)
+  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (932/1621)
+  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (918/1613)
+  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (872/1626)
+  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (955/1634)
+  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (913/1626)
+  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (918/1608)
+  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (914/1620)
+  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (924/1625)
+  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (913/1613)
+  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (932/1605)
+  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (908/1603)
+  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (886/1615)
+  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (921/1600)
+  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (942/1620)
+  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.3% (933/1601)
+  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.5% (901/1623)
+  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.3% (975/1617)
+  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (957/1626)
+  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (867/1634)
+  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.8% (955/1624)
+  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (931/1617)
+  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (909/1623)
+  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (902/1643)
+  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (909/1627)
+  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (914/1607)
+  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.5% (967/1626)
+  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (876/1623)
+  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.1% (902/1608)
+  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (817/1624)
+  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (849/1622)
+  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (856/1609)
+  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.5% (816/1617)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekday_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekday_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekday_cov100_demand_index.json
 
 >>> PROCESSING WEEKEND SCHEDULE (48 TIME BINS)...
-  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (978/1800)
-  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (929/1800)
-  Weekend Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (980/1800)
-  Weekend Bin 03: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (951/1800)
-  Weekend Bin 04: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (915/1800)
-  Weekend Bin 05: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekend Bin 06: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (896/1800)
-  Weekend Bin 07: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (931/1800)
-  Weekend Bin 08: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
-  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (944/1800)
-  Weekend Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (929/1800)
-  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (953/1800)
-  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.9% (916/1800)
-  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.0% (882/1800)
-  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (955/1800)
-  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (912/1800)
-  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (966/1800)
-  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (946/1800)
-  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (943/1800)
-  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (897/1800)
-  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (949/1800)
-  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (1013/1800)
-  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (996/1800)
-  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (948/1800)
-  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (1017/1800)
-  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (1013/1800)
-  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
-  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (1032/1800)
-  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (994/1800)
-  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (954/1800)
-  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (1061/1800)
-  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.7% (1057/1800)
-  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (1006/1800)
-  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (998/1800)
-  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (982/1800)
-  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (1061/1800)
-  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1040/1800)
-  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (1030/1800)
-  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (951/1800)
-  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (973/1800)
-  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (984/1800)
-  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (979/1800)
-  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (932/1800)
-  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.5% (945/1800)
-  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.7% (840/1800)
-  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
+  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (887/1620)
+  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.4% (824/1636)
+  Weekend Bin 02: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (876/1622)
+  Weekend Bin 03: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (830/1624)
+  Weekend Bin 04: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (860/1618)
+  Weekend Bin 05: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 59.9% (966/1613)
+  Weekend Bin 06: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 47.9% (780/1630)
+  Weekend Bin 07: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (840/1620)
+  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (843/1621)
+  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (797/1589)
+  Weekend Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.0% (795/1622)
+  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (845/1607)
+  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (828/1593)
+  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.9% (803/1609)
+  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.5% (831/1645)
+  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (838/1614)
+  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.9% (775/1618)
+  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (848/1625)
+  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (846/1627)
+  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (888/1620)
+  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (898/1637)
+  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (895/1619)
+  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.1% (820/1636)
+  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (876/1622)
+  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.0% (943/1626)
+  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (879/1617)
+  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (879/1609)
+  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.0% (925/1623)
+  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (905/1616)
+  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (903/1616)
+  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.7% (948/1614)
+  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (901/1644)
+  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (922/1634)
+  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (896/1606)
+  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.0% (947/1632)
+  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (934/1633)
+  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (920/1629)
+  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (925/1613)
+  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (856/1609)
+  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (947/1618)
+  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (911/1601)
+  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.5% (879/1613)
+  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (841/1612)
+  Weekend Bin 43: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (799/1638)
+  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (844/1589)
+  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.5% (850/1620)
+  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.2% (777/1646)
+  Weekend Bin 47: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (793/1624)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekend_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekend_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_harmonic_time\soft_routes_weekend_cov100_demand_index.json
@@ -467,13 +323,13 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_
 [Training:no_day_type] Dataset: 172,800 trips (155,520 train, 17,280 val)
 [Training:no_day_type] Batch size: 256 | Device: cuda | Threads: 5 | Seed: 42
 [Training:no_day_type] Model params: 8,435,868 | AMP: torch.bfloat16
-Epoch 01/05 | Train Loss: 1.6973 | Val Loss: 0.6227 | Val PPL: 1.86 | Topo PPL: nan | Topo Acc: 89.5% | Illegal Mass: 1.42% | Time: 43.6s
-Epoch 02/05 | Train Loss: 0.5876 | Val Loss: 0.5664 | Val PPL: 1.76 | Topo PPL: nan | Topo Acc: 90.1% | Illegal Mass: 0.50% | Time: 43.5s
-Epoch 03/05 | Train Loss: 0.5393 | Val Loss: 0.5437 | Val PPL: 1.72 | Topo PPL: nan | Topo Acc: 90.4% | Illegal Mass: 0.32% | Time: 43.5s
-Epoch 04/05 | Train Loss: 0.5185 | Val Loss: 0.5354 | Val PPL: 1.71 | Topo PPL: nan | Topo Acc: 90.5% | Illegal Mass: 0.24% | Time: 43.5s
-Epoch 05/05 | Train Loss: 0.5071 | Val Loss: 0.5328 | Val PPL: 1.70 | Topo PPL: nan | Topo Acc: 90.6% | Illegal Mass: 0.22% | Time: 43.5s
+Epoch 01/05 | Train Loss: 1.6959 | Val Loss: 0.6208 | Val PPL: 1.86 | Topo PPL: 1.44 | Topo Acc: 89.6% | Illegal Mass: 1.40% | Time: 43.5s
+Epoch 02/05 | Train Loss: 0.5880 | Val Loss: 0.5663 | Val PPL: 1.76 | Topo PPL: 1.39 | Topo Acc: 90.0% | Illegal Mass: 0.48% | Time: 43.5s
+Epoch 03/05 | Train Loss: 0.5395 | Val Loss: 0.5419 | Val PPL: 1.72 | Topo PPL: 1.36 | Topo Acc: 90.3% | Illegal Mass: 0.30% | Time: 43.5s
+Epoch 04/05 | Train Loss: 0.5184 | Val Loss: 0.5359 | Val PPL: 1.71 | Topo PPL: 1.35 | Topo Acc: 90.5% | Illegal Mass: 0.23% | Time: 43.6s
+Epoch 05/05 | Train Loss: 0.5072 | Val Loss: 0.5329 | Val PPL: 1.70 | Topo PPL: 1.35 | Topo Acc: 90.6% | Illegal Mass: 0.21% | Time: 43.6s
 
-[Training Complete:no_day_type] Time: 3.63 min | Best Val Loss: 0.5328
+[Training Complete:no_day_type] Time: 3.63 min | Best Val Loss: 0.5329
 Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_day_type_best.pt | Log: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\training_log_no_day_type.json
 ==========================================================================
     GRAPH-CONSTRAINED BEAM SEARCH DEMAND-COVERAGE EXTRACTION
@@ -482,107 +338,107 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_
 ==========================================================================
 
 >>> PROCESSING WEEKDAY SCHEDULE (48 TIME BINS)...
-  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.5% (963/1800)
-  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (973/1800)
-  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (992/1800)
-  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (939/1800)
-  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (904/1800)
-  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (953/1800)
-  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (946/1800)
-  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (913/1800)
-  Weekday Bin 09: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 46.4% (835/1800)
-  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (878/1800)
-  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (1032/1800)
-  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (1032/1800)
-  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (992/1800)
-  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.4% (1087/1800)
-  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (966/1800)
-  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1004/1800)
-  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1004/1800)
-  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (1003/1800)
-  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (1017/1800)
-  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (965/1800)
-  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.1% (1081/1800)
-  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.8% (1077/1800)
-  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.7% (1057/1800)
-  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.2% (1047/1800)
-  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1001/1800)
-  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (1008/1800)
-  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (986/1800)
-  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (1024/1800)
-  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.0% (1080/1800)
-  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1034/1800)
-  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (1046/1800)
-  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1021/1800)
-  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (978/1800)
-  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.8% (1058/1800)
-  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.0% (1062/1800)
-  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (988/1800)
-  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (1046/1800)
-  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (1017/1800)
-  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1001/1800)
-  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.4% (1069/1800)
-  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (986/1800)
-  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (927/1800)
-  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (1022/1800)
-  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (932/1800)
-  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
+  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (881/1635)
+  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (898/1611)
+  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.5% (908/1637)
+  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (869/1602)
+  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (859/1609)
+  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (851/1625)
+  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (891/1628)
+  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (836/1614)
+  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (819/1615)
+  Weekday Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (807/1633)
+  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (849/1630)
+  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (870/1611)
+  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (900/1624)
+  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (930/1638)
+  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (946/1615)
+  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (850/1624)
+  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.0% (988/1621)
+  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (889/1613)
+  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (901/1626)
+  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (934/1634)
+  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (935/1626)
+  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (926/1608)
+  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.0% (955/1620)
+  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.4% (981/1625)
+  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (930/1613)
+  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (886/1605)
+  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (917/1603)
+  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (907/1615)
+  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.9% (926/1600)
+  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (901/1620)
+  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (921/1601)
+  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (919/1623)
+  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.8% (967/1617)
+  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.6% (969/1626)
+  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (857/1634)
+  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (949/1624)
+  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.9% (969/1617)
+  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (930/1623)
+  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.9% (952/1643)
+  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (910/1627)
+  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (940/1607)
+  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (932/1626)
+  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (877/1623)
+  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (904/1608)
+  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (836/1624)
+  Weekday Bin 45: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (859/1622)
+  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (838/1609)
+  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (829/1617)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekday_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekday_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekday_cov100_demand_index.json
 
 >>> PROCESSING WEEKEND SCHEDULE (48 TIME BINS)...
-  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (972/1800)
-  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (924/1800)
-  Weekend Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (990/1800)
-  Weekend Bin 03: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (932/1800)
-  Weekend Bin 04: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (937/1800)
-  Weekend Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (994/1800)
-  Weekend Bin 06: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (937/1800)
-  Weekend Bin 07: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (984/1800)
-  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (984/1800)
-  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (935/1800)
-  Weekend Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.1% (866/1800)
-  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (976/1800)
-  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (878/1800)
-  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.2% (868/1800)
-  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (957/1800)
-  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.3% (869/1800)
-  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (969/1800)
-  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (889/1800)
-  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.5% (945/1800)
-  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.4% (907/1800)
-  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (942/1800)
-  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (978/1800)
-  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (972/1800)
-  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (997/1800)
-  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (969/1800)
-  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (960/1800)
-  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (970/1800)
-  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (923/1800)
-  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (935/1800)
-  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.2% (1047/1800)
-  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (998/1800)
-  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (1002/1800)
-  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1000/1800)
-  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (946/1800)
-  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (1017/1800)
-  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.8% (1058/1800)
-  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (1018/1800)
-  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (1037/1800)
-  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (993/1800)
-  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1004/1800)
-  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (992/1800)
-  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (969/1800)
-  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (924/1800)
-  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (932/1800)
-  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekend Bin 46: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 47.1% (848/1800)
-  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.1% (884/1800)
+  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (863/1620)
+  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (895/1636)
+  Weekend Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (908/1622)
+  Weekend Bin 03: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (872/1624)
+  Weekend Bin 04: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (836/1618)
+  Weekend Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.4% (975/1613)
+  Weekend Bin 06: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 50.9% (829/1630)
+  Weekend Bin 07: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (874/1620)
+  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (858/1621)
+  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (817/1589)
+  Weekend Bin 10: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 44.3% (718/1622)
+  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (872/1607)
+  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (824/1593)
+  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (818/1609)
+  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (860/1645)
+  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.6% (801/1614)
+  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (784/1618)
+  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.0% (797/1625)
+  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (832/1627)
+  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (857/1620)
+  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (870/1637)
+  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (901/1619)
+  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (841/1636)
+  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (927/1622)
+  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (893/1626)
+  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (890/1617)
+  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (858/1609)
+  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (896/1623)
+  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (868/1616)
+  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (889/1616)
+  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (907/1614)
+  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (895/1644)
+  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (935/1634)
+  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (862/1606)
+  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (919/1632)
+  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (921/1633)
+  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.0% (928/1629)
+  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (924/1613)
+  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (887/1609)
+  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (928/1618)
+  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (896/1601)
+  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (873/1613)
+  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (824/1612)
+  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (843/1638)
+  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (846/1589)
+  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (823/1620)
+  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (813/1646)
+  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (803/1624)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekend_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekend_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_day_type\soft_routes_weekend_cov100_demand_index.json
@@ -591,13 +447,13 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_no_
 [Training:context_l1] Dataset: 172,800 trips (155,520 train, 17,280 val)
 [Training:context_l1] Batch size: 256 | Device: cuda | Threads: 5 | Seed: 42
 [Training:context_l1] Model params: 8,370,844 | AMP: torch.bfloat16
-Epoch 01/05 | Train Loss: 1.6025 | Val Loss: 0.6790 | Val PPL: 1.97 | Topo PPL: nan | Topo Acc: 88.4% | Illegal Mass: 1.27% | Time: 44.6s
-Epoch 02/05 | Train Loss: 0.6861 | Val Loss: 0.7148 | Val PPL: 2.04 | Topo PPL: nan | Topo Acc: 88.7% | Illegal Mass: 0.52% | Time: 44.4s
-Epoch 03/05 | Train Loss: 0.7936 | Val Loss: 0.8350 | Val PPL: 2.30 | Topo PPL: nan | Topo Acc: 88.7% | Illegal Mass: 0.42% | Time: 44.4s
-Epoch 04/05 | Train Loss: 0.8905 | Val Loss: 0.8412 | Val PPL: 2.32 | Topo PPL: nan | Topo Acc: 88.7% | Illegal Mass: 0.42% | Time: 44.4s
-Epoch 05/05 | Train Loss: 0.8963 | Val Loss: 0.8434 | Val PPL: 2.32 | Topo PPL: nan | Topo Acc: 88.7% | Illegal Mass: 0.36% | Time: 44.5s
+Epoch 01/05 | Train Loss: 1.6005 | Val Loss: 0.6758 | Val PPL: 1.97 | Topo PPL: 1.54 | Topo Acc: 88.4% | Illegal Mass: 1.24% | Time: 44.5s
+Epoch 02/05 | Train Loss: 0.6937 | Val Loss: 0.7297 | Val PPL: 2.07 | Topo PPL: 1.64 | Topo Acc: 88.7% | Illegal Mass: 0.52% | Time: 44.6s
+Epoch 03/05 | Train Loss: 0.9460 | Val Loss: 0.7833 | Val PPL: 2.19 | Topo PPL: 1.55 | Topo Acc: 87.4% | Illegal Mass: 8.79% | Time: 44.5s
+Epoch 04/05 | Train Loss: 1.1287 | Val Loss: 0.8633 | Val PPL: 2.37 | Topo PPL: 1.88 | Topo Acc: 88.7% | Illegal Mass: 0.46% | Time: 44.5s
+Epoch 05/05 | Train Loss: 0.9988 | Val Loss: 0.8586 | Val PPL: 2.36 | Topo PPL: 1.87 | Topo Acc: 88.8% | Illegal Mass: 0.40% | Time: 44.6s
 
-[Training Complete:context_l1] Time: 3.71 min | Best Val Loss: 0.6790
+[Training Complete:context_l1] Time: 3.72 min | Best Val Loss: 0.6758
 Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_context_l1_best.pt | Log: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\training_log_context_l1.json
 ==========================================================================
     GRAPH-CONSTRAINED BEAM SEARCH DEMAND-COVERAGE EXTRACTION
@@ -606,107 +462,107 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_con
 ==========================================================================
 
 >>> PROCESSING WEEKDAY SCHEDULE (48 TIME BINS)...
-  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.1% (1064/1800)
-  Weekday Bin 01: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 56.9% (1024/1800)
-  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.0% (1026/1800)
-  Weekday Bin 03: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1021/1800)
-  Weekday Bin 04: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (971/1800)
-  Weekday Bin 05: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (954/1800)
-  Weekday Bin 06: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 58.8% (1058/1800)
-  Weekday Bin 07: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (973/1800)
-  Weekday Bin 08: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 49.7% (894/1800)
-  Weekday Bin 09: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 47.9% (862/1800)
-  Weekday Bin 10: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 43.2% (778/1800)
-  Weekday Bin 11: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1004/1800)
-  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.1% (1064/1800)
-  Weekday Bin 13: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 47.6% (857/1800)
-  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (912/1800)
-  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (929/1800)
-  Weekday Bin 16: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 44.2% (796/1800)
-  Weekday Bin 17: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 48.7% (876/1800)
-  Weekday Bin 18: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 45.2% (814/1800)
-  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (933/1800)
-  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (949/1800)
-  Weekday Bin 21: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (984/1800)
-  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1040/1800)
-  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (968/1800)
-  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (1030/1800)
-  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (986/1800)
-  Weekday Bin 26: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekday Bin 27: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (962/1800)
-  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.4% (1087/1800)
-  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.9% (1097/1800)
-  Weekday Bin 30: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (1007/1800)
-  Weekday Bin 31: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (1054/1800)
-  Weekday Bin 32: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (991/1800)
-  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.2% (1083/1800)
-  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (1031/1800)
-  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 63.6% (1145/1800)
-  Weekday Bin 36: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (1054/1800)
-  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.0% (1062/1800)
-  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.7% (1056/1800)
-  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (1060/1800)
-  Weekday Bin 40: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (997/1800)
-  Weekday Bin 41: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1033/1800)
-  Weekday Bin 42: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (1015/1800)
-  Weekday Bin 43: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (1052/1800)
-  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (1052/1800)
-  Weekday Bin 45: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (1006/1800)
-  Weekday Bin 46: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (954/1800)
-  Weekday Bin 47: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (1030/1800)
+  Weekday Bin 00: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (910/1635)
+  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.5% (959/1611)
+  Weekday Bin 02: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 57.9% (948/1637)
+  Weekday Bin 03: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 58.6% (938/1602)
+  Weekday Bin 04: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (863/1609)
+  Weekday Bin 05: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (884/1625)
+  Weekday Bin 06: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (941/1628)
+  Weekday Bin 07: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 57.9% (934/1614)
+  Weekday Bin 08: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (784/1615)
+  Weekday Bin 09: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (828/1633)
+  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (877/1630)
+  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (829/1611)
+  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (887/1624)
+  Weekday Bin 13: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 48.2% (789/1638)
+  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.2% (794/1615)
+  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.6% (790/1624)
+  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (840/1621)
+  Weekday Bin 17: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (811/1613)
+  Weekday Bin 18: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (880/1626)
+  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (962/1634)
+  Weekday Bin 20: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (861/1626)
+  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (843/1608)
+  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (960/1620)
+  Weekday Bin 23: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (862/1625)
+  Weekday Bin 24: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (903/1613)
+  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.7% (975/1605)
+  Weekday Bin 26: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 61.6% (987/1603)
+  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (875/1615)
+  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 63.4% (1014/1600)
+  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 64.4% (1043/1620)
+  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.1% (963/1601)
+  Weekday Bin 31: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 59.7% (969/1623)
+  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 64.4% (1041/1617)
+  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.9% (1006/1626)
+  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (940/1634)
+  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.8% (1003/1624)
+  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 62.8% (1016/1617)
+  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.8% (1003/1623)
+  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.5% (978/1643)
+  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (906/1627)
+  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.0% (900/1607)
+  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 62.2% (1011/1626)
+  Weekday Bin 42: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (919/1623)
+  Weekday Bin 43: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 49.0% (788/1608)
+  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.5% (982/1624)
+  Weekday Bin 45: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 56.1% (910/1622)
+  Weekday Bin 46: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 59.8% (962/1609)
+  Weekday Bin 47: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (924/1617)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekday_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekday_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekday_cov100_demand_index.json
 
 >>> PROCESSING WEEKEND SCHEDULE (48 TIME BINS)...
-  Weekend Bin 00: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (982/1800)
-  Weekend Bin 01: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (992/1800)
-  Weekend Bin 02: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekend Bin 03: 21 max-pool trunks | Citywide 1-Hop Direct Pool: 59.8% (1076/1800)
-  Weekend Bin 04: 19 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (1067/1800)
-  Weekend Bin 05: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 56.4% (1016/1800)
-  Weekend Bin 06: 19 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (1022/1800)
-  Weekend Bin 07: 16 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (976/1800)
-  Weekend Bin 08: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 60.0% (1080/1800)
-  Weekend Bin 09: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (1038/1800)
-  Weekend Bin 10: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 57.3% (1032/1800)
-  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.4% (1034/1800)
-  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (973/1800)
-  Weekend Bin 13: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (955/1800)
-  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1021/1800)
-  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (919/1800)
-  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (952/1800)
-  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (878/1800)
-  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.4% (817/1800)
-  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (915/1800)
-  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (914/1800)
-  Weekend Bin 21: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (944/1800)
-  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (931/1800)
-  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (934/1800)
-  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (996/1800)
-  Weekend Bin 25: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 47.1% (848/1800)
-  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (970/1800)
-  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (942/1800)
-  Weekend Bin 28: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 47.8% (860/1800)
-  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (937/1800)
-  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (1012/1800)
-  Weekend Bin 31: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekend Bin 32: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (934/1800)
-  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (975/1800)
-  Weekend Bin 34: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 50.8% (914/1800)
-  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (990/1800)
-  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.6% (1090/1800)
-  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (974/1800)
-  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (1038/1800)
-  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (990/1800)
-  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.7% (1111/1800)
-  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1020/1800)
-  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (973/1800)
-  Weekend Bin 43: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 54.5% (981/1800)
-  Weekend Bin 44: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (993/1800)
-  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.8% (1095/1800)
-  Weekend Bin 46: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 58.3% (1049/1800)
-  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
+  Weekend Bin 00: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (942/1620)
+  Weekend Bin 01: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (815/1636)
+  Weekend Bin 02: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 60.0% (973/1622)
+  Weekend Bin 03: 19 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (933/1624)
+  Weekend Bin 04: 22 max-pool trunks | Citywide 1-Hop Direct Pool: 62.1% (1004/1618)
+  Weekend Bin 05: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 63.5% (1025/1613)
+  Weekend Bin 06: 19 max-pool trunks | Citywide 1-Hop Direct Pool: 56.2% (916/1630)
+  Weekend Bin 07: 18 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (885/1620)
+  Weekend Bin 08: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (861/1621)
+  Weekend Bin 09: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (870/1589)
+  Weekend Bin 10: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (906/1622)
+  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (926/1607)
+  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (886/1593)
+  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (858/1609)
+  Weekend Bin 14: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (859/1645)
+  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (909/1614)
+  Weekend Bin 16: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (789/1618)
+  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.5% (772/1625)
+  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (881/1627)
+  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.2% (765/1620)
+  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (900/1637)
+  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (835/1619)
+  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.0% (835/1636)
+  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.6% (853/1622)
+  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (834/1626)
+  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (888/1617)
+  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (939/1609)
+  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (926/1623)
+  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (901/1616)
+  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.1% (907/1616)
+  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.8% (997/1614)
+  Weekend Bin 31: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (884/1644)
+  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.2% (967/1634)
+  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (886/1606)
+  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (876/1632)
+  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (881/1633)
+  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 62.7% (1021/1629)
+  Weekend Bin 37: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 59.3% (956/1613)
+  Weekend Bin 38: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 59.6% (959/1609)
+  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.7% (950/1618)
+  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 61.5% (985/1601)
+  Weekend Bin 41: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (857/1613)
+  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (896/1612)
+  Weekend Bin 43: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (900/1638)
+  Weekend Bin 44: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (874/1589)
+  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.9% (986/1620)
+  Weekend Bin 46: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (876/1646)
+  Weekend Bin 47: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 54.8% (890/1624)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekend_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekend_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_context_l1\soft_routes_weekend_cov100_demand_index.json
@@ -720,107 +576,107 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_con
 ==========================================================================
 
 >>> PROCESSING WEEKDAY SCHEDULE (48 TIME BINS)...
-  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (948/1800)
-  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (928/1800)
-  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (919/1800)
-  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.6% (839/1800)
-  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (982/1800)
-  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (951/1800)
-  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (952/1800)
-  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (904/1800)
-  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (904/1800)
-  Weekday Bin 09: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 43.1% (775/1800)
-  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.8% (842/1800)
-  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.5% (1053/1800)
-  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.6% (1001/1800)
-  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (971/1800)
-  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (1036/1800)
-  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (903/1800)
-  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.6% (983/1800)
-  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.2% (1048/1800)
-  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.9% (988/1800)
-  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (953/1800)
-  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (996/1800)
-  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.5% (981/1800)
-  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 59.2% (1066/1800)
-  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.4% (980/1800)
-  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.7% (1002/1800)
-  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.8% (1041/1800)
-  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.6% (1018/1800)
-  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (955/1800)
-  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.2% (1047/1800)
-  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (1046/1800)
-  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1021/1800)
-  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.4% (1052/1800)
-  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1020/1800)
-  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (906/1800)
-  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.9% (1060/1800)
-  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.4% (1088/1800)
-  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.7% (1021/1800)
-  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (1027/1800)
-  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (998/1800)
-  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1004/1800)
-  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.7% (949/1800)
-  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.7% (859/1800)
-  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (1005/1800)
-  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (936/1800)
-  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.7% (912/1800)
-  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (940/1800)
-  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.9% (826/1800)
+  Weekday Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (868/1635)
+  Weekday Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (840/1611)
+  Weekday Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.9% (833/1637)
+  Weekday Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.9% (784/1602)
+  Weekday Bin 04: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (842/1609)
+  Weekday Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (878/1625)
+  Weekday Bin 06: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.4% (821/1628)
+  Weekday Bin 07: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (832/1614)
+  Weekday Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (836/1615)
+  Weekday Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.7% (746/1633)
+  Weekday Bin 10: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (917/1630)
+  Weekday Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.9% (901/1611)
+  Weekday Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (900/1624)
+  Weekday Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (914/1638)
+  Weekday Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (918/1615)
+  Weekday Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (876/1624)
+  Weekday Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.3% (912/1621)
+  Weekday Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (882/1613)
+  Weekday Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.1% (880/1626)
+  Weekday Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (876/1634)
+  Weekday Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.8% (924/1626)
+  Weekday Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.7% (879/1608)
+  Weekday Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.2% (926/1620)
+  Weekday Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (893/1625)
+  Weekday Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.7% (931/1613)
+  Weekday Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.9% (849/1605)
+  Weekday Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (931/1603)
+  Weekday Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (866/1615)
+  Weekday Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (867/1600)
+  Weekday Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (831/1620)
+  Weekday Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (858/1601)
+  Weekday Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.2% (831/1623)
+  Weekday Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 60.0% (970/1617)
+  Weekday Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 58.1% (944/1626)
+  Weekday Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (835/1634)
+  Weekday Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.4% (835/1624)
+  Weekday Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.2% (877/1617)
+  Weekday Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.1% (926/1623)
+  Weekday Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.6% (946/1643)
+  Weekday Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (852/1627)
+  Weekday Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.0% (884/1607)
+  Weekday Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (859/1626)
+  Weekday Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.4% (770/1623)
+  Weekday Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.2% (887/1608)
+  Weekday Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (803/1624)
+  Weekday Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.3% (849/1622)
+  Weekday Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.3% (777/1609)
+  Weekday Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.0% (728/1617)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekday_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekday_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekday_cov100_demand_index.json
 
 >>> PROCESSING WEEKEND SCHEDULE (48 TIME BINS)...
-  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (936/1800)
-  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.4% (853/1800)
-  Weekend Bin 02: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (944/1800)
-  Weekend Bin 03: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (978/1800)
-  Weekend Bin 04: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (966/1800)
-  Weekend Bin 05: 27 max-pool trunks | Citywide 1-Hop Direct Pool: 61.0% (1098/1800)
-  Weekend Bin 06: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 52.1% (938/1800)
-  Weekend Bin 07: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 53.4% (962/1800)
-  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (930/1800)
-  Weekend Bin 09: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.8% (879/1800)
-  Weekend Bin 10: 24 max-pool trunks | Citywide 1-Hop Direct Pool: 43.2% (778/1800)
-  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.5% (891/1800)
-  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.1% (883/1800)
-  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.2% (886/1800)
-  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.2% (922/1800)
-  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (873/1800)
-  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.9% (916/1800)
-  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.2% (904/1800)
-  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (889/1800)
-  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 44.3% (798/1800)
-  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.8% (860/1800)
-  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.3% (996/1800)
-  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.0% (882/1800)
-  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (935/1800)
-  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (960/1800)
-  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (927/1800)
-  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.5% (945/1800)
-  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.0% (972/1800)
-  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.8% (825/1800)
-  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.6% (964/1800)
-  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.1% (991/1800)
-  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.1% (956/1800)
-  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (968/1800)
-  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (940/1800)
-  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (944/1800)
-  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (923/1800)
-  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.4% (997/1800)
-  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.8% (968/1800)
-  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (906/1800)
-  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.0% (954/1800)
-  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.3% (960/1800)
-  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.3% (924/1800)
-  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.3% (834/1800)
-  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.0% (846/1800)
-  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.0% (864/1800)
-  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.4% (836/1800)
-  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 44.6% (803/1800)
-  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.9% (881/1800)
+  Weekend Bin 00: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.1% (795/1620)
+  Weekend Bin 01: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (794/1636)
+  Weekend Bin 02: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (807/1622)
+  Weekend Bin 03: 23 max-pool trunks | Citywide 1-Hop Direct Pool: 47.3% (768/1624)
+  Weekend Bin 04: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 49.9% (808/1618)
+  Weekend Bin 05: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 57.5% (928/1613)
+  Weekend Bin 06: 18 max-pool trunks | Citywide 1-Hop Direct Pool: 43.5% (709/1630)
+  Weekend Bin 07: 25 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (840/1620)
+  Weekend Bin 08: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.8% (840/1621)
+  Weekend Bin 09: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 46.6% (741/1589)
+  Weekend Bin 10: 26 max-pool trunks | Citywide 1-Hop Direct Pool: 45.7% (741/1622)
+  Weekend Bin 11: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.8% (848/1607)
+  Weekend Bin 12: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.1% (814/1593)
+  Weekend Bin 13: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.0% (836/1609)
+  Weekend Bin 14: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.2% (858/1645)
+  Weekend Bin 15: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (835/1614)
+  Weekend Bin 16: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.0% (777/1618)
+  Weekend Bin 17: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.5% (821/1625)
+  Weekend Bin 18: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 47.0% (764/1627)
+  Weekend Bin 19: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.3% (815/1620)
+  Weekend Bin 20: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.5% (810/1637)
+  Weekend Bin 21: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.6% (836/1619)
+  Weekend Bin 22: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.4% (824/1636)
+  Weekend Bin 23: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 55.8% (905/1622)
+  Weekend Bin 24: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 56.5% (918/1626)
+  Weekend Bin 25: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.5% (801/1617)
+  Weekend Bin 26: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.5% (781/1609)
+  Weekend Bin 27: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.9% (842/1623)
+  Weekend Bin 28: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.7% (754/1616)
+  Weekend Bin 29: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 52.4% (846/1616)
+  Weekend Bin 30: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 54.3% (876/1614)
+  Weekend Bin 31: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.4% (812/1644)
+  Weekend Bin 32: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.7% (844/1634)
+  Weekend Bin 33: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.9% (786/1606)
+  Weekend Bin 34: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.8% (812/1632)
+  Weekend Bin 35: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 49.3% (805/1633)
+  Weekend Bin 36: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.7% (874/1629)
+  Weekend Bin 37: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.9% (870/1613)
+  Weekend Bin 38: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 50.1% (806/1609)
+  Weekend Bin 39: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 51.5% (833/1618)
+  Weekend Bin 40: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.6% (778/1601)
+  Weekend Bin 41: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 53.2% (858/1613)
+  Weekend Bin 42: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 45.8% (739/1612)
+  Weekend Bin 43: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 40.3% (660/1638)
+  Weekend Bin 44: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.6% (773/1589)
+  Weekend Bin 45: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 46.0% (745/1620)
+  Weekend Bin 46: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 44.1% (726/1646)
+  Weekend Bin 47: 28 max-pool trunks | Citywide 1-Hop Direct Pool: 48.3% (785/1624)
 [Export] Saved routes: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekend_cov100.json
 [Export] Saved overlay: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekend_cov100_overlay.json
 [Export] Saved demand index: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\ablation_no_length_penalty\soft_routes_weekend_cov100_demand_index.json
@@ -829,4 +685,4 @@ Checkpoint: C:\Users\Viswa Vignan\Documents\RideSharing\models\gct_lm\gct_lm_con
 [Ablation Tables] Saved -> C:\Users\Viswa Vignan\Documents\RideSharing\paper\tables\gct_lm_ablation_results.json
 [Ablation Tables] Saved -> C:\Users\Viswa Vignan\Documents\RideSharing\paper\tables\gct_lm_ablation_results.csv
 
-# FINISHED: 2026-12-11T19:21:11Z | rc=0 | peak_rss_mb=4321.5
+# FINISHED: 2026-12-17T09:21:17Z | rc=0 | peak_rss_mb=2717.1

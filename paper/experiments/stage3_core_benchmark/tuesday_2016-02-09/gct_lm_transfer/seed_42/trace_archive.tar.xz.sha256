@@ -1,17 +1,15 @@
 {
-  "created_at": "2026-12-13T17:32:00Z",
+  "created_at": "2026-12-18T04:37:22Z",
   "archive": "trace_archive.tar.xz",
-  "archive_sha256": "69233154d69ff6d7a422a8fa3ea66c8d832b5b5d643f5a719fc63a7091ebb0c8",
-  "archive_bytes": 11208892,
+  "archive_sha256": "1438d4a4e7aa8c7d714b3343f4dd49fb6e5dd59acdd3094eb3528fe2a9c89920",
+  "archive_bytes": 6538092,
   "github_push_safe": true,
-  "raw_bytes": 517615992,
-  "compression_ratio": 46.18,
+  "raw_bytes": 252545064,
+  "compression_ratio": 38.63,
   "preset": 6,
   "verified": true,
   "files": {
-    "simulation_logs_gct_lm_transfer_20261212_044018.txt": "e01f4c1a8b76ff0a61538b00f4b9fcb14d11ba5f5385b13c97d00c40df631417",
-    "simulation_logs_gct_lm_transfer_20261212_095336.txt": "769bf27fd9d4ce239e62855d21e5744dfbc975103de7793d089778008cb6c584",
-    "simulation_trace_gct_lm_transfer_20261212_044018.xml": "2b019257bf137671f7b6ba953e0855512015c82238f8b3c7eb852da57d564444",
-    "simulation_trace_gct_lm_transfer_20261212_095336.xml": "44e35cbd0d9ea7dc265fceaf0b42e5b89f71ce0285456c307215e54daa193365"
+    "simulation_logs_gct_lm_transfer_20261217_145726.txt": "3196b8a7ec3a05aa25b42fa73b0f5743f1c961076ead52640c525f1add8cfbeb",
+    "simulation_trace_gct_lm_transfer_20261217_145726.xml": "fe78d40777ce45576430156bdb8c9f0ad452374d812c615d017a64ff76cb50a6"
   }
 }

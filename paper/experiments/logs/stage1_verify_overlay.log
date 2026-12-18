@@ -1,6 +1,6 @@
 # JOB: stage1_train_and_ablations/gct_lm_verify_overlay_invariants
 # CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -c import sys; sys.path.insert(0, 'src'); from sumo_lmc.gct_lm.verify import verify_soft_routes, verify_transfer_overlay; r='C:/Users/Viswa Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes.json'; o='C:/Users/Viswa Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json'; n='configs/manhattan_clean.net.xml'; verify_soft_routes(r, n); ok = verify_transfer_overlay(o, r); sys.exit(0 if ok else 1)
-# STARTED: 2026-12-11T19:21:47Z
+# STARTED: 2026-12-17T09:21:17Z
 
 ==========================================================================
        SCIENTIFIC & TOPOLOGICAL VERIFICATION REPORT (GCT-LM)
@@ -9,16 +9,16 @@ Loading SUMO network from: configs/manhattan_clean.net.xml ...
 Loading generated routes from: C:/Users/Viswa Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes.json ...
 
 --- RESULTS FOR GENERATED GCT-LM ROUTES ---
-Total Corridors Extracted: 1,340
-Total Road Transitions:   105,638
-Continuity / Routability: 100.00% (105638/105638 valid turns)
+Total Corridors Extracted: 1,342
+Total Road Transitions:   105,827
+Continuity / Routability: 100.00% (105827/105827 valid turns)
 24-Hour Coverage:         48/48 bins active (100.0%)
-Average Corridor Length:  4.45 km (min: 3.35 km, max: 5.93 km)
+Average Corridor Length:  4.42 km (min: 3.38 km, max: 5.93 km)
 
 >>> SUCCESS: ZERO DISCONNECTED EDGES! 100% MATHEMATICALLY ROUTABLE IN SUMO.
 
 --- LAYER-2 STATION-INDEXED TRANSFER OVERLAY VERIFICATION ---
-Verified 37,005 Layer-2 transfer links across 48 bins | Violations: 0
+Verified 38,197 Layer-2 transfer links across 48 bins | Violations: 0
 >>> SUCCESS: Layer-2 transfer overlay invariants verified 100%.
 
-# FINISHED: 2026-12-11T19:21:49Z | rc=0 | peak_rss_mb=196.2
+# FINISHED: 2026-12-17T09:21:21Z | rc=0 | peak_rss_mb=182.2

@@ -1,10 +1,10 @@
 {
-  "val_road_transitions": 566621,
+  "val_road_transitions": 566984,
   "invalid_gt_transitions": 0,
-  "avg_legal_out_degree": 2.977,
-  "uniform_legal_val_loss": 1.06126,
-  "uniform_legal_val_ppl": 2.89,
-  "markov_val_loss": 0.40057,
+  "avg_legal_out_degree": 2.976,
+  "uniform_legal_val_loss": 1.0608,
+  "uniform_legal_val_ppl": 2.889,
+  "markov_val_loss": 0.40061,
   "markov_val_ppl": 1.493,
-  "markov_val_top1_acc_pct": 88.39
+  "markov_val_top1_acc_pct": 88.36
 }

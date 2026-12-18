@@ -1,6 +1,6 @@
 # JOB: stage4_data_prep/init_state_tuesday_2016-02-09_10pct_v500
 # CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\tools\initialize_24hr_state.py --input-csv C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\filtered_trips_tuesday_2016-02-09_10pct.csv --output-path C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\simulation_state_tuesday_2016-02-09_10pct.jsonl --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --lscc-edges C:\Users\Viswa Vignan\Documents\RideSharing\configs\lscc_edges.json --num-vehicles 500 --seed 42 --format jsonl
-# STARTED: 2026-12-12T10:38:52Z
+# STARTED: 2026-12-17T15:13:33Z
 
 [1/4] Loading SUMO network from 'C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml'...
        Loaded LSCC: 10,137 edges.
@@ -13,4 +13,4 @@
        Mapped 30,304 valid requests from 30,470 rows (skipped_snap=11, skipped_route=155).
 [4/4] Saved streaming state -> C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\simulation_state_tuesday_2016-02-09_10pct.jsonl (42.9 MB)
 
-# FINISHED: 2026-12-12T10:38:59Z | rc=0 | peak_rss_mb=325.5
+# FINISHED: 2026-12-17T15:13:42Z | rc=0 | peak_rss_mb=321.9

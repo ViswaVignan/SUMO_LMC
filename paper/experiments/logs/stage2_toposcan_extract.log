@@ -1,6 +1,6 @@
 # JOB: stage2_offline_baselines/toposcan_extract
-# CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -m sumo_lmc.train_soft_routes --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --vocab-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\vocab.json --trips-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json --output-dir C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc --gct-weekday-json C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100.json --gct-weekend-json C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekend_cov100.json --matched-max-trunks 28 --num-workers 4
-# STARTED: 2026-12-11T19:22:06Z
+# CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -m sumo_lmc.train_soft_routes --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --vocab-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\vocab.json --trips-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json --output-dir C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc --gct-weekday-json C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekday_cov100.json --gct-weekend-json C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc\dynamic_soft_routes_weekend_cov100.json --matched-max-trunks 28 --split-seed 42 --num-workers 4
+# STARTED: 2026-12-17T09:21:22Z
 
 ==========================================================================
        TOPOSCAN CORRIDOR EXTRACTION (FULL & MATCHED-M BASELINES)
@@ -9,18 +9,18 @@ SUMO Network:    C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_c
 Tokenized Trips: C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json
 CPU Workers:     4 (hard cap = 5)
 Parameters:      ALPHA=5, MIN_LENGTH=1.5 km, CATCHMENT=500.0 m
-Loaded 172,800 trips across 96 slices.
+Loaded 155,520 trips across 96 slices [90% train split (seed=42)].
 
-Completed TopoScan extraction across 96 slices in 126.85s.
+Completed TopoScan extraction across 96 slices in 141.10s.
 
 --- TOPOSCAN (FULL) SUMMARY ---
-Weekday: 2400 corridors (50.0/bin), mean direct cov 46.32%
-Weekend: 2400 corridors (50.0/bin), mean direct cov 45.94%
+Weekday: 2378 corridors (49.5/bin), mean direct cov 44.39%
+Weekend: 2395 corridors (49.9/bin), mean direct cov 43.78%
 
 --- TOPOSCAN (MATCHED-M) SUMMARY ---
-Weekday Matched-M: 1340 corridors (27.9/bin)
-Weekend Matched-M: 1312 corridors (27.3/bin)
+Weekday Matched-M: 1342 corridors (28.0/bin)
+Weekend Matched-M: 1316 corridors (27.4/bin)
 
 >>> SUCCESS: TopoScan (Full & Matched-M), Layer-2 overlays & demand indices saved.
 
-# FINISHED: 2026-12-11T19:24:27Z | rc=0 | peak_rss_mb=1232.3
+# FINISHED: 2026-12-17T09:23:59Z | rc=0 | peak_rss_mb=3596.0

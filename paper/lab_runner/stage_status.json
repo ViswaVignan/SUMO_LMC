@@ -5,11 +5,11 @@
     "ram_launch_ceiling_gb": 9.5,
     "ram_hard_ceiling_gb": 12.0
   },
-  "updated_at": "2026-12-17T06:06:42Z",
+  "updated_at": "2026-12-18T04:39:00Z",
   "stages": {
     "stage0_preflight": {
       "status": "done",
-      "updated_at": "2026-12-11T16:57:29Z",
+      "updated_at": "2026-12-17T07:01:36Z",
       "jobs": {},
       "overall_ok": true,
       "report_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\lab_runner\\preflight_report.json",
@@ -17,7 +17,7 @@
     },
     "stage1_train_and_ablations": {
       "status": "done",
-      "updated_at": "2026-12-11T19:21:49Z",
+      "updated_at": "2026-12-17T09:21:21Z",
       "jobs": {
         "gct_lm_train_and_5row_ablation": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\logs\\stage1_gct_lm_train_and_ablation.log",
@@ -57,10 +57,10 @@
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:21:11Z",
+          "updated_at": "2026-12-17T09:21:17Z",
           "returncode": 0,
-          "duration_s": 8569.61,
-          "peak_rss_mb": 4321.51,
+          "duration_s": 8299.5,
+          "peak_rss_mb": 2717.13,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\gct_lm_ablation_results.csv",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\gct_lm_ablation_results.json",
@@ -110,10 +110,10 @@
             "import sys; sys.path.insert(0, 'src'); from sumo_lmc.gct_lm.verify import verify_soft_routes, verify_transfer_overlay; r='C:/Users/Viswa Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes.json'; o='C:/Users/Viswa Vignan/Documents/RideSharing/src/sumo_lmc/dynamic_soft_routes_weekday_overlay.json'; n='configs/manhattan_clean.net.xml'; verify_soft_routes(r, n); ok = verify_transfer_overlay(o, r); sys.exit(0 if ok else 1)"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:21:49Z",
+          "updated_at": "2026-12-17T09:21:21Z",
           "returncode": 0,
           "duration_s": 2.01,
-          "peak_rss_mb": 196.23,
+          "peak_rss_mb": 182.18,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_weekday_overlay.json"
           ]
@@ -123,7 +123,7 @@
     },
     "stage2_offline_baselines": {
       "status": "done",
-      "updated_at": "2026-12-11T19:29:56Z",
+      "updated_at": "2026-12-17T09:26:42Z",
       "jobs": {
         "toposcan_extract": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\logs\\stage2_toposcan_extract.log",
@@ -145,14 +145,16 @@
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_weekend_cov100.json",
             "--matched-max-trunks",
             "28",
+            "--split-seed",
+            "42",
             "--num-workers",
             "4"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:24:27Z",
+          "updated_at": "2026-12-17T09:23:59Z",
           "returncode": 0,
-          "duration_s": 141.14,
-          "peak_rss_mb": 1232.29,
+          "duration_s": 157.33,
+          "peak_rss_mb": 3596.02,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_toposcan_weekday.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_toposcan_matched_weekday.json",
@@ -189,10 +191,10 @@
             "28"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:29:44Z",
+          "updated_at": "2026-12-17T09:26:34Z",
           "returncode": 0,
-          "duration_s": 317.24,
-          "peak_rss_mb": 1301.71,
+          "duration_s": 154.46,
+          "peak_rss_mb": 1298.53,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\markov_val_metrics.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc\\dynamic_soft_routes_markov_weekday.json",
@@ -217,13 +219,17 @@
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\src\\sumo_lmc",
             "--out-dir",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables",
+            "--eval-split",
+            "val",
+            "--split-seed",
+            "42",
             "--strict-all-methods"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:29:56Z",
+          "updated_at": "2026-12-17T09:26:42Z",
           "returncode": 0,
-          "duration_s": 12.09,
-          "peak_rss_mb": 623.48,
+          "duration_s": 8.07,
+          "peak_rss_mb": 1068.44,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\offline_corridor_benchmark.csv",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\offline_corridor_benchmark.json"
@@ -234,7 +240,7 @@
     },
     "stage3_data_prep": {
       "status": "done",
-      "updated_at": "2026-12-11T19:30:51Z",
+      "updated_at": "2026-12-17T09:27:23Z",
       "jobs": {
         "extract_10pct_tuesday_saturday": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\logs\\extract_10pct.log",
@@ -285,10 +291,10 @@
             "jsonl"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T19:30:44Z",
+          "updated_at": "2026-12-17T09:27:23Z",
           "returncode": 0,
-          "duration_s": 6.04,
-          "peak_rss_mb": 325.39,
+          "duration_s": 6.05,
+          "peak_rss_mb": 322.66,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\simulation_state_tuesday_2016-02-09_10pct.jsonl"
           ]
@@ -321,13 +327,40 @@
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\simulation_state_saturday_2016-02-13_10pct.jsonl"
           ]
+        },
+        "extract_10pct_tuesday": {
+          "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\logs\\extract_10pct.log",
+          "cmd": [
+            "C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\tools\\extract_24hr_trips_feb.py",
+            "--input-csv",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\data\\yellow_tripdata_2016-02.csv",
+            "--dates",
+            "tuesday:2016-02-09",
+            "--sample-rate",
+            "0.1",
+            "--seed",
+            "42",
+            "--boundary-json",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\configs\\manhattan_boundary.json",
+            "--output-dir",
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data"
+          ],
+          "status": "done",
+          "updated_at": "2026-12-17T09:27:16Z",
+          "returncode": 0,
+          "duration_s": 33.28,
+          "peak_rss_mb": 578.48,
+          "required_outputs": [
+            "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\filtered_trips_tuesday_2016-02-09_10pct.csv"
+          ]
         }
       },
       "effective_workers": 1
     },
     "stage3_sumo_benchmarks": {
       "status": "done",
-      "updated_at": "2026-12-12T10:31:53Z",
+      "updated_at": "2026-12-17T15:13:00Z",
       "jobs": {
         "tuesday_2016-02-09__no_corridor__seed_42": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42\\runner_no_corridor_seed_42.log",
@@ -360,10 +393,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T20:28:45Z",
+          "updated_at": "2026-12-17T14:06:20Z",
           "returncode": 0,
-          "duration_s": 3473.39,
-          "peak_rss_mb": 876.81,
+          "duration_s": 16736.62,
+          "peak_rss_mb": 1106.16,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42\\simulation_summary_no_corridor.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\no_corridor\\seed_42\\metrics_per_bin_no_corridor.csv"
@@ -749,10 +782,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-11T23:10:17Z",
+          "updated_at": "2026-12-17T14:36:20Z",
           "returncode": 0,
-          "duration_s": 3806.25,
-          "peak_rss_mb": 1090.46,
+          "duration_s": 18536.25,
+          "peak_rss_mb": 1185.84,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_42\\simulation_summary_gct_lm_1hop.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_1hop\\seed_42\\metrics_per_bin_gct_lm_1hop.csv"
@@ -883,10 +916,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-12T05:19:09Z",
+          "updated_at": "2026-12-17T15:13:00Z",
           "returncode": 0,
-          "duration_s": 3334.44,
-          "peak_rss_mb": 1077.0,
+          "duration_s": 20736.03,
+          "peak_rss_mb": 1185.6,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_42\\simulation_summary_gct_lm_transfer.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage3_core_benchmark\\tuesday_2016-02-09\\gct_lm_transfer\\seed_42\\metrics_per_bin_gct_lm_transfer.csv"
@@ -1636,7 +1669,7 @@
     },
     "stage4_data_prep": {
       "status": "done",
-      "updated_at": "2026-12-12T10:38:59Z",
+      "updated_at": "2026-12-17T15:13:42Z",
       "jobs": {
         "extract_100pct_tuesday": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\logs\\extract_100pct.log",
@@ -1713,10 +1746,10 @@
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data"
           ],
           "status": "done",
-          "updated_at": "2026-12-12T10:38:52Z",
+          "updated_at": "2026-12-17T15:13:33Z",
           "returncode": 0,
-          "duration_s": 21.11,
-          "peak_rss_mb": 136.27,
+          "duration_s": 32.22,
+          "peak_rss_mb": 578.06,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\filtered_trips_tuesday_2016-02-09_10pct.csv"
           ]
@@ -1742,10 +1775,10 @@
             "jsonl"
           ],
           "status": "done",
-          "updated_at": "2026-12-12T10:38:59Z",
+          "updated_at": "2026-12-17T15:13:42Z",
           "returncode": 0,
-          "duration_s": 6.03,
-          "peak_rss_mb": 325.49,
+          "duration_s": 8.06,
+          "peak_rss_mb": 321.9,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\experiments\\eval_24hr_head_to_head\\data\\simulation_state_tuesday_2016-02-09_10pct.jsonl"
           ]
@@ -1808,7 +1841,7 @@
     },
     "stage4_sensitivity_10pct": {
       "status": "done",
-      "updated_at": "2026-12-13T17:20:24Z",
+      "updated_at": "2026-12-17T23:01:33Z",
       "jobs": {
         "gct_lm_transfer_f300_k2_s42": {
           "log_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\fleet_scaling\\tuesday_2016-02-09\\gct_lm_transfer_f300_k2_s42\\runner_gct_lm_transfer_f300_k2_s42.log",
@@ -2549,10 +2582,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-12T15:53:10Z",
+          "updated_at": "2026-12-17T22:58:10Z",
           "returncode": 0,
-          "duration_s": 3157.24,
-          "peak_rss_mb": 1074.61,
+          "duration_s": 27867.65,
+          "peak_rss_mb": 1186.35,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell0_f300_s42\\simulation_summary_gct_lm_transfer.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell0_f300_s42\\metrics_per_bin_gct_lm_transfer.csv"
@@ -2589,10 +2622,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-12T16:13:28Z",
+          "updated_at": "2026-12-17T22:15:38Z",
           "returncode": 0,
-          "duration_s": 3251.02,
-          "peak_rss_mb": 905.97,
+          "duration_s": 25315.73,
+          "peak_rss_mb": 1109.09,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell0_f300_s42\\simulation_summary_no_corridor.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell0_f300_s42\\metrics_per_bin_no_corridor.csv"
@@ -2633,10 +2666,10 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-13T17:12:46Z",
+          "updated_at": "2026-12-17T23:01:33Z",
           "returncode": 0,
-          "duration_s": 3817.2,
-          "peak_rss_mb": 1081.41,
+          "duration_s": 28069.57,
+          "peak_rss_mb": 1186.07,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell15_f300_s42\\simulation_summary_gct_lm_transfer.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\gct_lm_transfer_dwell15_f300_s42\\metrics_per_bin_gct_lm_transfer.csv"
@@ -2673,26 +2706,26 @@
             "2"
           ],
           "status": "done",
-          "updated_at": "2026-12-13T17:20:24Z",
+          "updated_at": "2026-12-17T22:20:42Z",
           "returncode": 0,
-          "duration_s": 4274.92,
-          "peak_rss_mb": 933.72,
+          "duration_s": 25618.63,
+          "peak_rss_mb": 1108.54,
           "required_outputs": [
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell15_f300_s42\\simulation_summary_no_corridor.json",
             "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\experiments\\stage4_sensitivity\\dwell_time\\tuesday_2016-02-09\\no_corridor_dwell15_f300_s42\\metrics_per_bin_no_corridor.csv"
           ]
         }
       },
-      "effective_workers": 3
+      "effective_workers": 4
     },
     "stage5_compress_artifacts": {
       "status": "done",
-      "updated_at": "2026-12-17T06:06:42Z",
+      "updated_at": "2026-12-18T04:39:00Z",
       "jobs": {},
-      "archives_count": 4,
-      "total_raw_bytes": 17677761774,
-      "total_archive_bytes": 303570816,
-      "report_path": "paper\\tables\\stage5_large_scale_compression_report.json"
+      "archives_count": 7,
+      "total_raw_bytes": 1668035375,
+      "total_archive_bytes": 41062772,
+      "report_path": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing\\paper\\tables\\stage5_compression_report.json"
     },
     "stage4_large_scale": {
       "status": "done",

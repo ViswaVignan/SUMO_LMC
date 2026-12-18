@@ -1,6 +1,6 @@
 # JOB: stage4_data_prep/extract_10pct_tuesday
 # CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\tools\extract_24hr_trips_feb.py --input-csv C:\Users\Viswa Vignan\Documents\RideSharing\data\yellow_tripdata_2016-02.csv --dates tuesday:2016-02-09 --sample-rate 0.1 --seed 42 --boundary-json C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_boundary.json --output-dir C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data
-# STARTED: 2026-12-12T10:38:31Z
+# STARTED: 2026-12-17T15:13:01Z
 
 ===========================================================================
  HARMONIZED TEST TRIP EXTRACTOR (1 TAXI TRIP = 1 REQUEST)
@@ -22,4 +22,4 @@
 Scan complete: 11,382,049 total rows -> 304,674 in-boundary trips.
   [tuesday | 2016-02-09] 100% pool=304,674 -> kept=30,470 requests -> C:\Users\Viswa Vignan\Documents\RideSharing\experiments\eval_24hr_head_to_head\data\filtered_trips_tuesday_2016-02-09_10pct.csv
 
-# FINISHED: 2026-12-12T10:38:52Z | rc=0 | peak_rss_mb=136.3
+# FINISHED: 2026-12-17T15:13:33Z | rc=0 | peak_rss_mb=578.1

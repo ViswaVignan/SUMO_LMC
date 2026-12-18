@@ -1,13 +1,13 @@
 {
-  "checked_at": "2026-12-11T16:57:29Z",
+  "checked_at": "2026-12-17T07:01:36Z",
   "repo_root": "C:\\Users\\Viswa Vignan\\Documents\\RideSharing",
   "overall_ok": true,
   "critical_failures": [],
   "memory_snapshot_gb": {
     "total_gb": 31.113,
-    "used_gb": 13.999,
-    "available_gb": 17.114,
-    "percent": 45.0,
+    "used_gb": 16.909,
+    "available_gb": 14.204,
+    "percent": 54.3,
     "psutil_available": 1.0
   },
   "checks": [
@@ -33,13 +33,13 @@
       "name": "host_ram_headroom",
       "status": "PASS",
       "critical": false,
-      "detail": "RAM gate OK: runner_rss=0.00 GB <= 9.50 GB, host_avail=17.11 GB (host_used=14.00/31.1 GB, runner_ceiling=12.0 GB)"
+      "detail": "RAM gate OK: runner_rss=0.00 GB <= 9.50 GB, host_avail=14.20 GB (host_used=16.91/31.1 GB, runner_ceiling=12.0 GB)"
     },
     {
       "name": "disk_free_space",
       "status": "PASS",
       "critical": false,
-      "detail": "409.1 GB free at C:\\Users\\Viswa Vignan\\Documents\\RideSharing"
+      "detail": "415.9 GB free at C:\\Users\\Viswa Vignan\\Documents\\RideSharing"
     },
     {
       "name": "pkg_numpy",
@@ -69,7 +69,7 @@
       "name": "sumo_libsumo",
       "status": "PASS",
       "critical": true,
-      "detail": "sumolib=OK, libsumo=OK, SUMO_HOME='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\sumo', sumo_bin='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\sumo.EXE'"
+      "detail": "sumolib=OK, libsumo=OK, SUMO_HOME='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\sumo', sumo_bin='C:\\Users\\Viswa Vignan\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\sumo\\bin\\sumo.EXE'"
     },
     {
       "name": "config_manhattan_clean.net.xml",

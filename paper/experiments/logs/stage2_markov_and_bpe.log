@@ -1,14 +1,14 @@
 # JOB: stage2_offline_baselines/markov_and_spatial_bpe
 # CMD: C:\Users\Viswa Vignan\AppData\Local\Programs\Python\Python311\python.exe -m sumo_lmc.gct_lm.baselines --method all --net-xml C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml --lscc-edges C:\Users\Viswa Vignan\Documents\RideSharing\configs\lscc_edges.json --vocab-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\vocab.json --trips-json C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\trips_month_tokenized.json --topo-cache C:\Users\Viswa Vignan\Documents\RideSharing\data\gct_lm_cache\topo_transitions.json --output-dir C:\Users\Viswa Vignan\Documents\RideSharing\src\sumo_lmc --tables-dir C:\Users\Viswa Vignan\Documents\RideSharing\paper\tables --split-seed 42 --max-trunks 28
-# STARTED: 2026-12-11T19:24:27Z
+# STARTED: 2026-12-17T09:23:59Z
 
 [Baselines] Reading SUMO net: C:\Users\Viswa Vignan\Documents\RideSharing\configs\manhattan_clean.net.xml
 
 >>> Running 1st-Order Markov + Constrained Beam Search Baseline...
-  [Markov-1 Validation] {'val_road_transitions': 566621, 'invalid_gt_transitions': 0, 'avg_legal_out_degree': 2.977, 'uniform_legal_val_loss': 1.06126, 'uniform_legal_val_ppl': 2.89, 'markov_val_loss': 0.40057, 'markov_val_ppl': 1.493, 'markov_val_top1_acc_pct': 88.39}
-  Markov-1 baseline exported in 66.77s.
+  [Markov-1 Validation] {'val_road_transitions': 566984, 'invalid_gt_transitions': 0, 'avg_legal_out_degree': 2.976, 'uniform_legal_val_loss': 1.0608, 'uniform_legal_val_ppl': 2.889, 'markov_val_loss': 0.40061, 'markov_val_ppl': 1.493, 'markov_val_top1_acc_pct': 88.36}
+  Markov-1 baseline exported in 68.02s.
 
->>> Running Spatial-BPE Baseline...
-  Spatial-BPE baseline exported in 245.88s.
+>>> Running Spatial-BPE Baseline (Train-Split Only, Genuine BPE Merges)...
+  Spatial-BPE baseline exported in 81.41s.
 
-# FINISHED: 2026-12-11T19:29:44Z | rc=0 | peak_rss_mb=1301.7
+# FINISHED: 2026-12-17T09:26:34Z | rc=0 | peak_rss_mb=1298.5

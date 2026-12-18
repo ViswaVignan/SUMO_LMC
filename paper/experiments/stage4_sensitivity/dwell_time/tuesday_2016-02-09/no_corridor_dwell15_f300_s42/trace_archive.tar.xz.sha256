@@ -1,15 +1,15 @@
 {
-  "created_at": "2026-12-13T17:42:08Z",
+  "created_at": "2026-12-18T04:39:00Z",
   "archive": "trace_archive.tar.xz",
-  "archive_sha256": "cf59a4fbb4ad2807987b44e4c0ea14a7def6085d3676622ae4edf8fa25decaba",
-  "archive_bytes": 6742008,
+  "archive_sha256": "7a8405929326b9398eda1c89d09df22b2a1fb38e2404d76d96e3c95e8d272c65",
+  "archive_bytes": 5068280,
   "github_push_safe": true,
-  "raw_bytes": 346914879,
-  "compression_ratio": 51.46,
+  "raw_bytes": 222481228,
+  "compression_ratio": 43.9,
   "preset": 6,
   "verified": true,
   "files": {
-    "simulation_logs_no_corridor_20261213_213910.txt": "486d6fe474806d135913bff0e6afdf6da11e164bfcfcf0d8a23db433b3352628",
-    "simulation_trace_no_corridor_20261213_213910.xml": "e7e203b49bfb1c9e7b620a3e30816cb49ed2129f17ac18bf0ddbf55f06d5ce5e"
+    "simulation_logs_no_corridor_20261217_204345.txt": "1b9c443ceadcdc5711853a089de3a66eceb66a1737ba0b6b5a5ecb0ff17147ef",
+    "simulation_trace_no_corridor_20261217_204345.xml": "869c43869f90aff69cd2d8deb1eb91a77883fb983eb6af7d4c35ea75a133134e"
   }
 }
