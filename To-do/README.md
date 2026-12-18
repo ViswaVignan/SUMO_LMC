@@ -34,6 +34,7 @@ Because the Lab PC's Antigravity does not share this conversation's context, **G
 | [`01_architecture_decisions.md`](01_architecture_decisions.md) | Locked engineering & scientific decisions: GCT-LM fixes, true map-generic Layer-2 Transfer Graph (Option B), unified $\Omega_k$ equilibrium balancing, harmonized baselines, and physical ITS KPIs. |
 | [`02_lab_pc_execution_spec.md`](02_lab_pc_execution_spec.md) | Lab Windows PC resource limits ($\le 5$ cores, $\le 12$ GB RAM), 4 mandatory RAM leak fixes, disk-backed trace streaming + post-run compression, and the Lab Antigravity handoff protocol. |
 | [`03_master_checklist.md`](03_master_checklist.md) | Phase-by-phase actionable checklist mapping every audit Black Hole (`BH-1`–`BH-14`) to exact code files, verification criteria, and December 10–31 milestones. |
+| [`04_fleet_sizing_and_calibration_proof.md`](04_fleet_sizing_and_calibration_proof.md) | Little's Law & spatial-scaling mathematical proof justifying why SUMO requires calibrating $N_{10\%}^*$ and $N_{100\%}^*$ to the $\ge 90\%$ QoS knee rather than linear $0.1\times$ scaling from Alonso-Mora's kinematic 3,000-vehicle point. |
 
 ---
 
