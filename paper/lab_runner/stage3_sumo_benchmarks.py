@@ -229,7 +229,7 @@ def main() -> int:
     parser.add_argument("--seeds", type=str, default="42,43,44")
     parser.add_argument("--methods", type=str, default="all", help="Comma-separated methods or 'all'")
     parser.add_argument("--fleet-size", type=int, default=300)
-    parser.add_argument("--state-fleet-size", type=int, default=500)
+    parser.add_argument("--state-fleet-size", type=int, default=600)
     parser.add_argument("--max-subset-size", type=int, default=2, choices=[1, 2, 3, 4])
     parser.add_argument("--horizon", type=int, default=None, help="Optional sim horizon override in seconds")
     parser.add_argument("--max-workers", type=int, default=3, help="Concurrent SUMO workers (capped <= 4)")

@@ -141,7 +141,13 @@ WALKING_SPEED_M_S = 1.24  # Harmonized pedestrian walking speed (m/s)
 # Rebuilt every time the 30-min bin changes. Allows instant answers to:
 #   "Is this vehicle/passenger on an active soft route trunk?"
 _trunk_edge_index: Dict[str, Set[int]] = {}   # edge_id → {trunk_idx, ...}
+_trunk_edge_pos: Dict[Tuple[int, str], int] = {}  # (trunk_idx, edge_id) → earliest edge position along trunk
 _trunk_edge_index_bin: str = ""                # which bin the index was built for
+
+EMPTY_VEHICLE_MAX_PICKUP_M = 2000.0
+EMPTY_VEHICLE_DOWNSTREAM_MAX_PICKUP_M = 1000.0
+LEG2_RESCUE_MAX_PICKUP_M = 2500.0
+SIGNALIZED_PICKUP_SPEED_MPS = 5.0
 
 TRUNK_PROXIMITY_M = 500.0  # metres — vehicles within this distance of a trunk edge count as "on trunk"
 
@@ -220,14 +226,16 @@ def compute_pigouvian_subsidy(omega: float) -> float:
 
 def _rebuild_trunk_edge_index(current_bin: str):
     """Rebuild the inverted edge→trunk index when the 30-min bin changes."""
-    global _trunk_edge_index, _trunk_edge_index_bin
+    global _trunk_edge_index, _trunk_edge_pos, _trunk_edge_index_bin
     if current_bin == _trunk_edge_index_bin:
         return  # already up to date
     _trunk_edge_index = {}
+    _trunk_edge_pos = {}
     trunks = _dynamic_soft_routes.get(current_bin, [])
     for trunk_idx, trunk in enumerate(trunks):
-        for edge_id in trunk:
+        for edge_pos, edge_id in enumerate(trunk):
             _trunk_edge_index.setdefault(edge_id, set()).add(trunk_idx)
+            _trunk_edge_pos.setdefault((trunk_idx, edge_id), edge_pos)
     _trunk_edge_index_bin = current_bin
 
 HEATUP_SEC = 900.0  # 15-minute physical fleet warm-up to proactively distribute vehicles
@@ -955,34 +963,50 @@ def _get_edge_coord(net, edge_id: str) -> Tuple[float, float]:
     return coord
 
 def passenger_feasible_for_vehicle(net, node_coords, vehicle, current_edge: str, passenger: Passenger) -> bool:
-    # ── TRUNK-AWARE FEASIBILITY FILTER ──────────────────────────────────────
-    # If the vehicle is empty, check trunk congruence first.
-    # Vehicles on a trunk should prefer passengers on the same trunk.
-    # Vehicles NOT on a trunk use a 2km proximity clamp.
+    # ── TRUNK-AWARE & PROXIMITY-CLAMPED FEASIBILITY FILTER ──────────────────
+    # Empty vehicles NEVER bypass the 2.0 km pickup proximity clamp (2.5 km for
+    # mid-transfer waiting_leg2 hub rescue). If an empty vehicle shares a directed
+    # trunk with the passenger and is strictly downstream on all shared trunks,
+    # tighten the turnaround radius to 1.0 km.
     if not vehicle.assigned_passengers and not vehicle.onboard_passengers:
         try:
             px, py = passenger.raw["origin_xy"]
             vx, vy = _get_edge_coord(net, current_edge)
             dist_sq = (px - vx)**2 + (py - vy)**2
-            
-            # Check if both vehicle and passenger share a trunk
-            veh_trunks = _trunk_edge_index.get(current_edge, set())
-            pax_trunks = set()
-            for node in passenger.raw.get("S_p_pickup", []):
-                try:
-                    pedge = node_to_edge(net, node)
-                    if pedge and pedge in _trunk_edge_index:
-                        pax_trunks.update(_trunk_edge_index[pedge])
-                except Exception:
-                    pass
-            
-            if veh_trunks and pax_trunks and veh_trunks & pax_trunks:
-                # Same trunk — always feasible (the trunk IS the soft route)
-                return True
-            
-            # Not on the same trunk — use proximity clamp (2km)
-            if dist_sq > 2000.0**2:
+
+            is_leg2 = (passenger.raw.get("transfer_stage") == "waiting_leg2")
+            max_r = LEG2_RESCUE_MAX_PICKUP_M if is_leg2 else EMPTY_VEHICLE_MAX_PICKUP_M
+            if dist_sq > max_r ** 2:
                 return False
+
+            if not is_leg2 and dist_sq > EMPTY_VEHICLE_DOWNSTREAM_MAX_PICKUP_M ** 2:
+                veh_trunks = _trunk_edge_index.get(current_edge, set())
+                if veh_trunks:
+                    pax_edges = []
+                    pax_trunks = set()
+                    for node in passenger.raw.get("S_p_pickup", []):
+                        try:
+                            pedge = node_to_edge(net, node)
+                            if pedge and pedge in _trunk_edge_index:
+                                pax_edges.append(pedge)
+                                pax_trunks.update(_trunk_edge_index[pedge])
+                        except Exception:
+                            pass
+                    shared = veh_trunks & pax_trunks
+                    if shared:
+                        all_downstream = True
+                        for t_idx in shared:
+                            v_pos = _trunk_edge_pos.get((t_idx, current_edge))
+                            p_positions = [
+                                _trunk_edge_pos[(t_idx, pe)]
+                                for pe in pax_edges
+                                if (t_idx, pe) in _trunk_edge_pos
+                            ]
+                            if v_pos is None or not p_positions or v_pos <= max(p_positions):
+                                all_downstream = False
+                                break
+                        if all_downstream:
+                            return False
         except Exception:
             pass
         return True
@@ -1524,8 +1548,9 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             for tidx in v_rec["trunks"]:
                 eff_supply[tidx] = eff_supply.get(tidx, 0.0) + 1.0
 
-    # ── Online 3-Stage Triage (1-Hop Direct -> Supply-Gated 2-Hop Transfer -> Fallback) ──
-    trunk_passengers: Dict[int, List[Passenger]] = {}
+    # ── Strict 3-Tier Triage: Tier 1 (1-Hop Direct) -> Tier 2 (2-Hop Transfer) -> Tier 3 (Reserve Fallback) ──
+    direct_trunk_passengers: Dict[int, List[Passenger]] = {}
+    transfer_candidates_by_hop1: Dict[int, List[Tuple[Passenger, dict, str, str]]] = {}
     fallback_passengers: List[Passenger] = []
     planned_hop2_load: Dict[int, int] = {}
 
@@ -1535,34 +1560,28 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
         if t_stage == "walking_transfer":
             continue
 
-        # Case A: Leg-2 transfer passenger ready at hub (priority + cross-bin safe)
+        # Case A: Leg-2 transfer passenger ready at hub (priority in Phase 1 + cross-bin safe)
         if t_stage == "waiting_leg2":
             plan = p.raw.get("transfer_plan", {})
             hop2 = plan.get("hop2_trunk")
             orig_bin = plan.get("origin_bin")
             if active_trunks and orig_bin == current_bin and hop2 is not None and 0 <= int(hop2) < num_active_trunks:
-                trunk_passengers.setdefault(int(hop2), []).append(p)
+                direct_trunk_passengers.setdefault(int(hop2), []).append(p)
             elif _transfer_router is not None and active_trunks:
                 res_l2 = _transfer_router.route_passenger(
                     p.raw["origin_xy"], p.raw["dest_xy"], time_bin=int(current_bin), allow_transfers=False
                 )
                 if res_l2["mode"] == "direct":
-                    trunk_passengers.setdefault(int(res_l2["trunk_id"]), []).append(p)
+                    direct_trunk_passengers.setdefault(int(res_l2["trunk_id"]), []).append(p)
                 else:
                     fallback_passengers.append(p)
             else:
                 fallback_passengers.append(p)
             continue
 
-        # Case B: Passenger already initialized for Leg 1
+        # Case B: Always revert unboarded waiting_leg1 before fresh triage so no stale
+        # Leg-1 plan enters Phase 1 alongside direct 1-hop riders.
         if t_stage == "waiting_leg1":
-            plan = p.raw.get("transfer_plan", {})
-            hop1 = plan.get("hop1_trunk")
-            orig_bin = plan.get("origin_bin")
-            if active_trunks and orig_bin == current_bin and hop1 is not None and 0 <= int(hop1) < num_active_trunks:
-                trunk_passengers.setdefault(int(hop1), []).append(p)
-                continue
-            # Bin rolled over before Leg-1 pickup: restore original destination and re-triage cleanly
             _transfer_sm.revert_unboarded_leg1(p.raw)
             _reduced_choices_cache.pop(pid, None)
 
@@ -1590,19 +1609,15 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
         if res["mode"] == "direct":
             p.raw["routing_mode"] = "direct"
-            trunk_passengers.setdefault(int(res["trunk_id"]), []).append(p)
-        elif res["mode"] == "transfer":
+            direct_trunk_passengers.setdefault(int(res["trunk_id"]), []).append(p)
+        elif res["mode"] == "transfer" and not DISABLE_TRANSFERS:
             hop1 = int(res["hop1_trunk"])
-            hop2 = int(res["hop2_trunk"])
             trip_dist_m = float(p.raw.get("ideal_dist_m") or math.hypot(float(dx) - float(ox), float(dy) - float(oy)))
-            hop2_sup = eff_supply.get(hop2, 0.0)
-            hop1_has_supply = (eff_supply.get(hop1, 0.0) >= 1.0) and (trunk_cap_vids.get(hop1, 0) >= 1)
-            hop2_has_supply = (hop2_sup >= 1.0) and (planned_hop2_load.get(hop2, 0) < max(2, int(2.0 * hop2_sup)))
-
             egress_edge = res.get("transfer_egress_edge", "")
             access_edge = res.get("transfer_access_edge", "")
+            egress_node = access_node = None
             valid_hub = False
-            if trip_dist_m >= MIN_LIVE_TRANSFER_DIST_M and hop1_has_supply and hop2_has_supply:
+            if trip_dist_m >= MIN_LIVE_TRANSFER_DIST_M and (0 <= hop1 < num_active_trunks):
                 try:
                     egress_node = net.getEdge(egress_edge).getToNode().getID()
                     access_node = net.getEdge(access_edge).getFromNode().getID()
@@ -1618,28 +1633,17 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                     egress_node = access_node = None
                     valid_hub = False
 
+            p.raw["routing_mode"] = "fallback"
             if valid_hub:
-                _transfer_sm.initialize_leg1(
-                    p_raw=p.raw,
-                    transfer_plan=res,
-                    transfer_egress_node=egress_node,
-                    transfer_access_node=access_node,
-                    transfer_egress_xy=node_coords[egress_node],
-                    transfer_access_xy=node_coords[access_node],
-                    origin_bin=current_bin,
-                )
-                planned_hop2_load[hop2] = planned_hop2_load.get(hop2, 0) + 1
-                _reduced_choices_cache.pop(pid, None)
-                trunk_passengers.setdefault(hop1, []).append(p)
+                transfer_candidates_by_hop1.setdefault(hop1, []).append((p, res, egress_node, access_node))
             else:
-                p.raw["routing_mode"] = "fallback"
                 fallback_passengers.append(p)
         else:
             p.raw["routing_mode"] = "fallback"
             fallback_passengers.append(p)
 
     # ── Per-Trunk Demand, Effective Supply & Unified Omega_k(t) Equilibrium ──
-    _trunk_demand = {tidx: len(pax_list) for tidx, pax_list in trunk_passengers.items()}
+    _trunk_demand = {tidx: len(pax_list) for tidx, pax_list in direct_trunk_passengers.items()}
 
     trunk_omega: Dict[int, float] = {}
     trunk_match_prob: Dict[int, float] = {}
@@ -1667,10 +1671,11 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
     assignments = []
     locally_assigned_vids = set()
+    phase1_assigned_counts: Dict[str, int] = {}
 
-    # ── Phase 1: Trunk-matched assignments using V3 GTC + Ω ──
-    for trunk_idx in sorted(trunk_passengers.keys()):
-        t_passengers = trunk_passengers[trunk_idx]
+    # ── Phase 1 (Tier 1): 1-Hop Soft-Route Direct + Priority waiting_leg2 ──
+    for trunk_idx in sorted(direct_trunk_passengers.keys()):
+        t_passengers = direct_trunk_passengers[trunk_idx]
         omega_i = trunk_omega.get(trunk_idx, 0.0)
         p_match = trunk_match_prob.get(trunk_idx, 0.0)
         has_leg2 = any(p.raw.get("transfer_stage") == "waiting_leg2" for p in t_passengers)
@@ -1704,6 +1709,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             except (KeyError, TypeError):
                 continue
 
+            is_leg2 = (p.raw.get("transfer_stage") == "waiting_leg2")
             for vid in trunk_vids:
                 if vid not in vehicle_positions:
                     continue
@@ -1713,7 +1719,15 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                     continue
                 _, vx, vy = vehicle_positions[vid]
                 dsq = (px - vx) ** 2 + (py - vy) ** 2
-                if dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
+                is_empty = (not veh.assigned_passengers and not veh.onboard_passengers)
+                if is_empty:
+                    max_reach = min(
+                        LEG2_RESCUE_MAX_PICKUP_M if is_leg2 else EMPTY_VEHICLE_MAX_PICKUP_M,
+                        p.wait_remaining * SIGNALIZED_PICKUP_SPEED_MPS,
+                    )
+                    if dsq > max_reach ** 2:
+                        continue
+                elif dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
                     continue
                 if not passenger_feasible_for_vehicle(net, node_coords, veh,
                                                        vehicle_positions[vid][0], p):
@@ -1778,15 +1792,152 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                 
             assignments.append((vid, best))
             locally_assigned_vids.add(vid)
+            phase1_assigned_counts[vid] = len(best["subset"])
             for cp in best["subset"]:
                 available.pop(cp.raw["id"], None)
 
-    # ── Phase 2: Proximity fallback for dead-zone passengers ──
+    # ── Phase 2 (Tier 2): Layer-2 2-Hop Soft-Route Transfers (Strictly Secondary) ──
+    # Only riders NOT covered by a single 1-hop soft route enter Phase 2, using
+    # strictly post-Phase-1 remaining trunk capacity and preferring pooled hop-1 vehicles.
+    if not DISABLE_TRANSFERS and transfer_candidates_by_hop1 and _transfer_sm is not None:
+        post_p1_records = []
+        post_p1_cap_vids: Dict[int, int] = {}
+        post_p1_idle_vids: Dict[int, int] = {}
+        for v_rec in vehicle_records:
+            r_vid = v_rec["vid"]
+            p1_cnt = phase1_assigned_counts.get(r_vid, 0)
+            r_cap = max(1, int(v_rec["capacity"]))
+            r_onb = int(v_rec["onboard_count"])
+            r_asgn = int(v_rec["assigned_count"]) + p1_cnt
+            rem_after_p1 = max(0, r_cap - r_onb - r_asgn)
+            post_rec = dict(v_rec)
+            post_rec["assigned_count"] = r_asgn
+            post_p1_records.append(post_rec)
+            if r_vid not in locally_assigned_vids and rem_after_p1 > 0:
+                for tidx in v_rec["trunks"]:
+                    post_p1_cap_vids[tidx] = post_p1_cap_vids.get(tidx, 0) + 1
+                    if r_onb == 0 and r_asgn == 0:
+                        post_p1_idle_vids[tidx] = post_p1_idle_vids.get(tidx, 0) + 1
+
+        post_p1_eff_supply: Dict[int, float] = {}
+        if _equilibrium_controller is not None and num_active_trunks > 0:
+            post_p1_eff_supply = _equilibrium_controller.compute_effective_supply(
+                post_p1_records, num_active_trunks
+            )
+        else:
+            for v_rec in post_p1_records:
+                if (v_rec["capacity"] - v_rec["onboard_count"] - v_rec["assigned_count"]) > 0:
+                    for tidx in v_rec["trunks"]:
+                        post_p1_eff_supply[tidx] = post_p1_eff_supply.get(tidx, 0.0) + 1.0
+
+        for hop1 in sorted(transfer_candidates_by_hop1.keys()):
+            avail_hop1_vids = sorted(
+                vid for vid, t_set in vehicle_trunk_map.items()
+                if hop1 in t_set
+                and vid in vehicle_positions
+                and vid not in locally_assigned_vids
+                and (vehicles[vid].capacity - len(vehicles[vid].assigned_passengers) - len(vehicles[vid].onboard_passengers)) > 0
+            )
+            if not avail_hop1_vids:
+                continue
+
+            cands = sorted(
+                transfer_candidates_by_hop1[hop1],
+                key=lambda item: (item[0].wait_remaining, item[0].raw["id"]),
+            )
+            for p, res, egress_node, access_node in cands:
+                pid = p.raw["id"]
+                if pid not in available:
+                    continue
+                hop2 = int(res["hop2_trunk"])
+                hop2_sup = post_p1_eff_supply.get(hop2, 0.0)
+                if (
+                    post_p1_cap_vids.get(hop2, 0) < 1
+                    or hop2_sup < 1.5
+                    or planned_hop2_load.get(hop2, 0) >= max(1, int(hop2_sup))
+                ):
+                    continue
+
+                try:
+                    px, py = p.raw["origin_xy"]
+                except (KeyError, TypeError):
+                    continue
+
+                hop1_veh_cands: List[Tuple[int, float, str]] = []
+                for vid in avail_hop1_vids:
+                    if vid in locally_assigned_vids:
+                        continue
+                    veh = vehicles[vid]
+                    remaining_cap = veh.capacity - len(veh.assigned_passengers) - len(veh.onboard_passengers)
+                    if remaining_cap <= 0:
+                        continue
+                    is_empty = (not veh.assigned_passengers and not veh.onboard_passengers)
+                    if is_empty:
+                        if post_p1_idle_vids.get(hop1, 0) < 2 and trunk_omega.get(hop1, 0.0) > 0.0:
+                            continue
+                    current_edge, vx, vy = vehicle_positions[vid]
+                    dsq = (px - vx) ** 2 + (py - vy) ** 2
+                    if is_empty:
+                        max_reach = min(EMPTY_VEHICLE_MAX_PICKUP_M, p.wait_remaining * SIGNALIZED_PICKUP_SPEED_MPS)
+                        if dsq > max_reach ** 2:
+                            continue
+                    elif dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
+                        continue
+                    if not passenger_feasible_for_vehicle(net, node_coords, veh, current_edge, p):
+                        continue
+                    dist_m = math.sqrt(dsq)
+                    gtc = compute_gtc(dist_m / veh.speed_m_s, dist_m)
+                    hop1_veh_cands.append((1 if is_empty else 0, gtc, vid))
+
+                if not hop1_veh_cands:
+                    continue
+
+                hop1_veh_cands.sort()
+                _transfer_sm.initialize_leg1(
+                    p_raw=p.raw,
+                    transfer_plan=res,
+                    transfer_egress_node=egress_node,
+                    transfer_access_node=access_node,
+                    transfer_egress_xy=node_coords[egress_node],
+                    transfer_access_xy=node_coords[access_node],
+                    origin_bin=current_bin,
+                )
+                _reduced_choices_cache.pop(pid, None)
+
+                best_choice = None
+                omega_h1 = trunk_omega.get(hop1, 0.0)
+                for is_empty_rank, _, vid in hop1_veh_cands[:5]:
+                    veh = vehicles[vid]
+                    current_edge = vehicle_positions[vid][0]
+                    result = evaluate_subset(
+                        net, node_coords, veh, [p],
+                        current_edge, weights, passengers_by_id,
+                        trunk_omega=omega_h1, sim_time=current_time,
+                    )
+                    if result is None:
+                        continue
+                    cand_key = (is_empty_rank, result["cost"], vid)
+                    if best_choice is None or cand_key < best_choice[0]:
+                        best_choice = (cand_key, vid, result, is_empty_rank)
+
+                if best_choice is not None:
+                    _, best_vid, best_res, was_empty = best_choice
+                    assignments.append((best_vid, best_res))
+                    locally_assigned_vids.add(best_vid)
+                    available.pop(pid, None)
+                    planned_hop2_load[hop2] = planned_hop2_load.get(hop2, 0) + 1
+                    if was_empty:
+                        for tidx in vehicle_trunk_map.get(best_vid, ()):
+                            post_p1_idle_vids[tidx] = max(0, post_p1_idle_vids.get(tidx, 0) - 1)
+                else:
+                    _transfer_sm.revert_unboarded_leg1(p.raw)
+                    _reduced_choices_cache.pop(pid, None)
+
+    # ── Phase 3 (Tier 3): Reserve / Proximity Fallback for Unserved Riders ──
     MAX_VEHICLES_PER_PASSENGER = 5
     expand_cells = 5
 
-    # Anyone not assigned in Phase 1 falls back to direct point-to-point search:
-    # revert unboarded waiting_leg1 plans first so fallback delivers to true final destination.
+    # Safety sweep: ensure no unboarded waiting_leg1 remains before fallback delivers to true final dest.
     for _rem_pid in sorted(available.keys()):
         _rem_p = available[_rem_pid]
         if _rem_p.raw.get("transfer_stage") == "waiting_leg1":
@@ -1809,6 +1960,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
         pcx = int(px // VEH_GRID_CELL)
         pcy = int(py // VEH_GRID_CELL)
+        is_leg2 = (p.raw.get("transfer_stage") == "waiting_leg2")
 
         nearby: List[Tuple[float, str]] = []
         for dx in range(-expand_cells, expand_cells + 1):
@@ -1820,7 +1972,15 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
                         continue
                     _, vx, vy = vehicle_positions[vid]
                     dsq = (px - vx) ** 2 + (py - vy) ** 2
-                    if dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
+                    is_empty = (not veh.assigned_passengers and not veh.onboard_passengers)
+                    if is_empty:
+                        max_reach = min(
+                            LEG2_RESCUE_MAX_PICKUP_M if is_leg2 else EMPTY_VEHICLE_MAX_PICKUP_M,
+                            p.wait_remaining * SIGNALIZED_PICKUP_SPEED_MPS,
+                        )
+                        if dsq > max_reach ** 2:
+                            continue
+                    elif dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
                         continue
                     nearby.append((dsq, vid))
 
@@ -1837,11 +1997,13 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             if remaining_cap <= 0:
                 continue
 
-            # Dead-zone passengers: omega=0 (no subsidy, standard cost)
+            # Dead-zone / Tier-3 reserve passengers: omega=0 (no subsidy, standard cost)
             result = evaluate_subset(net, node_coords, veh, [p],
                                      current_edge, weights, passengers_by_id,
                                      trunk_omega=0.0, sim_time=current_time)
             if result is not None:
+                if not is_leg2:
+                    p.raw["routing_mode"] = "fallback"
                 assignments.append((vid, result))
                 locally_assigned_vids.add(vid)
                 available.pop(pid, None)
@@ -1906,14 +2068,19 @@ def rescue_stranded_passengers(net, node_coords, vehicles, stranded_passengers,
         except (KeyError, TypeError):
             continue
 
-        # Find nearest idle vehicle that can physically arrive in time
+        # Find nearest idle vehicle that can physically arrive in time (within 2 km clamp)
+        is_leg2 = (p.raw.get("transfer_stage") == "waiting_leg2")
+        max_rescue_m = min(
+            LEG2_RESCUE_MAX_PICKUP_M if is_leg2 else EMPTY_VEHICLE_MAX_PICKUP_M,
+            p.wait_remaining * SIGNALIZED_PICKUP_SPEED_MPS,
+        )
         best_dist_sq = float('inf')
         best_match = None
         for vid, veh, edge, vx, vy in idle_vehicles:
             if vid in used_vids:
                 continue
             dsq = (px - vx) ** 2 + (py - vy) ** 2
-            if dsq > (p.wait_remaining * veh.speed_m_s) ** 2:
+            if dsq > max_rescue_m ** 2:
                 continue
             if dsq < best_dist_sq:
                 best_dist_sq = dsq
@@ -4016,6 +4183,11 @@ def main():
 
     veh_specs = passenger_loader.vehicles
     if OVERRIDE_FLEET_SIZE is not None:
+        if OVERRIDE_FLEET_SIZE > len(veh_specs):
+            raise ValueError(
+                f"Requested --fleet-size {OVERRIDE_FLEET_SIZE} exceeds available vehicles "
+                f"({len(veh_specs)}) in {STATE_FILE}. Re-initialize state with --num-vehicles >= {OVERRIDE_FLEET_SIZE}."
+            )
         veh_specs = veh_specs[:OVERRIDE_FLEET_SIZE]
         print(f"  [OVERRIDE] Fleet size capped to: {len(veh_specs)} vehicles")
 

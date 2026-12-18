@@ -752,6 +752,231 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 mock_traci.vehicle.getRoute.side_effect = None
                 mock_traci.vehicle.getRouteIndex.side_effect = None
 
+    def test_redflag1_and_redflag2_fixes(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            eng, mock_traci = _load_engine_with_mocks(tmpdir)
+            eng.RESULTS_DIR = tmpdir
+            eng._route_cache.clear()
+            eng._reduced_choices_cache.clear()
+            eng._transfer_telemetry = eng.TransferTelemetry()
+            eng._transfer_sm = eng.TransferExecutionStateMachine(eng._transfer_telemetry)
+            orig_routes = eng._dynamic_soft_routes
+            orig_idx = eng._trunk_edge_index
+            orig_pos = eng._trunk_edge_pos
+            orig_bin = eng._trunk_edge_index_bin
+            orig_eq = eng._equilibrium_controller
+            orig_tr = eng._transfer_router
+
+            try:
+                weights = {"alpha": 1.0, "beta": 0.001, "gamma": 1.0, "mu": 1.5, "lambda": 50.0}
+
+                class _FakeRoute:
+                    def __init__(self, edges, travelTime=30.0, length=300.0):
+                        self.edges = edges
+                        self.travelTime = travelTime
+                        self.length = length
+
+                mock_traci.simulation.findRoute.side_effect = lambda src, dst, **kw: _FakeRoute(
+                    [src] if src == dst else [src, dst], 30.0, 300.0
+                )
+
+                class _FakeEdge:
+                    def __init__(self, eid, ncoord):
+                        self._eid = eid
+                        self._c = ncoord
+                    def getFromNode(self):
+                        nc = self._c
+                        eid = self._eid
+                        class _N:
+                            def getID(self_inner): return f"n_{eid}"
+                            def getCoord(self_inner): return nc
+                        return _N()
+                    def getToNode(self):
+                        return self.getFromNode()
+
+                edge_coords = {
+                    "e_up_far": (-3000.0, 0.0),
+                    "e_up": (-1500.0, 0.0),
+                    "e_pax": (0.0, 0.0),
+                    "e_down_close": (800.0, 0.0),
+                    "e_down_far": (1500.0, 0.0),
+                    "e_leg2_ok": (2300.0, 0.0),
+                    "e_leg2_too_far": (2600.0, 0.0),
+                    "e_t0_a": (0.0, 0.0),
+                    "e_t0_b": (50.0, 0.0),
+                    "e_t1_a": (100.0, 0.0),
+                    "e_t1_b": (150.0, 0.0),
+                    "e_d": (500.0, 0.0),
+                    "e_x1": (200.0, 0.0),
+                    "e_x2": (250.0, 0.0),
+                }
+
+                class _FakeNet:
+                    def getEdge(self, eid):
+                        return _FakeEdge(eid, edge_coords.get(eid, (0.0, 0.0)))
+
+                eng._edge_coord_cache.clear()
+                eng._node_to_edge_cache.update({
+                    ("n_p", "passenger"): "e_pax",
+                    ("n_d", "passenger"): "e_d",
+                    ("n_x1", "passenger"): "e_x1",
+                    ("n_x2", "passenger"): "e_x2",
+                    ("n_e_x1", "passenger"): "e_x1",
+                    ("n_e_x2", "passenger"): "e_x2",
+                })
+                eng._dynamic_soft_routes = {
+                    "0": [
+                        ["e_up_far", "e_up", "e_pax", "e_down_close", "e_down_far"],
+                        ["e_t1_a", "e_t1_b"],
+                    ]
+                }
+                eng._trunk_edge_index_bin = None
+                eng._rebuild_trunk_edge_index("0")
+
+                v_empty = eng.VehicleState(vid="v_empty", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0)
+                p_same = eng.Passenger(
+                    raw={
+                        "id": "p_same", "t_req": 0.0, "T_ideal": 60.0, "W_max": 600.0,
+                        "origin_xy": [0.0, 0.0], "dest_xy": [1000.0, 0.0],
+                        "origin_node": "n_p", "dest_node": "n_d",
+                        "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                        "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                    },
+                    wait_remaining=600.0,
+                )
+
+                # Red Flag 1: Empty vehicle must never bypass the 2.0 km proximity clamp even on same trunk
+                self.assertFalse(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_up_far", p_same))
+                # Same trunk 1.5 km upstream -> allowed
+                self.assertTrue(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_up", p_same))
+                # Same trunk strictly downstream -> 1.0 km turnaround radius enforced
+                self.assertFalse(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_down_far", p_same))
+                self.assertTrue(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_down_close", p_same))
+
+                # waiting_leg2 hub rescue gets 2.5 km empty radius
+                p_leg2 = eng.Passenger(
+                    raw=dict(p_same.raw, id="p_leg2", transfer_stage="waiting_leg2"),
+                    wait_remaining=600.0,
+                )
+                self.assertTrue(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_leg2_ok", p_leg2))
+                self.assertFalse(eng.passenger_feasible_for_vehicle(_FakeNet(), {}, v_empty, "e_leg2_too_far", p_leg2))
+
+                # Red Flag 2: Strict 3-phase priority (Tier 1 1-hop direct -> Tier 2 2-hop transfer -> Tier 3 fallback)
+                class _TieredRouter:
+                    def route_passenger(self, origin_xy, dest_xy, time_bin, allow_transfers=True, direct_ideal_distance_m=None):
+                        # dest_xy[0] == 500.0 represents direct trunk 0 demand; 4000.0 represents 2-hop transfer
+                        if dest_xy[0] <= 1000.0:
+                            return {"mode": "direct", "trunk_id": 0}
+                        return {
+                            "mode": "transfer",
+                            "hop1_trunk": 0,
+                            "hop2_trunk": 1,
+                            "transfer_egress_edge": "e_x1",
+                            "transfer_access_edge": "e_x2",
+                            "walk_distance_m": 50.0,
+                            "walk_time_s": 40.0,
+                        }
+
+                eng._dynamic_soft_routes = {
+                    "0": [["e_t0_a", "e_t0_b", "e_d", "e_x1"], ["e_t1_a", "e_t1_b", "e_x2"]]
+                }
+                eng._trunk_edge_index_bin = None
+                eng._rebuild_trunk_edge_index("0")
+                eng._equilibrium_controller = None
+                eng._transfer_router = _TieredRouter()
+                eng._edge_coord_cache.clear()
+                eng._edge_coord_cache.update({
+                    "e_t0_a": (0.0, 0.0),
+                    "e_t0_b": (50.0, 0.0),
+                    "e_t1_a": (100.0, 0.0),
+                    "e_t1_b": (150.0, 0.0),
+                })
+
+                # Scenario A: 1 vehicle on trunk 0 (cap=1), healthy trunk 1 supply (2 vehicles).
+                # Alphabetically a_xfer < z_direct, but Tier 1 direct rider MUST get the sole trunk 0 vehicle.
+                veh_map_a = {
+                    "v_t0_a": eng.VehicleState(vid="v_t0_a", capacity=1, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                    "v_t1_a": eng.VehicleState(vid="v_t1_a", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                    "v_t1_b": eng.VehicleState(vid="v_t1_b", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                }
+                mock_traci.vehicle.getIDList.return_value = list(veh_map_a.keys())
+                mock_traci.vehicle.getRoadID.side_effect = lambda vid: {
+                    "v_t0_a": "e_t0_a", "v_t1_a": "e_t1_a", "v_t1_b": "e_t1_b"
+                }[vid]
+
+                a_xfer = eng.Passenger(
+                    raw={
+                        "id": "a_xfer", "t_req": 0.0, "T_ideal": 480.0, "W_max": 600.0,
+                        "origin_xy": [0.0, 0.0], "dest_xy": [4000.0, 0.0], "ideal_dist_m": 4000.0,
+                        "origin_node": "n_p", "dest_node": "n_d",
+                        "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                        "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                    },
+                    wait_remaining=600.0,
+                )
+                z_direct = eng.Passenger(
+                    raw={
+                        "id": "z_direct", "t_req": 0.0, "T_ideal": 60.0, "W_max": 600.0,
+                        "origin_xy": [0.0, 0.0], "dest_xy": [500.0, 0.0], "ideal_dist_m": 500.0,
+                        "origin_node": "n_p", "dest_node": "n_d",
+                        "S_p_pickup": ["n_p"], "S_p_dropoff": ["n_d"],
+                        "pickup_walk_dists": {"n_p": 0.0}, "dropoff_walk_dists": {"n_d": 0.0},
+                    },
+                    wait_remaining=600.0,
+                )
+                node_coords = {"n_e_x1": (200.0, 0.0), "n_e_x2": (250.0, 0.0), "n_d": (500.0, 0.0), "n_p": (0.0, 0.0)}
+                assns_a = eng.choose_best_assignments(
+                    net=_FakeNet(),
+                    node_coords=node_coords,
+                    vehicles=veh_map_a,
+                    active_passengers=[a_xfer, z_direct],
+                    weights=weights,
+                    passengers_by_id={"a_xfer": a_xfer, "z_direct": z_direct},
+                    sim_time=10.0,
+                )
+                assigned_pids_on_t0 = [cp.raw["id"] for vid, res in assns_a if vid == "v_t0_a" for cp in res["subset"]]
+                self.assertEqual(assigned_pids_on_t0, ["z_direct"])
+                self.assertEqual(z_direct.raw["routing_mode"], "direct")
+                self.assertEqual(eng._transfer_telemetry.transfer_planned, 0)
+                self.assertEqual(a_xfer.raw["routing_mode"], "fallback")
+                self.assertIsNone(a_xfer.raw.get("transfer_stage"))
+
+                # Scenario B: Surplus trunk 0 & trunk 1 idle capacity and no competing Tier-1 direct demand
+                # -> Phase 2 (Tier 2) commits Leg-1 transfer cleanly!
+                veh_map_b = {
+                    "v_t0_a": eng.VehicleState(vid="v_t0_a", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                    "v_t0_b": eng.VehicleState(vid="v_t0_b", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                    "v_t1_a": eng.VehicleState(vid="v_t1_a", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                    "v_t1_b": eng.VehicleState(vid="v_t1_b", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0),
+                }
+                mock_traci.vehicle.getIDList.return_value = list(veh_map_b.keys())
+                mock_traci.vehicle.getRoadID.side_effect = lambda vid: {
+                    "v_t0_a": "e_t0_a", "v_t0_b": "e_t0_b", "v_t1_a": "e_t1_a", "v_t1_b": "e_t1_b"
+                }[vid]
+                a_xfer_b = eng.Passenger(raw=dict(a_xfer.raw, routing_mode=None), wait_remaining=600.0)
+                assns_b = eng.choose_best_assignments(
+                    net=_FakeNet(),
+                    node_coords=node_coords,
+                    vehicles=veh_map_b,
+                    active_passengers=[a_xfer_b],
+                    weights=weights,
+                    passengers_by_id={"a_xfer": a_xfer_b},
+                    sim_time=40.0,
+                )
+                self.assertEqual(len(assns_b), 1)
+                self.assertEqual(a_xfer_b.raw["routing_mode"], "transfer_2hop")
+                self.assertEqual(a_xfer_b.raw["transfer_stage"], "waiting_leg1")
+                self.assertEqual(eng._transfer_telemetry.transfer_planned, 1)
+            finally:
+                eng._dynamic_soft_routes = orig_routes
+                eng._trunk_edge_index = orig_idx
+                eng._trunk_edge_pos = orig_pos
+                eng._trunk_edge_index_bin = orig_bin
+                eng._equilibrium_controller = orig_eq
+                eng._transfer_router = orig_tr
+                mock_traci.simulation.findRoute.side_effect = None
+                mock_traci.vehicle.getRoadID.side_effect = None
+
 
 if __name__ == "__main__":
     unittest.main()

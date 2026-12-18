@@ -536,7 +536,7 @@ class SpatialBPEBaseline:
     loop-free adjacent edge pairs per temporal slice, followed by identical greedy set cover.
     """
 
-    def __init__(self, max_merges: int = 400, min_pair_freq: int = 3):
+    def __init__(self, max_merges: int = 2500, min_pair_freq: int = 3):
         self.max_merges = int(max_merges)
         self.min_pair_freq = int(min_pair_freq)
 
@@ -545,7 +545,7 @@ class SpatialBPEBaseline:
         edge_paths: Sequence[Sequence[str]],
         edge_lengths: Dict[str, float],
         min_length_km: float = 1.5,
-        max_merges: int = 400,
+        max_merges: int = 2500,
         min_pair_freq: int = 3,
     ) -> List[List[str]]:
         if not edge_paths:
@@ -734,7 +734,7 @@ def main():
     parser.add_argument("--split-seed", type=int, default=42)
     parser.add_argument("--max-trunks", type=int, default=28)
     parser.add_argument("--min-length-km", type=float, default=1.5)
-    parser.add_argument("--max-merges", type=int, default=400)
+    parser.add_argument("--max-merges", type=int, default=2500)
     parser.add_argument("--min-pair-freq", type=int, default=3)
     args = parser.parse_args()
 

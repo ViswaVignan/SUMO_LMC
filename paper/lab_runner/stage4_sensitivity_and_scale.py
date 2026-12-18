@@ -135,6 +135,8 @@ def build_stage4_plans(
     horizon_override: Optional[int],
     fleet_sizes: Sequence[int] = (300, 350, 400, 500),
     fleet_subset_size: int = 2,
+    base_fleet_size: int = 300,
+    fleet_methods: Sequence[str] = ("gct_lm_transfer", "toposcan_matched"),
 ) -> Dict[str, Any]:
     active_suites = (
         ["fleet_scaling", "coverage_tiers", "subset_k", "dwell_time"]
@@ -165,7 +167,7 @@ def build_stage4_plans(
 
     if "fleet_scaling" in active_suites:
         for fleet in fleet_sizes:
-            for method in ("gct_lm_transfer", "toposcan_matched"):
+            for method in fleet_methods:
                 for seed in seeds:
                     job, entry = _make_engine_job(
                         suite="fleet_scaling",
@@ -190,7 +192,7 @@ def build_stage4_plans(
             for seed in seeds:
                 job, entry = _make_engine_job(
                     suite="coverage_tiers",
-                    job_id=f"gct_lm_{tier}_f300_s{seed}",
+                    job_id=f"gct_lm_{tier}_f{base_fleet_size}_s{seed}",
                     state_file=state_10pct,
                     routes_dir=routes_dir,
                     experiments_dir=experiments_dir,
@@ -198,7 +200,7 @@ def build_stage4_plans(
                     day_label=day_label,
                     date_str=date_str,
                     seed=seed,
-                    fleet_size=300,
+                    fleet_size=int(base_fleet_size),
                     tier=tier,
                     horizon=horizon_override,
                 )
@@ -210,7 +212,7 @@ def build_stage4_plans(
             for seed in seeds:
                 job, entry = _make_engine_job(
                     suite="subset_k",
-                    job_id=f"gct_lm_k{k_val}_f300_s{seed}",
+                    job_id=f"gct_lm_k{k_val}_f{base_fleet_size}_s{seed}",
                     state_file=state_10pct,
                     routes_dir=routes_dir,
                     experiments_dir=experiments_dir,
@@ -218,7 +220,7 @@ def build_stage4_plans(
                     day_label=day_label,
                     date_str=date_str,
                     seed=seed,
-                    fleet_size=300,
+                    fleet_size=int(base_fleet_size),
                     max_subset_size=k_val,
                     horizon=horizon_override,
                 )
@@ -231,7 +233,7 @@ def build_stage4_plans(
                 for seed in seeds:
                     job, entry = _make_engine_job(
                         suite="dwell_time",
-                        job_id=f"{method}_dwell{int(dwell)}_f300_s{seed}",
+                        job_id=f"{method}_dwell{int(dwell)}_f{base_fleet_size}_s{seed}",
                         state_file=state_10pct,
                         routes_dir=routes_dir,
                         experiments_dir=experiments_dir,
@@ -239,7 +241,7 @@ def build_stage4_plans(
                         day_label=day_label,
                         date_str=date_str,
                         seed=seed,
-                        fleet_size=300,
+                        fleet_size=int(base_fleet_size),
                         dwell_time_s=dwell,
                         horizon=horizon_override,
                     )
@@ -281,6 +283,8 @@ def main() -> int:
     parser.add_argument("--dry-run-horizon", type=int, default=1800, help="Horizon (s) for ram_dry_run")
     parser.add_argument("--fleet-sizes", type=str, default="300,350,400,500", help="Fleet sizes for 10%% fleet_scaling calibration")
     parser.add_argument("--fleet-subset-size", type=int, default=2, choices=[1, 2, 3, 4], help="Max pooling k for fleet_scaling")
+    parser.add_argument("--base-fleet", type=int, default=300, help="Calibrated 10%% fleet size used by coverage_tiers, subset_k, and dwell_time")
+    parser.add_argument("--fleet-methods", type=str, default="gct_lm_transfer,toposcan_matched", help="Comma-separated methods for fleet_scaling")
     parser.add_argument("--scale-pct", type=int, default=100, choices=[100], help="Full-demand runs strictly use 100%% demand")
     parser.add_argument("--scale-fleet", type=int, default=4000, help="Full-demand fleet size once calibrated (e.g. 3000, 4000, 4500)")
     parser.add_argument("--horizon", type=int, default=None, help="Optional sim horizon override in seconds")
@@ -300,6 +304,7 @@ def main() -> int:
     day_label, date_str = date_specs[0]
     seeds = parse_int_list(args.seeds)
     fleet_sizes = parse_int_list(args.fleet_sizes)
+    fleet_methods = [m.strip() for m in args.fleet_methods.split(",") if m.strip()]
 
     data_dir = Path(args.data_dir)
     experiments_dir = Path(args.experiments_dir)
@@ -323,7 +328,7 @@ def main() -> int:
             logs_dir=logs_dir,
             sample_rate=0.10,
             pct_tag="10pct",
-            state_fleet_size=max(500, max(fleet_sizes)),
+            state_fleet_size=max(600, max(fleet_sizes), int(args.base_fleet)),
             seed=42,
         )
         state_10pct = p10[(day_label, date_str)]
@@ -371,6 +376,8 @@ def main() -> int:
         horizon_override=args.horizon,
         fleet_sizes=fleet_sizes,
         fleet_subset_size=args.fleet_subset_size,
+        base_fleet_size=int(args.base_fleet),
+        fleet_methods=fleet_methods,
     )
 
     all_results: List[Dict[str, Any]] = []
