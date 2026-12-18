@@ -288,7 +288,8 @@ def main() -> int:
     parser.add_argument("--scale-pct", type=int, default=100, choices=[100], help="Full-demand runs strictly use 100%% demand")
     parser.add_argument("--scale-fleet", type=int, default=4000, help="Full-demand fleet size once calibrated (e.g. 3000, 4000, 4500)")
     parser.add_argument("--horizon", type=int, default=None, help="Optional sim horizon override in seconds")
-    parser.add_argument("--max-workers", type=int, default=3, help="Workers for 10%% sensitivity (scale always 1)")
+    parser.add_argument("--max-workers", type=int, default=3, help="Workers for 10%% sensitivity")
+    parser.add_argument("--cpu-affinity-cores", type=int, default=5, help="Logical CPU core affinity cap for workers")
     parser.add_argument("--ram-ceiling-gb", type=float, default=RAM_LAUNCH_CEILING_GB)
     parser.add_argument("--routes-dir", type=str, default=str(REPO_ROOT / "src" / "sumo_lmc"))
     parser.add_argument("--data-dir", type=str, default=str(REPO_ROOT / "experiments" / "eval_24hr_head_to_head" / "data"))
@@ -418,16 +419,20 @@ def main() -> int:
             print(f"[RAM DRY-RUN] Peak RSS={peak_gb:.2f} GB | Status={dry_report['status']}")
 
     if plans["ten_pct_jobs"]:
+        eff_cores = max(1, int(args.cpu_affinity_cores))
+        eff_cap = max(MAX_CONCURRENT_SUMO_WORKERS, eff_cores)
         ten_res = run_job_queue(
             jobs=plans["ten_pct_jobs"],
             stage_name="stage4_sensitivity_10pct",
             status_store=store,
-            max_workers=min(max(1, int(args.max_workers)), MAX_CONCURRENT_SUMO_WORKERS),
-            hard_worker_cap=MAX_CONCURRENT_SUMO_WORKERS,
+            max_workers=min(max(1, int(args.max_workers)), eff_cap),
+            hard_worker_cap=eff_cap,
             ram_ceiling_gb=args.ram_ceiling_gb,
+            hard_rss_ceiling_gb=min(RAM_HARD_CEILING_GB, float(args.ram_ceiling_gb) + 1.0),
             per_worker_threads=1,
             dry_run=args.dry_run,
             force=args.force,
+            cpu_affinity_cores=eff_cores,
         )
         all_results.extend(ten_res)
 

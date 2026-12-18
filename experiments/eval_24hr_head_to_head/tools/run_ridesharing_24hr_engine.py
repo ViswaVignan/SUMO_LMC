@@ -92,6 +92,7 @@ from sumo_lmc.equilibrium_balancer import (
 )
 from sumo_lmc.transfer_overlay import TransferOverlayRouter
 from sumo_lmc.corridor_geometry import extract_edge_geometry_from_net
+from sumo_lmc.telemetry_streams import DetailedTelemetryStreams
 
 MODEL_PREFIX = _args.prefix
 DAY_NAME = _args.day
@@ -163,6 +164,97 @@ PIGOUVIAN_EXPO = 2.0    # Exponent for surge bonus curve (quadratic scaling)
 # Rebuilt every step: tracks real-time D_i and S_i for each trunk index
 _trunk_demand: Dict[int, int] = {}   # trunk_idx → count of unassigned passengers in catchment
 _trunk_supply: Dict[int, int] = {}   # trunk_idx → count of vehicles on/approaching trunk
+
+# ── Streamed Fine-Grained Telemetry State ────────────────────────────────────
+_telemetry_streams: Optional[DetailedTelemetryStreams] = None
+_last_trunk_eff_demand: Dict[int, float] = {}
+_last_trunk_eff_supply: Dict[int, float] = {}
+_last_trunk_omega: Dict[int, float] = {}
+_last_trunk_p_match: Dict[int, float] = {}
+_last_trunk_subsidies: Dict[int, float] = {}
+_last_urn_suppressed: List[int] = []
+_last_matched_by_trunk: Dict[int, Tuple[int, int, int]] = {}
+_last_phase_counts: Dict[str, int] = {
+    "phase1_direct": 0,
+    "phase1_leg2": 0,
+    "phase2_xfer": 0,
+    "phase3_fallback": 0,
+    "rescue": 0,
+}
+_last_rebalance_in: Dict[int, int] = {}
+_last_rebalance_out: Dict[int, int] = {}
+_last_rebalance_dispatches: int = 0
+_last_stale_releases: int = 0
+
+
+def _emit_terminal_passenger(p: "Passenger", sim_time: float, status: str) -> None:
+    """Flush a passenger's complete telemetry row to disk before raw field eviction."""
+    if _telemetry_streams is None:
+        return
+    cbin = min(47, max(0, int((sim_time % 86400) // 1800)))
+    _telemetry_streams.record_passenger(p, status=status, completion_bin=cbin)
+
+
+def _accumulate_micro_vkt(
+    vehicles: Dict[str, "VehicleState"],
+    passengers_by_id: Dict[str, "Passenger"],
+    metrics_accum: Optional[Dict[str, Any]],
+    micro_dt: float,
+) -> Tuple[float, float, float]:
+    """Accumulate fleet VKT, empty/rebalance/patrol breakdown, co-rider stats & spatial distance."""
+    step_vkt_km = 0.0
+    step_empty_vkt_km = 0.0
+    step_pax_km = 0.0
+
+    for _vid, _veh in vehicles.items():
+        if getattr(_veh, "is_virtually_parked", False):
+            continue
+        try:
+            dist_m = max(0.0, float(traci.vehicle.getSpeed(_vid))) * micro_dt
+        except Exception:
+            dist_m = 0.0
+        dist_km = dist_m / 1000.0
+        step_vkt_km += dist_km
+
+        n_onb = len(_veh.onboard_passengers)
+        is_reb = bool(getattr(_veh, "is_rebalancing", False))
+        has_asgn = bool(_veh.assigned_passengers)
+
+        if metrics_accum is not None:
+            metrics_accum["total_vkt_km"] += dist_km
+            if n_onb == 0:
+                metrics_accum["empty_vkt_km"] += dist_km
+                if is_reb:
+                    metrics_accum["rebalance_vkt_km"] = metrics_accum.get("rebalance_vkt_km", 0.0) + dist_km
+                elif not has_asgn:
+                    metrics_accum["patrol_vkt_km"] = metrics_accum.get("patrol_vkt_km", 0.0) + dist_km
+            else:
+                metrics_accum["pax_km"] += dist_km * n_onb
+                if n_onb >= 2:
+                    metrics_accum["shared_vkt_km"] = metrics_accum.get("shared_vkt_km", 0.0) + dist_km
+                else:
+                    metrics_accum["solo_vkt_km"] = metrics_accum.get("solo_vkt_km", 0.0) + dist_km
+
+        if n_onb == 0:
+            step_empty_vkt_km += dist_km
+        else:
+            step_pax_km += dist_km * n_onb
+            coriders = max(0, n_onb - 1)
+            for _pid in _veh.onboard_passengers:
+                _p = passengers_by_id.get(_pid)
+                if _p is not None:
+                    _p.inveh_dist_m += dist_m
+                    if coriders > _p.max_coriders:
+                        _p.max_coriders = coriders
+                    if n_onb >= 2:
+                        _p.shared_dist_m += dist_m
+
+        if _telemetry_streams is not None:
+            _telemetry_streams.record_vehicle_micro_vkt(
+                _vid, dist_km, n_onb, has_asgn, is_reb
+            )
+
+    return step_vkt_km, step_empty_vkt_km, step_pax_km
 
 
 def compute_market_disequilibrium(demand: int, supply: int) -> float:
@@ -319,6 +411,19 @@ class Passenger:
     leg1_ivtt_s: float = 0.0
     total_ivtt_s: float = 0.0
     total_walk_m: float = 0.0
+    inveh_dist_m: float = 0.0
+    shared_dist_m: float = 0.0
+    max_coriders: int = 0
+    num_reassignments: int = 0
+    dispatch_phase: Optional[str] = None
+    assigned_trunk_id: Optional[int] = None
+    leg2_vehicle_id: Optional[str] = None
+    omega_at_assign: Optional[float] = None
+    p_match_at_assign: Optional[float] = None
+    pigouvian_subsidy_at_assign: Optional[float] = None
+    pickup_walk_m: float = 0.0
+    dropoff_walk_m: float = 0.0
+    t_rejected: Optional[float] = None
 
     @property
     def group_id(self) -> int:
@@ -1647,10 +1752,11 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
     trunk_omega: Dict[int, float] = {}
     trunk_match_prob: Dict[int, float] = {}
+    eff_demand_map: Dict[int, float] = {}
 
     if _equilibrium_controller is not None and num_active_trunks > 0:
         _trunk_supply = {k: round(v, 3) for k, v in eff_supply.items() if v > 0}
-        _, trunk_omega = _equilibrium_controller.compute_equilibrium_indices(
+        eff_demand_map, trunk_omega = _equilibrium_controller.compute_equilibrium_indices(
             sim_time=current_time,
             live_demand_by_trunk={k: float(v) for k, v in _trunk_demand.items()},
             effective_supply_by_trunk=eff_supply,
@@ -1666,8 +1772,27 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
         for tidx in sorted(set(list(_trunk_demand.keys()) + list(_trunk_supply.keys()))):
             d_i = _trunk_demand.get(tidx, 0)
             s_i = _trunk_supply.get(tidx, 0)
+            eff_demand_map[tidx] = float(d_i)
             trunk_omega[tidx] = compute_market_disequilibrium(d_i, s_i)
             trunk_match_prob[tidx] = compute_urn_ball_match_probability(d_i, s_i)
+
+    global _last_trunk_eff_demand, _last_trunk_eff_supply, _last_trunk_omega
+    global _last_trunk_p_match, _last_trunk_subsidies, _last_urn_suppressed
+    global _last_matched_by_trunk, _last_phase_counts
+    _last_trunk_eff_demand = dict(eff_demand_map)
+    _last_trunk_eff_supply = {k: float(v) for k, v in eff_supply.items()}
+    _last_trunk_omega = dict(trunk_omega)
+    _last_trunk_p_match = dict(trunk_match_prob)
+    _last_trunk_subsidies = {k: compute_pigouvian_subsidy(om) for k, om in trunk_omega.items()}
+    _last_urn_suppressed = []
+    _last_matched_by_trunk = {}
+    _last_phase_counts = {
+        "phase1_direct": 0,
+        "phase1_leg2": 0,
+        "phase2_xfer": 0,
+        "phase3_fallback": 0,
+        "rescue": 0,
+    }
 
     assignments = []
     locally_assigned_vids = set()
@@ -1682,6 +1807,7 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
         # V3 Urn-Ball filter (never suppress mid-journey Leg-2 transfer riders)
         if p_match < 0.05 and omega_i < -0.5 and not has_leg2:
+            _last_urn_suppressed.append(trunk_idx)
             for p in t_passengers:
                 if p.raw["id"] in available:
                     fallback_passengers.append(p)
@@ -1793,8 +1919,23 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             assignments.append((vid, best))
             locally_assigned_vids.add(vid)
             phase1_assigned_counts[vid] = len(best["subset"])
+            sub_i = compute_pigouvian_subsidy(omega_i)
+            dm, l1m, l2m = _last_matched_by_trunk.get(trunk_idx, (0, 0, 0))
             for cp in best["subset"]:
+                cp.assigned_trunk_id = trunk_idx
+                cp.omega_at_assign = omega_i
+                cp.p_match_at_assign = p_match
+                cp.pigouvian_subsidy_at_assign = sub_i
+                if cp.raw.get("transfer_stage") == "waiting_leg2":
+                    cp.dispatch_phase = "phase1_leg2"
+                    _last_phase_counts["phase1_leg2"] += 1
+                    l2m += 1
+                else:
+                    cp.dispatch_phase = "phase1_direct"
+                    _last_phase_counts["phase1_direct"] += 1
+                    dm += 1
                 available.pop(cp.raw["id"], None)
+            _last_matched_by_trunk[trunk_idx] = (dm, l1m, l2m)
 
     # ── Phase 2 (Tier 2): Layer-2 2-Hop Soft-Route Transfers (Strictly Secondary) ──
     # Only riders NOT covered by a single 1-hop soft route enter Phase 2, using
@@ -1922,6 +2063,14 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
 
                 if best_choice is not None:
                     _, best_vid, best_res, was_empty = best_choice
+                    p.dispatch_phase = "phase2_xfer"
+                    p.assigned_trunk_id = hop1
+                    p.omega_at_assign = omega_h1
+                    p.p_match_at_assign = trunk_match_prob.get(hop1, 0.0)
+                    p.pigouvian_subsidy_at_assign = compute_pigouvian_subsidy(omega_h1)
+                    _last_phase_counts["phase2_xfer"] += 1
+                    dm, l1m, l2m = _last_matched_by_trunk.get(hop1, (0, 0, 0))
+                    _last_matched_by_trunk[hop1] = (dm, l1m + 1, l2m)
                     assignments.append((best_vid, best_res))
                     locally_assigned_vids.add(best_vid)
                     available.pop(pid, None)
@@ -2004,6 +2153,12 @@ def choose_best_assignments(net, node_coords, vehicles, active_passengers,
             if result is not None:
                 if not is_leg2:
                     p.raw["routing_mode"] = "fallback"
+                    p.assigned_trunk_id = None
+                p.dispatch_phase = "phase3_fallback"
+                p.omega_at_assign = 0.0
+                p.p_match_at_assign = 0.0
+                p.pigouvian_subsidy_at_assign = 0.0
+                _last_phase_counts["phase3_fallback"] += 1
                 assignments.append((vid, result))
                 locally_assigned_vids.add(vid)
                 available.pop(pid, None)
@@ -2149,11 +2304,16 @@ def release_stale_assignments(vehicles: Dict[str, VehicleState],
                 p.dropoff_node = None
                 p.t_assigned = None
                 p.wait_remaining = max(0.0, p.wait_remaining - wait_since_assigned)
+                p.num_reassignments += 1
                 released += 1
+                if _telemetry_streams is not None:
+                    _telemetry_streams.record_vehicle_event(vid, "stale_release")
                 remove_pickup_walker(pid)
                 log_detail(f"  [RELEASE] t={sim_time:6.0f}s  "
                       f"vehicle={vid:5s}  passenger={pid:6s}  "
                       f"(stuck for {wait_since_assigned:.0f}s, freeing capacity)")
+    global _last_stale_releases
+    _last_stale_releases = released
     return released
 
 
@@ -2168,11 +2328,13 @@ def _board_passenger_on_vehicle(veh: VehicleState, p: Passenger, sim_time: float
     t_stage = p.raw.get("transfer_stage")
     if t_stage == "waiting_leg1":
         _transfer_sm.on_leg1_boarded(p.raw, sim_time)
+        p.raw["_leg1_vehicle"] = veh.vid
         p.t_boarded = sim_time
         p.t_boarded_leg1 = sim_time
         p.t_boarded_current_leg = sim_time
     elif t_stage == "waiting_leg2":
         _transfer_sm.on_leg2_boarded(p.raw, sim_time)
+        p.leg2_vehicle_id = veh.vid
         if p.t_boarded is None:
             p.t_boarded = sim_time
         p.t_boarded_current_leg = sim_time
@@ -2181,7 +2343,11 @@ def _board_passenger_on_vehicle(veh: VehicleState, p: Passenger, sim_time: float
         p.t_boarded_current_leg = sim_time
 
     if p.pickup_node:
-        p.total_walk_m += network_walk_distance(p.raw, p.pickup_node, "pickup")
+        p_walk = network_walk_distance(p.raw, p.pickup_node, "pickup")
+        p.pickup_walk_m += p_walk
+        p.total_walk_m += p_walk
+    if _telemetry_streams is not None:
+        _telemetry_streams.record_vehicle_event(veh.vid, "board")
     if p.is_logical:
         p.logical_state = "onboard"
     remove_pickup_walker(pid)
@@ -2223,11 +2389,14 @@ def _handle_passenger_deboard(net, veh: VehicleState, p: Passenger, sim_time: fl
             f"  [XFER-L1-DROP] t={sim_time:6.0f}s vehicle={veh.vid:5s} passenger={pid:6s} "
             f"walk_ready={p.raw.get('t_transfer_ready', sim_time):.1f}s"
         )
+        if _telemetry_streams is not None:
+            _telemetry_streams.record_vehicle_event(veh.vid, "drop", mode="xfer_leg1")
         return False, (DWELL_TIME_S > 0.0)
 
     # Final Leg-2 or single-hop deboard
     p.total_ivtt_s += leg_ivtt
-    if p.raw.get("transfer_stage") == "onboard_leg2":
+    is_leg2_fin = (p.raw.get("transfer_stage") == "onboard_leg2")
+    if is_leg2_fin:
         _transfer_sm.on_leg2_deboarded(p.raw, sim_time)
         plan = p.raw.get("transfer_plan", {})
         p.total_walk_m += float(plan.get("transfer_walk_distance_m", plan.get("walk_distance_m", 0.0)))
@@ -2235,7 +2404,12 @@ def _handle_passenger_deboard(net, veh: VehicleState, p: Passenger, sim_time: fl
     veh.completed_passengers.append(pid)
     p.t_deboarded = sim_time
     if p.dropoff_node:
-        p.total_walk_m += network_walk_distance(p.raw, p.dropoff_node, "dropoff")
+        d_walk = network_walk_distance(p.raw, p.dropoff_node, "dropoff")
+        p.dropoff_walk_m += d_walk
+        p.total_walk_m += d_walk
+    if _telemetry_streams is not None:
+        v_mode = "xfer_leg2" if is_leg2_fin else (p.raw.get("routing_mode") or "direct")
+        _telemetry_streams.record_vehicle_event(veh.vid, "drop", mode=v_mode)
 
     walk_spawned = spawn_walking_from_dropoff(net, p, sim_time) if net is not None else False
     if not walk_spawned:
@@ -2243,6 +2417,7 @@ def _handle_passenger_deboard(net, veh: VehicleState, p: Passenger, sim_time: fl
         p.t_completed = sim_time
         if p.is_logical:
             p.logical_state = "completed"
+        _emit_terminal_passenger(p, sim_time, status="completed")
         evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
         log_detail(
             f"  [DROP]   t={sim_time:6.0f}s  vehicle={veh.vid:5s}  passenger={pid:6s}  "
@@ -2647,10 +2822,12 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
                 veh.evacuated_passengers.append(pid)
                 p.evacuated = True
                 p.rejected = True
+                p.t_rejected = sim_time
                 p.rejection_reason = "deadlock_timeout_onboard"
                 forced_rejections.append(p)
                 if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                     _transfer_sm.on_leg2_stranded(p.raw, sim_time)
+                _emit_terminal_passenger(p, sim_time, status="evacuated")
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
 
                 log_detail(f"  [RESCUE-EVAC] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s} "
@@ -2668,10 +2845,12 @@ def _rescue_stuck_vehicles_and_passengers(net, vehicles: Dict[str, VehicleState]
                 p.assigned = False
                 p.assigned_vehicle = None
                 p.rejected = True
+                p.t_rejected = sim_time
                 p.rejection_reason = "vehicle_deadlocked_before_pickup"
                 forced_rejections.append(p)
                 if p.raw.get("transfer_stage") in ("waiting_leg2", "walking_transfer", "onboard_leg2"):
                     _transfer_sm.on_leg2_stranded(p.raw, sim_time)
+                _emit_terminal_passenger(p, sim_time, status="rejected")
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                 log_detail(f"  [RESCUE-REJECT] t={sim_time:6.0f}s vehicle={vid:5s} passenger={pid:6s} "
                            f"(Vehicle deadlocked, passenger gave up)")
@@ -2744,6 +2923,7 @@ def update_logical_passengers(passengers_by_id: Dict[str, Passenger],
                 p.t_completed = sim_time
                 p.dropoff_complete_time = complete_time
                 dropoff_completed_pids.append(pid)
+                _emit_terminal_passenger(p, sim_time, status="completed")
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                 log_detail(f"  [LOGICAL] t={sim_time:6.0f}s  passenger={pid:6s}  "
                            f"walking_to_dropoff → completed  "
@@ -2980,6 +3160,8 @@ def cleanup_arrived_walkers(passengers_by_id: Dict[str, "Passenger"], sim_time: 
                 p.completed = True
                 p.t_completed = sim_time
                 dropped_pids.append(pid)
+                _emit_terminal_passenger(p, sim_time, status="completed")
+                evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
                 log_detail(f"  [DROP]   t={sim_time:6.0f}s  passenger={pid:6s}  (Arrived at true dest)  trip_time={sim_time - float(p.raw['t_req']):.0f}s")
 
     return pickup_cleaned, dropped_pids
@@ -3148,11 +3330,20 @@ def run_equilibrium_rebalancing_step(
     """
     Unified asymmetric Omega_k(t) corridor balancing pass using spatially aligned
     corridor demand indices and true all-vehicle supply:
+      - Suppresses phantom off-peak rebalancing when live corridor demand == 0.
       - Moves 0 vehicles if no corridor is undersupplied (Rule A).
       - Pulls idle/parked donors strictly from oversupplied corridors or off-corridor idle (Rule B).
-      - Uses reachability gate (<= 600s) and immediate working-supply updates (Rule C).
+      - Routes donor directly to corridor staging midpoint and parks there (no full-trunk empty patrol).
     """
+    global _last_rebalance_in, _last_rebalance_out, _last_rebalance_dispatches
+    _last_rebalance_in = {}
+    _last_rebalance_out = {}
+    _last_rebalance_dispatches = 0
+
     if DISABLE_REBALANCING or _equilibrium_controller is None:
+        return 0
+
+    if sum(_trunk_demand.values()) == 0 and _equilibrium_controller.get_diurnal_intensity(sim_time) < 0.25:
         return 0
 
     current_bin = str(int((sim_time % 86400) / 1800))
@@ -3235,7 +3426,11 @@ def run_equilibrium_rebalancing_step(
         total_fleet_size=max(1, len(vehicles)),
     )
 
-    trunk_target_edges = {tidx: trunk[0] for tidx, trunk in enumerate(active_trunks) if trunk}
+    trunk_target_edges = {
+        tidx: trunk[len(trunk) // 2]
+        for tidx, trunk in enumerate(active_trunks)
+        if trunk
+    }
     dispatches = _equilibrium_controller.plan_rebalancing_dispatches(
         sim_time=sim_time,
         omega_by_trunk=omega_map,
@@ -3253,10 +3448,9 @@ def run_equilibrium_rebalancing_step(
         if veh is None or not getattr(veh, "is_virtually_parked", False):
             continue
         tidx = int(d["target_trunk"])
-        trunk = active_trunks[tidx]
+        from_tidx = d.get("from_trunk")
         target_edge = d["target_edge"]
-        terminus_edge = trunk[-1] if trunk else target_edge
-        waypoints = [target_edge] if target_edge == terminus_edge else [target_edge, terminus_edge]
+        waypoints = [target_edge]
         park_edge = getattr(veh, "park_edge", None) or _FALLBACK_SAFE_EDGE
         if not park_edge:
             continue
@@ -3264,7 +3458,7 @@ def run_equilibrium_rebalancing_step(
         try:
             r_id = ensure_static_edge_route(park_edge)
             traci.vehicle.add(vid, r_id, depart="now", departPos="free", departSpeed="max", departLane="best")
-            set_vehicle_route(vid, waypoints, is_patrol=True)
+            set_vehicle_route(vid, waypoints, is_patrol=False)
             veh.current_route = list(traci.vehicle.getRoute(vid))
             veh.planned_route = list(veh.current_route)
             veh.is_virtually_parked = False
@@ -3274,6 +3468,11 @@ def run_equilibrium_rebalancing_step(
             veh.delta_used = 0.0
             veh.immortality_until = sim_time + 10.0
             dispatched_count += 1
+            _last_rebalance_in[tidx] = _last_rebalance_in.get(tidx, 0) + 1
+            if from_tidx is not None:
+                _last_rebalance_out[int(from_tidx)] = _last_rebalance_out.get(int(from_tidx), 0) + 1
+            if _telemetry_streams is not None:
+                _telemetry_streams.record_vehicle_event(vid, "rebalance_dispatch")
         except Exception as e:
             try:
                 traci.vehicle.remove(vid)
@@ -3284,6 +3483,7 @@ def run_equilibrium_rebalancing_step(
             veh.rebalance_target_trunk = None
             log_detail(f"  [WARN] Equilibrium rebalance dispatch failed for {vid}: {e}")
 
+    _last_rebalance_dispatches = dispatched_count
     return dispatched_count
 
 
@@ -3393,19 +3593,7 @@ def run_cooldown_phase(net, real_edges, vehicles: Dict[str, VehicleState],
                     metrics_accum["teleports"] += int(traci.simulation.getStartingTeleportNumber())
                 except Exception:
                     pass
-                for _vid, _veh in vehicles.items():
-                    if not getattr(_veh, "is_virtually_parked", False):
-                        try:
-                            dist_m = max(0.0, float(traci.vehicle.getSpeed(_vid))) * MICRO_DT
-                        except Exception:
-                            dist_m = 0.0
-                        dist_km = dist_m / 1000.0
-                        metrics_accum["total_vkt_km"] += dist_km
-                        n_onb = len(_veh.onboard_passengers)
-                        if n_onb == 0:
-                            metrics_accum["empty_vkt_km"] += dist_km
-                        else:
-                            metrics_accum["pax_km"] += dist_km * n_onb
+                _accumulate_micro_vkt(vehicles, passengers_by_id, metrics_accum, MICRO_DT)
 
             if not USE_PHYSICAL_PASSENGERS:
                 _, _cd_drop_completed = update_logical_passengers(passengers_by_id, _cd_micro_time)
@@ -3447,8 +3635,10 @@ def run_cooldown_phase(net, real_edges, vehicles: Dict[str, VehicleState],
                 p.wait_remaining -= delta_t
                 if p.wait_remaining <= 0.0:
                     p.rejected = True
+                    p.t_rejected = current_time
                     p.rejection_reason = "transfer_leg2_stranded"
                     _transfer_sm.on_leg2_stranded(p.raw, current_time)
+                    _emit_terminal_passenger(p, current_time, status="rejected")
                     evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, p.raw["id"])
                     rejected_now.append(p)
             active_leg2 = [p for p in leg2_waiting if not p.rejected]
@@ -3644,7 +3834,13 @@ class TimeBinMetricsTracker:
             "serving_pct", "dispatch_pct", "patrol_pct", "parked_pct",
             "total_deadhead_pct", "mean_occupancy", "mean_omega", "mean_p_match",
             "stressed_trunks", "balanced_trunks", "oversupplied_trunks",
-            "mean_step_compute_ms", "teleports_in_bin", "slot_cost"
+            "mean_step_compute_ms", "teleports_in_bin", "slot_cost",
+            "p10_omega", "p50_omega", "p90_omega",
+            "p10_p_match", "p50_p_match",
+            "median_in_veh_time_s", "median_detour_ratio",
+            "mean_spatial_detour_ratio", "median_spatial_detour_ratio", "p95_spatial_detour_ratio",
+            "rebalance_dispatches", "rebalance_vkt_km", "patrol_vkt_km",
+            "shared_vkt_pct", "solo_vkt_pct", "pct_shared_trips",
         ]
         with open(self.csv_file, "w", encoding="utf-8") as f:
             f.write(",".join(self.headers) + "\n")
@@ -3662,9 +3858,12 @@ class TimeBinMetricsTracker:
             "req_count": 0, "assn_count": 0, "board_count": 0, "drop_count": 0,
             "direct_count": 0, "transfer_count": 0, "fallback_count": 0,
             "rej_count": 0, "evac_count": 0,
-            "waits": [], "trips": [], "detour_ratios": [],
+            "waits": [], "trips": [], "detour_ratios": [], "spatial_detour_ratios": [],
+            "shared_dropped_count": 0,
             "latencies": [], "walks": [], "detours": [],
             "vkt_km": 0.0, "empty_vkt_km": 0.0, "pax_km": 0.0,
+            "rebalance_vkt_km": 0.0, "patrol_vkt_km": 0.0,
+            "shared_vkt_km": 0.0, "solo_vkt_km": 0.0, "rebalance_dispatches": 0,
             "compute_ms": [], "teleports": 0,
             "fleet_steps": {"serve": 0, "disp": 0, "patrol": 0, "park": 0},
             "occupancies": [], "omegas": [], "p_matches": [],
@@ -3677,7 +3876,12 @@ class TimeBinMetricsTracker:
                     vehicles, live_vids, trunk_demand, trunk_supply, step_cost,
                     step_vkt_km: float = 0.0, step_empty_vkt_km: float = 0.0,
                     step_pax_km: float = 0.0, step_compute_ms: float = 0.0,
-                    step_teleports: int = 0, transfer_telemetry=None):
+                    step_teleports: int = 0, transfer_telemetry=None,
+                    step_rebalance_vkt_km: float = 0.0, step_patrol_vkt_km: float = 0.0,
+                    step_shared_vkt_km: float = 0.0, step_solo_vkt_km: float = 0.0,
+                    step_rebalance_dispatches: int = 0,
+                    trunk_omega_map: Optional[Dict[int, float]] = None,
+                    trunk_p_match_map: Optional[Dict[int, float]] = None):
         bin_idx = 47 if (86400.0 <= current_time < 86460.0 and self.active_bin == 47) else int((current_time % 86400) // 1800)
         if bin_idx != self.active_bin and self.active_bin >= 0:
             self._finalize_bin(self.active_bin)
@@ -3696,6 +3900,11 @@ class TimeBinMetricsTracker:
         acc["vkt_km"] += float(step_vkt_km)
         acc["empty_vkt_km"] += float(step_empty_vkt_km)
         acc["pax_km"] += float(step_pax_km)
+        acc["rebalance_vkt_km"] += float(step_rebalance_vkt_km)
+        acc["patrol_vkt_km"] += float(step_patrol_vkt_km)
+        acc["shared_vkt_km"] += float(step_shared_vkt_km)
+        acc["solo_vkt_km"] += float(step_solo_vkt_km)
+        acc["rebalance_dispatches"] += int(step_rebalance_dispatches)
         acc["teleports"] += int(step_teleports)
         if step_compute_ms > 0.0:
             acc["compute_ms"].append(float(step_compute_ms))
@@ -3717,6 +3926,8 @@ class TimeBinMetricsTracker:
                     acc["transfer_count"] += 1
                 elif mode == "fallback":
                     acc["fallback_count"] += 1
+                if int(getattr(p, "max_coriders", 0) or 0) >= 1 or float(getattr(p, "shared_dist_m", 0.0) or 0.0) > 0.0:
+                    acc["shared_dropped_count"] += 1
                 ivtt = p.total_ivtt_s if p.total_ivtt_s > 0.0 else (
                     ((p.t_deboarded if p.t_deboarded is not None else current_time) - p.t_boarded)
                     if p.t_boarded is not None else 0.0
@@ -3726,6 +3937,10 @@ class TimeBinMetricsTracker:
                     t_ideal = float(p.raw.get("T_ideal", 0.0) or 0.0)
                     if t_ideal > 0.0:
                         acc["detour_ratios"].append(ivtt / t_ideal)
+                ideal_dist = float(p.raw.get("ideal_dist_m", 0.0) or 0.0)
+                inveh_dist = float(getattr(p, "inveh_dist_m", 0.0) or 0.0)
+                if ideal_dist > 1.0 and inveh_dist > 0.0:
+                    acc["spatial_detour_ratios"].append(inveh_dist / ideal_dist)
 
         for vid, best in assignments:
             for p in best.get("subset", []):
@@ -3758,7 +3973,16 @@ class TimeBinMetricsTracker:
                     except Exception:
                         acc["fleet_steps"]["patrol"] += 1
 
-        if trunk_demand or trunk_supply:
+        if trunk_omega_map:
+            acc["omegas"].extend(float(v) for v in trunk_omega_map.values())
+            if trunk_p_match_map:
+                acc["p_matches"].extend(float(v) for v in trunk_p_match_map.values())
+            elif trunk_demand or trunk_supply:
+                for tidx in trunk_omega_map.keys():
+                    acc["p_matches"].append(compute_urn_ball_match_probability(
+                        trunk_demand.get(tidx, 0), trunk_supply.get(tidx, 0)
+                    ))
+        elif trunk_demand or trunk_supply:
             all_trunks = set(list(trunk_demand.keys()) + list(trunk_supply.keys()))
             for tidx in all_trunks:
                 d = trunk_demand.get(tidx, 0)
@@ -3773,14 +3997,20 @@ class TimeBinMetricsTracker:
         waits, trips, latencies = acc["waits"], acc["trips"], acc["latencies"]
         walks, detours, omegas, p_matches = acc["walks"], acc["detours"], acc["omegas"], acc["p_matches"]
         detour_ratios = acc["detour_ratios"]
+        sp_ratios = acc["spatial_detour_ratios"]
 
         m_wait = float(np.mean(waits)) if waits else 0.0
         med_wait = float(np.median(waits)) if waits else 0.0
         p95_wait = float(np.percentile(waits, 95)) if waits else 0.0
         m_trip = float(np.mean(trips)) if trips else 0.0
+        med_trip = float(np.median(trips)) if trips else 0.0
         p95_trip = float(np.percentile(trips, 95)) if trips else 0.0
         m_dr = float(np.mean(detour_ratios)) if detour_ratios else 0.0
+        med_dr = float(np.median(detour_ratios)) if detour_ratios else 0.0
         p95_dr = float(np.percentile(detour_ratios, 95)) if detour_ratios else 0.0
+        m_sdr = float(np.mean(sp_ratios)) if sp_ratios else 0.0
+        med_sdr = float(np.median(sp_ratios)) if sp_ratios else 0.0
+        p95_sdr = float(np.percentile(sp_ratios, 95)) if sp_ratios else 0.0
         m_lat = float(np.mean(latencies)) if latencies else 0.0
         m_walk = float(np.mean(walks)) if walks else 0.0
         m_detour = float(np.mean(detours)) if detours else 0.0
@@ -3791,6 +4021,9 @@ class TimeBinMetricsTracker:
         pax_km = acc["pax_km"]
         emp_pct = (emp_vkt / tot_vkt * 100.0) if tot_vkt > 1e-9 else 0.0
         vkm_per_pkm = (tot_vkt / pax_km) if pax_km > 1e-9 else 0.0
+        loaded_vkt = max(0.0, tot_vkt - emp_vkt)
+        shared_vkt_pct = (acc["shared_vkt_km"] / loaded_vkt * 100.0) if loaded_vkt > 1e-9 else 0.0
+        solo_vkt_pct = (acc["solo_vkt_km"] / loaded_vkt * 100.0) if loaded_vkt > 1e-9 else 0.0
 
         xfer_l1 = 0
         xfer_comp = 0
@@ -3827,7 +4060,12 @@ class TimeBinMetricsTracker:
 
         m_occ = float(np.mean(acc["occupancies"])) if acc["occupancies"] else 0.0
         m_omega = float(np.mean(omegas)) if omegas else 0.0
+        p10_om = float(np.percentile(omegas, 10)) if omegas else 0.0
+        p50_om = float(np.percentile(omegas, 50)) if omegas else 0.0
+        p90_om = float(np.percentile(omegas, 90)) if omegas else 0.0
         m_pmatch = float(np.mean(p_matches)) if p_matches else 0.0
+        p10_pm = float(np.percentile(p_matches, 10)) if p_matches else 0.0
+        p50_pm = float(np.percentile(p_matches, 50)) if p_matches else 0.0
 
         str_count = sum(1 for o in omegas if o > 0.3)
         bal_count = sum(1 for o in omegas if -0.3 <= o <= 0.3)
@@ -3838,6 +4076,7 @@ class TimeBinMetricsTracker:
         rej = acc["rej_count"]
         svc_rate = round(comp / req * 100, 2) if req > 0 else 100.0
         rej_rate = round(rej / req * 100, 2) if req > 0 else 0.0
+        pct_shared_trips = (acc["shared_dropped_count"] / comp * 100.0) if comp > 0 else 0.0
 
         row_dict = {
             "bin_idx": bin_idx,
@@ -3889,6 +4128,22 @@ class TimeBinMetricsTracker:
             "mean_step_compute_ms": round(m_cmp_ms, 2),
             "teleports_in_bin": int(acc["teleports"]),
             "slot_cost": round(acc["slot_cost"], 2),
+            "p10_omega": round(p10_om, 4),
+            "p50_omega": round(p50_om, 4),
+            "p90_omega": round(p90_om, 4),
+            "p10_p_match": round(p10_pm, 4),
+            "p50_p_match": round(p50_pm, 4),
+            "median_in_veh_time_s": round(med_trip, 1),
+            "median_detour_ratio": round(med_dr, 3),
+            "mean_spatial_detour_ratio": round(m_sdr, 3),
+            "median_spatial_detour_ratio": round(med_sdr, 3),
+            "p95_spatial_detour_ratio": round(p95_sdr, 3),
+            "rebalance_dispatches": int(acc["rebalance_dispatches"]),
+            "rebalance_vkt_km": round(acc["rebalance_vkt_km"], 2),
+            "patrol_vkt_km": round(acc["patrol_vkt_km"], 2),
+            "shared_vkt_pct": round(shared_vkt_pct, 2),
+            "solo_vkt_pct": round(solo_vkt_pct, 2),
+            "pct_shared_trips": round(pct_shared_trips, 2),
         }
         self.bin_stats[bin_idx] = row_dict
 
@@ -4047,6 +4302,22 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         for p in passengers
         if p.completed and p.total_ivtt_s > 0.0 and float(p.raw.get("T_ideal", 0.0) or 0.0) > 0.0
     ]
+    spatial_detour_ratios = [
+        (float(getattr(p, "inveh_dist_m", 0.0)) / float(p.raw["ideal_dist_m"]))
+        for p in passengers
+        if p.completed
+        and float(getattr(p, "inveh_dist_m", 0.0) or 0.0) > 0.0
+        and float(p.raw.get("ideal_dist_m", 0.0) or 0.0) > 1.0
+    ]
+    shared_completed = sum(
+        1
+        for p in passengers
+        if p.completed and (
+            int(getattr(p, "max_coriders", 0) or 0) >= 1
+            or float(getattr(p, "shared_dist_m", 0.0) or 0.0) > 0.0
+        )
+    )
+    pct_shared_trips = (shared_completed / completed * 100.0) if completed > 0 else 0.0
     walks_m = [p.total_walk_m for p in passengers if p.completed]
 
     n_direct = sum(1 for p in passengers if p.completed and p.raw.get("routing_mode") == "direct")
@@ -4058,6 +4329,11 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
     total_vkt = float(kpis.get("total_vkt_km", 0.0))
     empty_vkt = float(kpis.get("empty_vkt_km", 0.0))
     pax_km = float(kpis.get("pax_km", 0.0))
+    rebalance_vkt = float(kpis.get("rebalance_vkt_km", 0.0))
+    patrol_vkt = float(kpis.get("patrol_vkt_km", 0.0))
+    shared_vkt = float(kpis.get("shared_vkt_km", 0.0))
+    solo_vkt = float(kpis.get("solo_vkt_km", 0.0))
+    rebalance_dispatches = int(kpis.get("rebalance_dispatches", 0))
     empty_vkt_pct = (empty_vkt / total_vkt * 100.0) if total_vkt > 1e-9 else 0.0
     vkm_per_pkm = (total_vkt / pax_km) if pax_km > 1e-9 else 0.0
     xfer_summary = _transfer_telemetry.summary()
@@ -4083,8 +4359,14 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         "total_vkt_km": round(total_vkt, 2),
         "empty_vkt_km": round(empty_vkt, 2),
         "empty_vkt_pct": round(empty_vkt_pct, 2),
+        "rebalance_vkt_km": round(rebalance_vkt, 2),
+        "patrol_vkt_km": round(patrol_vkt, 2),
+        "shared_vkt_km": round(shared_vkt, 2),
+        "solo_vkt_km": round(solo_vkt, 2),
+        "rebalance_dispatches": rebalance_dispatches,
         "pax_km": round(pax_km, 2),
         "veh_km_per_pax_km": round(vkm_per_pkm, 3),
+        "pct_shared_trips": round(pct_shared_trips, 2),
         "mean_wait_s": round(float(np.mean(waits)), 2) if waits else 0.0,
         "median_wait_s": round(float(np.median(waits)), 2) if waits else 0.0,
         "p95_wait_s": round(float(np.percentile(waits, 95)), 2) if waits else 0.0,
@@ -4095,6 +4377,9 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         "mean_detour_ratio": round(float(np.mean(detour_ratios)), 3) if detour_ratios else 0.0,
         "median_detour_ratio": round(float(np.median(detour_ratios)), 3) if detour_ratios else 0.0,
         "p95_detour_ratio": round(float(np.percentile(detour_ratios, 95)), 3) if detour_ratios else 0.0,
+        "mean_spatial_detour_ratio": round(float(np.mean(spatial_detour_ratios)), 3) if spatial_detour_ratios else 0.0,
+        "median_spatial_detour_ratio": round(float(np.median(spatial_detour_ratios)), 3) if spatial_detour_ratios else 0.0,
+        "p95_spatial_detour_ratio": round(float(np.percentile(spatial_detour_ratios, 95)), 3) if spatial_detour_ratios else 0.0,
         "mean_walk_m": round(float(np.mean(walks_m)), 1) if walks_m else 0.0,
         "mean_step_compute_ms": round(float(kpis.get("mean_step_compute_ms", 0.0)), 2),
         "total_teleports": int(kpis.get("total_teleports", 0)),
@@ -4118,7 +4403,9 @@ def write_summary_md(system_cost_total, passengers, vehicles, step_stats, physic
         f.write(f"- Passenger-km: {pax_km:.2f} km | Veh-km / Pax-km: {vkm_per_pkm:.3f}\n")
         f.write(f"- Wait Time: Mean {summary_payload['mean_wait_s']:.1f}s | Median {summary_payload['median_wait_s']:.1f}s | P95 {summary_payload['p95_wait_s']:.1f}s\n")
         f.write(f"- In-Vehicle Travel Time: Mean {summary_payload['mean_ivtt_s']:.1f}s | Median {summary_payload['median_ivtt_s']:.1f}s | P95 {summary_payload['p95_ivtt_s']:.1f}s\n")
-        f.write(f"- Detour Ratio: Mean {summary_payload['mean_detour_ratio']:.3f}x | Median {summary_payload['median_detour_ratio']:.3f}x | P95 {summary_payload['p95_detour_ratio']:.3f}x\n")
+        f.write(f"- Time Detour Ratio (IVTT/T_ideal): Mean {summary_payload['mean_detour_ratio']:.3f}x | Median {summary_payload['median_detour_ratio']:.3f}x | P95 {summary_payload['p95_detour_ratio']:.3f}x\n")
+        f.write(f"- Spatial Detour Ratio (d_inveh/d_ideal): Mean {summary_payload['mean_spatial_detour_ratio']:.3f}x | Median {summary_payload['median_spatial_detour_ratio']:.3f}x | P95 {summary_payload['p95_spatial_detour_ratio']:.3f}x\n")
+        f.write(f"- Shared Trips: {summary_payload['pct_shared_trips']:.1f}% | Rebalance VKT: {summary_payload['rebalance_vkt_km']:.2f} km ({summary_payload['rebalance_dispatches']} disp) | Patrol VKT: {summary_payload['patrol_vkt_km']:.2f} km\n")
         f.write(f"- Mean Walk Distance: {summary_payload['mean_walk_m']:.1f} m\n")
         f.write(f"- Mean Dispatch Compute Time / 30s step: {summary_payload['mean_step_compute_ms']:.2f} ms\n")
         f.write(f"- Total SUMO Teleports: {summary_payload['total_teleports']}\n")
@@ -4449,6 +4736,8 @@ def main():
         "passenger_model": "logical" if not USE_PHYSICAL_PASSENGERS else "physical"
     })
     bin_tracker = TimeBinMetricsTracker(RESULTS_DIR, MODEL_PREFIX, DAY_NAME)
+    global _telemetry_streams
+    _telemetry_streams = DetailedTelemetryStreams(RESULTS_DIR, MODEL_PREFIX, list(vehicles.keys()))
     step_stats = []
     system_cost_total = 0.0
     prev_step_cost = 0.0
@@ -4469,6 +4758,11 @@ def main():
         "total_vkt_km": 0.0,
         "empty_vkt_km": 0.0,
         "pax_km": 0.0,
+        "rebalance_vkt_km": 0.0,
+        "patrol_vkt_km": 0.0,
+        "shared_vkt_km": 0.0,
+        "solo_vkt_km": 0.0,
+        "rebalance_dispatches": 0,
         "teleports": 0,
         "compute_ms": [],
         "parked_steps": 0,
@@ -4485,6 +4779,10 @@ def main():
         step_empty_vkt_km = 0.0
         step_pax_km = 0.0
         step_teleports = 0
+        _reb_vkt_before = metrics_accum["rebalance_vkt_km"]
+        _pat_vkt_before = metrics_accum["patrol_vkt_km"]
+        _shr_vkt_before = metrics_accum["shared_vkt_km"]
+        _sol_vkt_before = metrics_accum["solo_vkt_km"]
 
         for _mi in range(n_micro):
             _micro_time = current_time + (_mi + 1) * MICRO_DT
@@ -4522,24 +4820,16 @@ def main():
                 step_teleports += teleport_count
                 metrics_accum["teleports"] += teleport_count
                 teleported_vids = traci.simulation.getStartingTeleportIDList()
+                for _tvid in teleported_vids:
+                    _telemetry_streams.record_vehicle_event(_tvid, "teleport")
                 log_detail(f"[CRITICAL-TELEPORT] t={_micro_time:6.0f}s {teleport_count} vehicles teleporting: {teleported_vids}")
 
-            for _vid, _veh in vehicles.items():
-                if not getattr(_veh, "is_virtually_parked", False):
-                    try:
-                        dist_m = max(0.0, float(traci.vehicle.getSpeed(_vid))) * MICRO_DT
-                    except Exception:
-                        dist_m = 0.0
-                    dist_km = dist_m / 1000.0
-                    step_vkt_km += dist_km
-                    metrics_accum["total_vkt_km"] += dist_km
-                    n_onb = len(_veh.onboard_passengers)
-                    if n_onb == 0:
-                        step_empty_vkt_km += dist_km
-                        metrics_accum["empty_vkt_km"] += dist_km
-                    else:
-                        step_pax_km += dist_km * n_onb
-                        metrics_accum["pax_km"] += dist_km * n_onb
+            _mv_vkt, _mv_emp, _mv_pkm = _accumulate_micro_vkt(
+                vehicles, passengers_by_id, metrics_accum, MICRO_DT
+            )
+            step_vkt_km += _mv_vkt
+            step_empty_vkt_km += _mv_emp
+            step_pax_km += _mv_pkm
 
             arrived_vids = traci.simulation.getArrivedIDList()
             if arrived_vids:
@@ -4691,6 +4981,7 @@ def main():
 
             if p.wait_remaining <= 0:
                 p.rejected = True
+                p.t_rejected = current_time
                 if t_stage == "waiting_leg2":
                     p.rejection_reason = "transfer_leg2_stranded"
                     _transfer_sm.on_leg2_stranded(p.raw, current_time)
@@ -4705,6 +4996,7 @@ def main():
                         v.assigned_passengers.remove(pid)
                         log_detail(f"  [TIMEOUT] Passenger {pid} timed out while waiting for vehicle {p.assigned_vehicle}.")
 
+                _emit_terminal_passenger(p, current_time, status="rejected")
                 p.assigned = False
                 p.assigned_vehicle = None
                 evict_passenger_heavy_fields(p.raw, _reduced_choices_cache, pid)
@@ -4801,6 +5093,8 @@ def main():
                 p.dropoff_node = best["stop_assignment"][pid]["dropoff_node"]
                 p.t_assigned = current_time
                 p.dropoff_time_est = float(best["t_in_veh"][pid])
+                p.dispatch_phase = "rescue"
+                _last_phase_counts["rescue"] += 1
                 if pid not in veh.assigned_passengers:
                     veh.assigned_passengers.append(pid)
                 spawn_walking_to_pickup(net, p, current_time)
@@ -4855,6 +5149,8 @@ def main():
                 p.dropoff_node = best["stop_assignment"][pid]["dropoff_node"]
                 p.t_assigned = current_time
                 p.dropoff_time_est = float(best["t_in_veh"][pid])
+                p.dispatch_phase = "rescue"
+                _last_phase_counts["rescue"] += 1
                 if pid not in veh.assigned_passengers:
                     veh.assigned_passengers.append(pid)
                 spawn_walking_to_pickup(net, p, current_time)
@@ -4877,20 +5173,55 @@ def main():
         tracked_live = [vid for vid in vehicles if vid in live_vids_now or getattr(vehicles[vid], 'is_virtually_parked', False)]
         serving_count = 0
         parked_count = 0
+        step_solo_cnt = 0
+        step_shared_cnt = 0
+        step_pickup_empty_cnt = 0
+        step_rebal_cnt = 0
+        step_patrol_cnt = 0
+        step_dwell_cnt = 0
+        step_parked_idle_cnt = 0
+
         for vid in tracked_live:
             v = vehicles.get(vid)
             if v and getattr(v, 'is_virtually_parked', False):
                 parked_count += 1
-            elif v and (v.onboard_passengers or v.assigned_passengers):
+                if getattr(v, 'park_is_dwell', False) or getattr(v, 'park_waiting_pids', None):
+                    step_dwell_cnt += 1
+                    _telemetry_streams.record_vehicle_step_state(vid, "dwell")
+                else:
+                    step_parked_idle_cnt += 1
+                    _telemetry_streams.record_vehicle_step_state(vid, "parked_idle")
+            elif v and v.onboard_passengers:
+                occ_v = len(v.onboard_passengers)
                 serving_count += 1
+                if occ_v >= 2:
+                    step_shared_cnt += 1
+                else:
+                    step_solo_cnt += 1
+                _telemetry_streams.record_vehicle_step_state(vid, "serving", occupancy=occ_v)
+            elif v and v.assigned_passengers:
+                serving_count += 1
+                step_pickup_empty_cnt += 1
+                _telemetry_streams.record_vehicle_step_state(vid, "dispatch_pickup")
+            elif v and getattr(v, 'is_rebalancing', False):
+                step_rebal_cnt += 1
+                _telemetry_streams.record_vehicle_step_state(vid, "rebalancing")
             else:
                 try:
                     if vid in live_vids_now and traci.vehicle.getSpeed(vid) < 0.1:
                         parked_count += 1
+                        step_parked_idle_cnt += 1
+                        _telemetry_streams.record_vehicle_step_state(vid, "parked_idle")
+                    else:
+                        step_patrol_cnt += 1
+                        _telemetry_streams.record_vehicle_step_state(vid, "patrol")
                 except Exception:
-                    pass
+                    step_patrol_cnt += 1
+                    _telemetry_streams.record_vehicle_step_state(vid, "patrol")
+
         metrics_accum["parked_steps"] += parked_count
         metrics_accum["total_veh_steps"] += max(1, len(tracked_live))
+        metrics_accum["rebalance_dispatches"] += int(_last_rebalance_dispatches)
         idle_count = len(tracked_live) - serving_count - parked_count
 
         summary_line = (
@@ -4900,20 +5231,18 @@ def main():
             f"| fleet={len(tracked_live)} (serve={serving_count} idle={idle_count} park={parked_count}) "
             f"| pax={total_onboard}on,{total_assigned_pending}pn,{total_completed}dn"
         )
-        if _trunk_demand or _trunk_supply:
-            all_omegas = []
+        all_omegas = list(_last_trunk_omega.values())
+        if not all_omegas and (_trunk_demand or _trunk_supply):
             for tidx in set(list(_trunk_demand.keys()) + list(_trunk_supply.keys())):
-                d_i = _trunk_demand.get(tidx, 0)
-                s_i = _trunk_supply.get(tidx, 0)
-                all_omegas.append(compute_market_disequilibrium(d_i, s_i))
-            if all_omegas:
-                stressed_count = sum(1 for o in all_omegas if o > 0.3)
-                balanced_count = sum(1 for o in all_omegas if -0.3 <= o <= 0.3)
-                oversupplied_count = sum(1 for o in all_omegas if o < -0.3)
-                summary_line += (
-                    f" | Ω[{min(all_omegas):+.2f},{max(all_omegas):+.2f}] "
-                    f"str={stressed_count} bal={balanced_count} ovr={oversupplied_count}"
-                )
+                all_omegas.append(compute_market_disequilibrium(_trunk_demand.get(tidx, 0), _trunk_supply.get(tidx, 0)))
+        stressed_count = sum(1 for o in all_omegas if o > 0.3)
+        balanced_count = sum(1 for o in all_omegas if -0.3 <= o <= 0.3)
+        oversupplied_count = sum(1 for o in all_omegas if o < -0.3)
+        if all_omegas:
+            summary_line += (
+                f" | Ω[{min(all_omegas):+.2f},{max(all_omegas):+.2f}] "
+                f"str={stressed_count} bal={balanced_count} ovr={oversupplied_count}"
+            )
         print(summary_line)
         log_detail(summary_line)
 
@@ -4939,6 +5268,83 @@ def main():
             if pid not in evacuated_pids_seen
         ]
         evacuated_pids_seen.update(evacuated_now)
+        _step_bin_idx = 47 if (86400.0 <= current_time < 86460.0) else int((current_time % 86400) // 1800)
+        _active_trunks_step = _dynamic_soft_routes.get(str(_step_bin_idx), [])
+        _num_trunks_step = len(_active_trunks_step)
+        _diurnal_step = _equilibrium_controller.get_diurnal_intensity(current_time) if _equilibrium_controller else 1.0
+        _trunk_lens_km = {
+            k: sum(_edge_lengths.get(e, 0.0) for e in trk) / 1000.0
+            for k, trk in enumerate(_active_trunks_step)
+        }
+        _trunk_ecounts = {k: len(trk) for k, trk in enumerate(_active_trunks_step)}
+        _hist_shares = {}
+        if _equilibrium_controller is not None:
+            _bmeta = ((_equilibrium_controller.demand_index_data or {}).get("bins", {}) or {}).get(str(_step_bin_idx), {}) or {}
+            for k, centry in enumerate(_bmeta.get("corridors", []) or []):
+                _hist_shares[k] = float(centry.get("normalized_share", 0.0) or 0.0)
+
+        _telemetry_streams.record_corridor_step(
+            bin_idx=_step_bin_idx,
+            num_trunks=_num_trunks_step,
+            trunk_lengths_km=_trunk_lens_km,
+            trunk_edge_counts=_trunk_ecounts,
+            hist_shares=_hist_shares,
+            diurnal_intensity=_diurnal_step,
+            live_demand=_trunk_demand,
+            eff_demand=_last_trunk_eff_demand,
+            eff_supply=_last_trunk_eff_supply,
+            trunk_omega=_last_trunk_omega,
+            trunk_p_match=_last_trunk_p_match,
+            trunk_subsidies=_last_trunk_subsidies,
+            rebalance_in=_last_rebalance_in,
+            rebalance_out=_last_rebalance_out,
+            matched_counts=_last_matched_by_trunk,
+            urn_suppressed_trunks=_last_urn_suppressed,
+        )
+        _rc_stats = _route_cache.stats()
+        _rc_total = max(1, int(_rc_stats.get("hits", 0)) + int(_rc_stats.get("misses", 0)))
+        _rc_hit_pct = float(_rc_stats.get("hits", 0)) / _rc_total * 100.0
+        _all_pm = list(_last_trunk_p_match.values())
+        _w_leg2_cnt = sum(1 for _pid in active_pids if passengers_by_id[_pid].raw.get("transfer_stage") == "waiting_leg2")
+        _walk_xfer_cnt = sum(1 for _pid in active_pids if passengers_by_id[_pid].raw.get("transfer_stage") == "walking_transfer")
+        _telemetry_streams.record_step_row([
+            round(current_time, 1),
+            _step_bin_idx,
+            len(p_new),
+            len(p_active),
+            _w_leg2_cnt,
+            _walk_xfer_cnt,
+            _last_phase_counts["phase1_direct"],
+            _last_phase_counts["phase1_leg2"],
+            _last_phase_counts["phase2_xfer"],
+            _last_phase_counts["phase3_fallback"],
+            _last_phase_counts["rescue"],
+            int(_last_stale_releases),
+            int(_last_rebalance_dispatches),
+            len(live_vids_now),
+            step_parked_idle_cnt,
+            step_dwell_cnt,
+            serving_count,
+            step_solo_cnt,
+            step_shared_cnt,
+            step_pickup_empty_cnt,
+            step_rebal_cnt,
+            step_patrol_cnt,
+            round(step_vkt_km, 4),
+            round(step_empty_vkt_km, 4),
+            round(step_pax_km, 4),
+            int(step_teleports),
+            round(float(np.mean(all_omegas)), 4) if all_omegas else 0.0,
+            round(min(all_omegas), 4) if all_omegas else 0.0,
+            round(max(all_omegas), 4) if all_omegas else 0.0,
+            round(float(np.mean(_all_pm)), 4) if _all_pm else 0.0,
+            stressed_count,
+            balanced_count,
+            oversupplied_count,
+            round(step_compute_ms, 2),
+            round(_rc_hit_pct, 2),
+        ])
+
         bin_tracker.record_step(
             current_time=current_time,
             delta_t=delta_t,
@@ -4961,6 +5367,13 @@ def main():
             step_compute_ms=step_compute_ms,
             step_teleports=step_teleports,
             transfer_telemetry=_transfer_telemetry,
+            step_rebalance_vkt_km=metrics_accum["rebalance_vkt_km"] - _reb_vkt_before,
+            step_patrol_vkt_km=metrics_accum["patrol_vkt_km"] - _pat_vkt_before,
+            step_shared_vkt_km=metrics_accum["shared_vkt_km"] - _shr_vkt_before,
+            step_solo_vkt_km=metrics_accum["solo_vkt_km"] - _sol_vkt_before,
+            step_rebalance_dispatches=int(_last_rebalance_dispatches),
+            trunk_omega_map=_last_trunk_omega,
+            trunk_p_match_map=_last_trunk_p_match,
         )
 
     # ----- post-horizon cooldown: deliver all assigned / onboard / mid-transfer passengers -----
@@ -4981,11 +5394,18 @@ def main():
     passenger_loader.close()
     trace_writer.close()
     bin_tracker.close()
+    if _telemetry_streams is not None:
+        _telemetry_streams.close(passengers=passengers)
 
     physical_kpis = {
         "total_vkt_km": metrics_accum["total_vkt_km"],
         "empty_vkt_km": metrics_accum["empty_vkt_km"],
         "pax_km": metrics_accum["pax_km"],
+        "rebalance_vkt_km": metrics_accum["rebalance_vkt_km"],
+        "patrol_vkt_km": metrics_accum["patrol_vkt_km"],
+        "shared_vkt_km": metrics_accum["shared_vkt_km"],
+        "solo_vkt_km": metrics_accum["solo_vkt_km"],
+        "rebalance_dispatches": metrics_accum["rebalance_dispatches"],
         "total_teleports": metrics_accum["teleports"],
         "mean_step_compute_ms": float(np.mean(metrics_accum["compute_ms"])) if metrics_accum["compute_ms"] else 0.0,
         "virtual_parking_share_pct": (

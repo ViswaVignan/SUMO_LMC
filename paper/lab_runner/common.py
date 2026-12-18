@@ -56,6 +56,12 @@ PRIMARY_KPI_KEYS: Tuple[str, ...] = (
     "mean_detour_ratio",
     "median_detour_ratio",
     "p95_detour_ratio",
+    "mean_spatial_detour_ratio",
+    "median_spatial_detour_ratio",
+    "p95_spatial_detour_ratio",
+    "pct_shared_trips",
+    "rebalance_vkt_km",
+    "rebalance_dispatches",
     "mean_walk_m",
     "direct_completed",
     "transfer_2hop_completed",
@@ -273,6 +279,7 @@ def run_monitored_command(
     log_path: Optional[Path | str] = None,
     dry_run: bool = False,
     poll_interval_s: float = 1.0,
+    cpu_affinity_cores: int = MAX_CPU_CORES,
 ) -> Dict[str, Any]:
     """
     Executes a single subprocess, streaming stdout/stderr directly to log_path
@@ -311,7 +318,7 @@ def run_monitored_command(
             encoding="utf-8",
             errors="replace",
         )
-        apply_cpu_affinity(proc.pid, MAX_CPU_CORES)
+        apply_cpu_affinity(proc.pid, max(1, int(cpu_affinity_cores)))
         while proc.poll() is None:
             peak_rss_mb = max(peak_rss_mb, _sample_process_tree_rss_mb(proc.pid))
             time.sleep(max(0.1, float(poll_interval_s)))
@@ -355,6 +362,7 @@ def run_job_queue(
     dry_run: bool = False,
     force: bool = False,
     poll_interval_s: float = 1.0,
+    cpu_affinity_cores: int = MAX_CPU_CORES,
 ) -> List[Dict[str, Any]]:
     """
     Runs a bounded, RAM-gated, resumable queue of subprocess jobs.
@@ -367,8 +375,9 @@ def run_job_queue(
       - cwd (Path|str, optional)
       - metadata (dict, optional)
     """
-    eff_workers = min(max(1, int(max_workers)), int(hard_worker_cap), MAX_CPU_CORES)
-    eff_threads = max(1, min(int(per_worker_threads), MAX_CPU_CORES // eff_workers if eff_workers > 1 else MAX_CPU_CORES))
+    eff_cores = max(1, int(cpu_affinity_cores))
+    eff_workers = min(max(1, int(max_workers)), int(hard_worker_cap), eff_cores)
+    eff_threads = max(1, min(int(per_worker_threads), eff_cores // eff_workers if eff_workers > 1 else eff_cores))
 
     results: List[Dict[str, Any]] = []
     pending: List[Dict[str, Any]] = []
@@ -411,7 +420,7 @@ def run_job_queue(
     if not pending:
         return results
 
-    apply_cpu_affinity(os.getpid(), MAX_CPU_CORES)
+    apply_cpu_affinity(os.getpid(), eff_cores)
     status_store.record_stage(stage_name, "running", effective_workers=eff_workers)
     env = make_resource_limited_env(per_worker_threads=eff_threads, max_total_threads=MAX_CPU_CORES)
     active: List[Dict[str, Any]] = []
@@ -568,7 +577,7 @@ def run_job_queue(
                 encoding="utf-8",
                 errors="replace",
             )
-            apply_cpu_affinity(proc.pid, MAX_CPU_CORES)
+            apply_cpu_affinity(proc.pid, eff_cores)
             init_rss_mb = _sample_process_tree_rss_mb(proc.pid)
             active.append({
                 "job_id": jid,

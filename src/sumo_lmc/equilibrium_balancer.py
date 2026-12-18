@@ -229,6 +229,21 @@ class CorridorEquilibriumController:
         self.default_speed_mps = float(default_speed_mps)
         self.min_park_duration_s = float(min_park_duration_s)
         self.max_dispatches_per_step_ratio = float(max_dispatches_per_step_ratio)
+        bins_meta = (self.demand_index_data or {}).get("bins", {}) or {}
+        self._max_bin_trips = max(
+            (float((b or {}).get("raw_bin_trips", 0) or 0) for b in bins_meta.values()),
+            default=0.0,
+        )
+
+    def get_diurnal_intensity(self, sim_time: float) -> float:
+        """Normalized [0.05, 1.0] temporal demand intensity relative to peak bin trips."""
+        if self._max_bin_trips <= 0.0:
+            return 1.0
+        bin_id = int(sim_time // 1800.0) % 48
+        bins_meta = self.demand_index_data.get("bins", {}) or {}
+        bin_meta = bins_meta.get(str(bin_id), {}) or {}
+        raw_now = float(bin_meta.get("raw_bin_trips", 0) or 0)
+        return min(1.0, max(0.05, raw_now / self._max_bin_trips))
 
     def get_blended_demand_index(
         self,
@@ -238,7 +253,7 @@ class CorridorEquilibriumController:
     ) -> Dict[int, float]:
         """
         Smoothly blends D_hat(b, k) -> spatially matched D_hat_next(b, k) across the
-        trailing half of each 30-min bin so anticipation occurs seamlessly without herding.
+        trailing half of each 30-min bin, scaled by true diurnal intensity.
         """
         if num_trunks <= 0:
             return {}
@@ -248,12 +263,15 @@ class CorridorEquilibriumController:
         denom = max(1.0, 1800.0 - self.lookahead_start_s)
         alpha = min(1.0, max(0.0, (t_in_bin - self.lookahead_start_s) / denom))
 
+        diurnal_scale = self.get_diurnal_intensity(sim_time)
+        eff_ref = float(fleet_scale_ref) * diurnal_scale
+
         bins_meta = self.demand_index_data.get("bins", {})
         bin_meta = bins_meta.get(str(bin_id), {})
         corridors_meta = bin_meta.get("corridors", [])
 
         if not corridors_meta:
-            uniform_val = float(fleet_scale_ref) / float(num_trunks)
+            uniform_val = eff_ref / float(num_trunks)
             return {k: uniform_val for k in range(num_trunks)}
 
         raw_now = float(bin_meta.get("raw_bin_trips", 1) or 1)
@@ -270,7 +288,7 @@ class CorridorEquilibriumController:
                 blended = (1.0 - alpha) * share_now + alpha * share_next
             else:
                 blended = fallback_share
-            result[k] = float(fleet_scale_ref) * blended
+            result[k] = eff_ref * blended
         return result
 
     def compute_effective_supply(
@@ -446,6 +464,7 @@ class CorridorEquilibriumController:
             dispatches.append({
                 "vid": vid,
                 "from_trunk": j_int,
+                "donor_trunk": j_int,
                 "target_trunk": int(k_star),
                 "target_edge": target_edge,
                 "est_ingress_s": round(best_ingress_s, 1),

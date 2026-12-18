@@ -749,6 +749,130 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 eng.DWELL_TIME_S = orig_dwell
                 mock_traci.simulation.findRoute.side_effect = None
                 mock_traci.vehicle.getRoadID.side_effect = None
+
+    def test_phase1h_diurnal_rebalance_spatial_detour_and_telemetry(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            eng, mock_traci = _load_engine_with_mocks(tmpdir)
+            eng.RESULTS_DIR = tmpdir
+            eng.SUMMARY_MD_FILE = os.path.join(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.md")
+            orig_routes = eng._dynamic_soft_routes
+            orig_idx = eng._trunk_edge_index
+            orig_pos = eng._trunk_edge_pos
+            orig_bin = eng._trunk_edge_index_bin
+            orig_eq = eng._equilibrium_controller
+            orig_td = dict(eng._trunk_demand)
+            orig_mids = dict(eng._edge_midpoints)
+
+            try:
+                # 1. Diurnal night gate + no full-trunk empty patrol on rebalance
+                eng._dynamic_soft_routes = {
+                    "0": [["e_oversup"]],
+                    "36": [["e_s0", "e_mid", "e_end"], ["e_d_start", "e_d_mid", "e_d_end"]],
+                }
+                eng._edge_midpoints.update({
+                    "e_oversup": (0.0, 0.0),
+                    "e_s0": (0.0, 0.0),
+                    "e_mid": (100.0, 0.0),
+                    "e_end": (200.0, 0.0),
+                    "e_d_start": (300.0, 0.0),
+                    "e_d_mid": (400.0, 0.0),
+                    "e_d_end": (500.0, 0.0),
+                })
+                eng._equilibrium_controller = eng.CorridorEquilibriumController(
+                    routes_by_bin=eng._dynamic_soft_routes,
+                    demand_index_data={
+                        "bins": {
+                            "0": {"bin_id": 0, "raw_bin_trips": 50, "raw_next_bin_trips": 50, "corridors": [{"trunk_id": 0, "normalized_share": 1.0, "next_bin_aligned_share": 1.0}]},
+                            "36": {"bin_id": 36, "raw_bin_trips": 1000, "raw_next_bin_trips": 1000, "corridors": [
+                                {"trunk_id": 0, "normalized_share": 0.1, "next_bin_aligned_share": 0.1},
+                                {"trunk_id": 1, "normalized_share": 0.9, "next_bin_aligned_share": 0.9},
+                            ]},
+                        }
+                    },
+                    edge_midpoints=eng._edge_midpoints,
+                )
+
+                v_donor = eng.VehicleState(
+                    vid="v_don", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0,
+                    is_virtually_parked=True, park_edge="e_mid", park_timestamp=0.0,
+                )
+                v_donor2 = eng.VehicleState(
+                    vid="v_don2", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0,
+                    is_virtually_parked=True, park_edge="e_mid", park_timestamp=0.0,
+                )
+                # Night bin 0 with zero live demand & diurnal=0.05 -> suppressed (0 dispatches)
+                eng._trunk_demand = {}
+                self.assertEqual(
+                    eng.run_equilibrium_rebalancing_step(None, {"v_don": v_donor, "v_don2": v_donor2}, set(), sim_time=100.0),
+                    0,
+                )
+
+                # Peak bin 36 with active demand on trunk 1 -> donor dispatches ONLY to midpoint "e_d_mid" (never "e_d_end" patrol!)
+                eng._trunk_demand = {0: 0, 1: 8}
+                eng._trunk_edge_index_bin = None
+                mock_traci.vehicle.add.reset_mock()
+                mock_traci.vehicle.changeTarget.reset_mock()
+                mock_traci.vehicle.setVia.reset_mock()
+                mock_traci.vehicle.getRoute.return_value = ["e_mid", "e_d_mid"]
+                class _FakeRoute:
+                    def __init__(self, edges): self.edges = edges
+                mock_traci.simulation.findRoute.side_effect = lambda src, dst, **kw: _FakeRoute([src, dst])
+                dispatched = eng.run_equilibrium_rebalancing_step(
+                    None, {"v_don": v_donor, "v_don2": v_donor2}, set(), sim_time=36 * 1800.0 + 100.0
+                )
+                self.assertGreaterEqual(dispatched, 1)
+                mock_traci.vehicle.changeTarget.assert_called_with("v_don", "e_d_mid")
+                mock_traci.vehicle.setVia.assert_called_with("v_don", [])
+
+                # 2. _accumulate_micro_vkt + spatial detour + max_coriders + write_summary_md
+                p_sp1 = eng.Passenger(raw={"id": "ps1", "t_req": 0.0, "T_ideal": 100.0, "ideal_dist_m": 1000.0, "routing_mode": "direct"}, completed=True, t_boarded=10.0, t_deboarded=110.0, total_ivtt_s=100.0)
+                p_sp2 = eng.Passenger(raw={"id": "ps2", "t_req": 0.0, "T_ideal": 100.0, "ideal_dist_m": 1000.0, "routing_mode": "direct"}, completed=True, t_boarded=10.0, t_deboarded=110.0, total_ivtt_s=100.0)
+                v_shr = eng.VehicleState(vid="v_shr", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0, onboard_passengers=["ps1", "ps2"])
+                v_reb = eng.VehicleState(vid="v_reb", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0, is_rebalancing=True)
+                mock_traci.vehicle.getSpeed.side_effect = lambda vid: 25.0 if vid == "v_shr" else 10.0
+                ma = {"total_vkt_km": 0.0, "empty_vkt_km": 0.0, "pax_km": 0.0, "rebalance_vkt_km": 0.0, "patrol_vkt_km": 0.0, "shared_vkt_km": 0.0, "solo_vkt_km": 0.0, "rebalance_dispatches": 1}
+                for _ in range(10):  # 10 * 5s * 25m/s = 1250m shared loaded distance -> spatial detour = 1.25x
+                    eng._accumulate_micro_vkt({"v_shr": v_shr, "v_reb": v_reb}, {"ps1": p_sp1, "ps2": p_sp2}, ma, 5.0)
+                self.assertAlmostEqual(p_sp1.inveh_dist_m, 1250.0, places=3)
+                self.assertEqual(p_sp1.max_coriders, 1)
+                self.assertAlmostEqual(ma["rebalance_vkt_km"], 0.5, places=4)
+                self.assertAlmostEqual(ma["patrol_vkt_km"], 0.0, places=4)
+
+                eng.write_summary_md(10.0, [p_sp1, p_sp2], {"v_shr": v_shr, "v_reb": v_reb}, [], physical_kpis=ma)
+                sdata = json.loads(Path(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.json").read_text(encoding="utf-8"))
+                self.assertAlmostEqual(sdata["mean_spatial_detour_ratio"], 1.25, places=3)
+                self.assertAlmostEqual(sdata["median_spatial_detour_ratio"], 1.25, places=3)
+                self.assertAlmostEqual(sdata["pct_shared_trips"], 100.0, places=2)
+                self.assertAlmostEqual(sdata["rebalance_vkt_km"], 0.5, places=2)
+
+                # 3. TimeBinMetricsTracker records true controller Omega & P_match maps
+                tracker = eng.TimeBinMetricsTracker(tmpdir, eng.MODEL_PREFIX, day_name=eng.DAY_NAME)
+                tracker.record_step(
+                    current_time=10.0, delta_t=30.0, p_new=[p_sp1], n_assigned=1,
+                    step_boarded=["ps1"], step_dropped=["ps1"], rejected_now=[], evacuated_now=[],
+                    passengers_by_id={"ps1": p_sp1}, assignments=[], vehicles={}, live_vids=set(),
+                    trunk_demand={0: 0}, trunk_supply={0: 10}, step_cost=1.0,
+                    trunk_omega_map={0: 0.42}, trunk_p_match_map={0: 0.77},
+                    step_rebalance_dispatches=1, step_rebalance_vkt_km=0.5,
+                )
+                tracker.close()
+                with open(tracker.csv_file, "r", encoding="utf-8") as cf:
+                    row = list(csv.DictReader(cf))[0]
+                self.assertAlmostEqual(float(row["mean_omega"]), 0.42, places=4)
+                self.assertAlmostEqual(float(row["mean_p_match"]), 0.77, places=4)
+                self.assertAlmostEqual(float(row["mean_spatial_detour_ratio"]), 1.25, places=3)
+                self.assertEqual(row["rebalance_dispatches"], "1")
+            finally:
+                eng._dynamic_soft_routes = orig_routes
+                eng._trunk_edge_index = orig_idx
+                eng._trunk_edge_pos = orig_pos
+                eng._trunk_edge_index_bin = orig_bin
+                eng._equilibrium_controller = orig_eq
+                eng._trunk_demand = orig_td
+                eng._edge_midpoints.clear()
+                eng._edge_midpoints.update(orig_mids)
+                mock_traci.simulation.findRoute.side_effect = None
+                mock_traci.vehicle.getSpeed.side_effect = None
                 mock_traci.vehicle.getRoute.side_effect = None
                 mock_traci.vehicle.getRouteIndex.side_effect = None
 
@@ -976,6 +1100,130 @@ class TestPhase1CPart2EngineIntegration(unittest.TestCase):
                 eng._transfer_router = orig_tr
                 mock_traci.simulation.findRoute.side_effect = None
                 mock_traci.vehicle.getRoadID.side_effect = None
+
+    def test_phase1h_diurnal_rebalance_spatial_detour_and_telemetry(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            eng, mock_traci = _load_engine_with_mocks(tmpdir)
+            eng.RESULTS_DIR = tmpdir
+            eng.SUMMARY_MD_FILE = os.path.join(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.md")
+            orig_routes = eng._dynamic_soft_routes
+            orig_idx = eng._trunk_edge_index
+            orig_pos = eng._trunk_edge_pos
+            orig_bin = eng._trunk_edge_index_bin
+            orig_eq = eng._equilibrium_controller
+            orig_td = dict(eng._trunk_demand)
+            orig_mids = dict(eng._edge_midpoints)
+
+            try:
+                # 1. Diurnal night gate + no full-trunk empty patrol on rebalance
+                eng._dynamic_soft_routes = {
+                    "0": [["e_oversup"]],
+                    "36": [["e_s0", "e_mid", "e_end"], ["e_d_start", "e_d_mid", "e_d_end"]],
+                }
+                eng._edge_midpoints.update({
+                    "e_oversup": (0.0, 0.0),
+                    "e_s0": (0.0, 0.0),
+                    "e_mid": (100.0, 0.0),
+                    "e_end": (200.0, 0.0),
+                    "e_d_start": (300.0, 0.0),
+                    "e_d_mid": (400.0, 0.0),
+                    "e_d_end": (500.0, 0.0),
+                })
+                eng._equilibrium_controller = eng.CorridorEquilibriumController(
+                    routes_by_bin=eng._dynamic_soft_routes,
+                    demand_index_data={
+                        "bins": {
+                            "0": {"bin_id": 0, "raw_bin_trips": 50, "raw_next_bin_trips": 50, "corridors": [{"trunk_id": 0, "normalized_share": 1.0, "next_bin_aligned_share": 1.0}]},
+                            "36": {"bin_id": 36, "raw_bin_trips": 1000, "raw_next_bin_trips": 1000, "corridors": [
+                                {"trunk_id": 0, "normalized_share": 0.1, "next_bin_aligned_share": 0.1},
+                                {"trunk_id": 1, "normalized_share": 0.9, "next_bin_aligned_share": 0.9},
+                            ]},
+                        }
+                    },
+                    edge_midpoints=eng._edge_midpoints,
+                )
+
+                v_donor = eng.VehicleState(
+                    vid="v_don", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0,
+                    is_virtually_parked=True, park_edge="e_mid", park_timestamp=0.0,
+                )
+                v_donor2 = eng.VehicleState(
+                    vid="v_don2", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0,
+                    is_virtually_parked=True, park_edge="e_mid", park_timestamp=0.0,
+                )
+                # Night bin 0 with zero live demand & diurnal=0.05 -> suppressed (0 dispatches)
+                eng._trunk_demand = {}
+                self.assertEqual(
+                    eng.run_equilibrium_rebalancing_step(None, {"v_don": v_donor, "v_don2": v_donor2}, set(), sim_time=100.0),
+                    0,
+                )
+
+                # Peak bin 36 with active demand on trunk 1 -> donor dispatches ONLY to midpoint "e_d_mid" (never "e_d_end" patrol!)
+                eng._trunk_demand = {0: 0, 1: 8}
+                eng._trunk_edge_index_bin = None
+                mock_traci.vehicle.add.reset_mock()
+                mock_traci.vehicle.changeTarget.reset_mock()
+                mock_traci.vehicle.setVia.reset_mock()
+                mock_traci.vehicle.getRoute.return_value = ["e_mid", "e_d_mid"]
+                class _FakeRoute:
+                    def __init__(self, edges): self.edges = edges
+                mock_traci.simulation.findRoute.side_effect = lambda src, dst, **kw: _FakeRoute([src, dst])
+                dispatched = eng.run_equilibrium_rebalancing_step(
+                    None, {"v_don": v_donor, "v_don2": v_donor2}, set(), sim_time=36 * 1800.0 + 100.0
+                )
+                self.assertGreaterEqual(dispatched, 1)
+                mock_traci.vehicle.changeTarget.assert_called_with("v_don", "e_d_mid")
+                mock_traci.vehicle.setVia.assert_called_with("v_don", [])
+
+                # 2. _accumulate_micro_vkt + spatial detour + max_coriders + write_summary_md
+                p_sp1 = eng.Passenger(raw={"id": "ps1", "t_req": 0.0, "T_ideal": 100.0, "ideal_dist_m": 1000.0, "routing_mode": "direct"}, completed=True, t_boarded=10.0, t_deboarded=110.0, total_ivtt_s=100.0)
+                p_sp2 = eng.Passenger(raw={"id": "ps2", "t_req": 0.0, "T_ideal": 100.0, "ideal_dist_m": 1000.0, "routing_mode": "direct"}, completed=True, t_boarded=10.0, t_deboarded=110.0, total_ivtt_s=100.0)
+                v_shr = eng.VehicleState(vid="v_shr", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0, onboard_passengers=["ps1", "ps2"])
+                v_reb = eng.VehicleState(vid="v_reb", capacity=4, delta_max=5000.0, cost_per_km=1.0, speed_m_s=10.0, is_rebalancing=True)
+                mock_traci.vehicle.getSpeed.side_effect = lambda vid: 25.0 if vid == "v_shr" else 10.0
+                ma = {"total_vkt_km": 0.0, "empty_vkt_km": 0.0, "pax_km": 0.0, "rebalance_vkt_km": 0.0, "patrol_vkt_km": 0.0, "shared_vkt_km": 0.0, "solo_vkt_km": 0.0, "rebalance_dispatches": 1}
+                for _ in range(10):  # 10 * 5s * 25m/s = 1250m shared loaded distance -> spatial detour = 1.25x
+                    eng._accumulate_micro_vkt({"v_shr": v_shr, "v_reb": v_reb}, {"ps1": p_sp1, "ps2": p_sp2}, ma, 5.0)
+                self.assertAlmostEqual(p_sp1.inveh_dist_m, 1250.0, places=3)
+                self.assertEqual(p_sp1.max_coriders, 1)
+                self.assertAlmostEqual(ma["rebalance_vkt_km"], 0.5, places=4)
+                self.assertAlmostEqual(ma["patrol_vkt_km"], 0.0, places=4)
+
+                eng.write_summary_md(10.0, [p_sp1, p_sp2], {"v_shr": v_shr, "v_reb": v_reb}, [], physical_kpis=ma)
+                sdata = json.loads(Path(tmpdir, f"simulation_summary_{eng.MODEL_PREFIX}.json").read_text(encoding="utf-8"))
+                self.assertAlmostEqual(sdata["mean_spatial_detour_ratio"], 1.25, places=3)
+                self.assertAlmostEqual(sdata["median_spatial_detour_ratio"], 1.25, places=3)
+                self.assertAlmostEqual(sdata["pct_shared_trips"], 100.0, places=2)
+                self.assertAlmostEqual(sdata["rebalance_vkt_km"], 0.5, places=2)
+
+                # 3. TimeBinMetricsTracker records true controller Omega & P_match maps
+                tracker = eng.TimeBinMetricsTracker(tmpdir, eng.MODEL_PREFIX, day_name=eng.DAY_NAME)
+                tracker.record_step(
+                    current_time=10.0, delta_t=30.0, p_new=[p_sp1], n_assigned=1,
+                    step_boarded=["ps1"], step_dropped=["ps1"], rejected_now=[], evacuated_now=[],
+                    passengers_by_id={"ps1": p_sp1}, assignments=[], vehicles={}, live_vids=set(),
+                    trunk_demand={0: 0}, trunk_supply={0: 10}, step_cost=1.0,
+                    trunk_omega_map={0: 0.42}, trunk_p_match_map={0: 0.77},
+                    step_rebalance_dispatches=1, step_rebalance_vkt_km=0.5,
+                )
+                tracker.close()
+                with open(tracker.csv_file, "r", encoding="utf-8") as cf:
+                    row = list(csv.DictReader(cf))[0]
+                self.assertAlmostEqual(float(row["mean_omega"]), 0.42, places=4)
+                self.assertAlmostEqual(float(row["mean_p_match"]), 0.77, places=4)
+                self.assertAlmostEqual(float(row["mean_spatial_detour_ratio"]), 1.25, places=3)
+                self.assertEqual(row["rebalance_dispatches"], "1")
+            finally:
+                eng._dynamic_soft_routes = orig_routes
+                eng._trunk_edge_index = orig_idx
+                eng._trunk_edge_pos = orig_pos
+                eng._trunk_edge_index_bin = orig_bin
+                eng._equilibrium_controller = orig_eq
+                eng._trunk_demand = orig_td
+                eng._edge_midpoints.clear()
+                eng._edge_midpoints.update(orig_mids)
+                mock_traci.simulation.findRoute.side_effect = None
+                mock_traci.vehicle.getSpeed.side_effect = None
 
 
 if __name__ == "__main__":

@@ -5,21 +5,26 @@ Phase 1G Verification Tests: Little's Law & Spatial Scaling Proof + Fleet Calibr
 from __future__ import annotations
 
 import csv
+import gzip
 import json
 import math
 import py_compile
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RUNNER_DIR = REPO_ROOT / "paper" / "lab_runner"
-if str(RUNNER_DIR) not in sys.path:
-    sys.path.insert(0, str(RUNNER_DIR))
+SRC_DIR = REPO_ROOT / "src"
+for p in (str(RUNNER_DIR), str(SRC_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 import analyze_fleet_calibration as afc  # noqa: E402
+from sumo_lmc.telemetry_streams import DetailedTelemetryStreams  # noqa: E402
 
 
 class TestPhase1GFleetCalibrationProof(unittest.TestCase):
@@ -142,6 +147,71 @@ class TestPhase1GFleetCalibrationProof(unittest.TestCase):
             self.assertTrue((out / "fleet_calibration_proof.csv").exists())
             self.assertTrue((out / "fleet_calibration_proof.json").exists())
             self.assertTrue((out / "fleet_calibration_proof.md").exists())
+
+    def test_detailed_telemetry_streams_5_files_and_dedup(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ts = DetailedTelemetryStreams(tmpdir, prefix="gct_test", vehicle_ids=["v1", "v2"])
+            ts.record_vehicle_micro_vkt("v1", dist_km=1.2, n_onboard=2, has_assigned=False, is_rebalancing=False)
+            ts.record_vehicle_micro_vkt("v2", dist_km=0.5, n_onboard=0, has_assigned=False, is_rebalancing=True)
+            ts.record_vehicle_step_state("v1", "serving", occupancy=2)
+            ts.record_vehicle_step_state("v2", "rebalancing", occupancy=0)
+            ts.record_vehicle_event("v1", "board")
+            ts.record_vehicle_event("v1", "drop", mode="direct")
+            ts.record_vehicle_event("v2", "rebalance_dispatch")
+            ts.record_corridor_step(
+                bin_idx=0,
+                num_trunks=2,
+                trunk_lengths_km={0: 3.5, 1: 4.2},
+                trunk_edge_counts={0: 12, 1: 15},
+                hist_shares={0: 0.4, 1: 0.6},
+                diurnal_intensity=0.8,
+                live_demand={0: 3, 1: 1},
+                eff_demand={0: 4.0, 1: 2.0},
+                eff_supply={0: 2.0, 1: 5.0},
+                trunk_omega={0: 0.3333, 1: -0.4286},
+                trunk_p_match={0: 0.65, 1: 0.99},
+                trunk_subsidies={0: 0.22, 1: 0.0},
+                rebalance_in={0: 1},
+                rebalance_out={1: 1},
+                matched_counts={0: (2, 1, 0), 1: (1, 0, 1)},
+                urn_suppressed_trunks=[],
+            )
+            ts.record_step_row([0.0, 0] + [0] * (len(ts.STEP_HEADERS) - 2))
+
+            p = types.SimpleNamespace(
+                raw={"id": "p1", "t_req": 10.0, "T_ideal": 100.0, "ideal_dist_m": 1000.0, "routing_mode": "direct", "origin_node": "no", "dest_node": "nd"},
+                t_assigned=20.0, t_boarded=40.0, t_deboarded=140.0, t_completed=140.0, t_rejected=None,
+                completed=True, rejected=False, assigned=True, assigned_vehicle="v1", leg2_vehicle_id=None,
+                pickup_edge="ep", dropoff_edge="ed", dispatch_phase="phase1_direct", assigned_trunk_id=0,
+                max_coriders=1, shared_dist_m=600.0, num_reassignments=0,
+                omega_at_assign=0.3333, p_match_at_assign=0.65, pigouvian_subsidy_at_assign=0.22,
+                pickup_walk_m=25.0, dropoff_walk_m=30.0, leg1_ivtt_s=0.0, total_ivtt_s=100.0, inveh_dist_m=1200.0,
+            )
+            ts.record_passenger(p, status="completed", completion_bin=0)
+            ts.record_passenger(p, status="completed", completion_bin=0)  # must deduplicate
+            ts.close(passengers=[p])
+
+            self.assertTrue(Path(ts.corridor_bin_path).exists())
+            self.assertTrue(Path(ts.vehicle_summary_path).exists())
+            with open(ts.corridor_bin_path, "r", encoding="utf-8") as cf:
+                c_rows = list(csv.DictReader(cf))
+            self.assertEqual(len(c_rows), 2)
+            self.assertEqual(c_rows[0]["rebalance_in_count"], "1")
+            with open(ts.vehicle_summary_path, "r", encoding="utf-8") as vf:
+                v_rows = {r["vid"]: r for r in csv.DictReader(vf)}
+            self.assertAlmostEqual(float(v_rows["v1"]["shared_vkt_km"]), 1.2, places=3)
+            self.assertAlmostEqual(float(v_rows["v2"]["empty_rebalance_vkt_km"]), 0.5, places=3)
+            with gzip.open(ts.step_path, "rt", encoding="utf-8") as sf:
+                s_rows = list(csv.DictReader(sf))
+            self.assertEqual(len(s_rows), 1)
+            with gzip.open(ts.vehicle_bin_path, "rt", encoding="utf-8") as vbf:
+                vb_rows = list(csv.DictReader(vbf))
+            self.assertEqual(len(vb_rows), 2)
+            with gzip.open(ts.passenger_path, "rt", encoding="utf-8") as pf:
+                p_rows = list(csv.DictReader(pf))
+            self.assertEqual(len(p_rows), 1)
+            self.assertAlmostEqual(float(p_rows[0]["spatial_detour_ratio"]), 1.2, places=3)
+            self.assertEqual(p_rows[0]["max_coriders"], "1")
 
 
 if __name__ == "__main__":

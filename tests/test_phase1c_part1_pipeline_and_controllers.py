@@ -282,6 +282,31 @@ class TestPhase1CPart1(unittest.TestCase):
         self.assertIn(2, targets)
         # Corridor 0 started at S=7, D=4 -> can donate at most 3 vehicles without going into deficit!
         self.assertLessEqual(len(dispatches_bc), 3)
+        self.assertTrue(all("donor_trunk" in d for d in dispatches_bc))
+
+        # 5. Diurnal intensity scaling: 3 AM night bin (100 trips) scales historical weight
+        # to 0.05x vs evening peak bin (2000 trips) -> prevents phantom night rebalancing.
+        ctrl_diurnal = CorridorEquilibriumController(
+            demand_index_data={
+                "bins": {
+                    "6": {
+                        "bin_id": 6, "raw_bin_trips": 100, "raw_next_bin_trips": 100,
+                        "corridors": [{"trunk_id": 0, "normalized_share": 0.5, "next_bin_aligned_share": 0.5}],
+                    },
+                    "36": {
+                        "bin_id": 36, "raw_bin_trips": 2000, "raw_next_bin_trips": 2000,
+                        "corridors": [{"trunk_id": 0, "normalized_share": 0.5, "next_bin_aligned_share": 0.5}],
+                    },
+                }
+            },
+            edge_midpoints=edge_midpoints,
+        )
+        self.assertAlmostEqual(ctrl_diurnal.get_diurnal_intensity(6 * 1800.0 + 10.0), 0.05, places=6)
+        self.assertAlmostEqual(ctrl_diurnal.get_diurnal_intensity(36 * 1800.0 + 10.0), 1.0, places=6)
+        d_night = ctrl_diurnal.get_blended_demand_index(6 * 1800.0 + 10.0, num_trunks=1, fleet_scale_ref=200.0)
+        d_peak = ctrl_diurnal.get_blended_demand_index(36 * 1800.0 + 10.0, num_trunks=1, fleet_scale_ref=200.0)
+        self.assertAlmostEqual(d_night[0], 5.0, places=4)
+        self.assertAlmostEqual(d_peak[0], 100.0, places=4)
 
     def test_transfer_execution_state_machine_full_lifecycle_and_stranded(self):
         telem = TransferTelemetry()

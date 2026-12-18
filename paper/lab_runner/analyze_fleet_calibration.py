@@ -179,6 +179,11 @@ def extract_run_calibration_metrics(
         "p95_wait_s": round(float(sdata.get("p95_wait_s", 0.0)), 2),
         "mean_ivtt_s": round(mean_ivtt_s, 2),
         "mean_detour_ratio": round(float(sdata.get("mean_detour_ratio", 0.0)), 3),
+        "mean_spatial_detour_ratio": round(float(sdata.get("mean_spatial_detour_ratio", 0.0)), 3),
+        "median_spatial_detour_ratio": round(float(sdata.get("median_spatial_detour_ratio", 0.0)), 3),
+        "pct_shared_trips": round(float(sdata.get("pct_shared_trips", 0.0)), 2),
+        "rebalance_vkt_km": round(float(sdata.get("rebalance_vkt_km", 0.0)), 2),
+        "patrol_vkt_km": round(float(sdata.get("patrol_vkt_km", 0.0)), 2),
         "total_teleports": int(sdata.get("total_teleports", 0)),
         "night_service_rate_pct": 0.0,
         "night_empty_vkt_pct": 0.0,
@@ -289,6 +294,7 @@ def generate_fleet_calibration_proof(
     seed: int = 42,
     target_service_pct: float = 90.0,
     stage3_fleet_size: int = 300,
+    out_prefix: str = "fleet_calibration_proof",
 ) -> Dict[str, Any]:
     """Aggregate calibration runs, validate Red Flag 1 & 2 checks, pick N*, and export CSV/JSON/MD."""
     runs = _discover_runs(stage3_dir, stage4_dir, day_tag=day_tag, seed=seed, stage3_fleet_size=stage3_fleet_size)
@@ -333,15 +339,17 @@ def generate_fleet_calibration_proof(
     calibrated = select_calibrated_fleet_size(rows, method="gct_lm_transfer", target_service_pct=target_service_pct)
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    csv_path = out_dir / "fleet_calibration_proof.csv"
-    json_path = out_dir / "fleet_calibration_proof.json"
-    md_path = out_dir / "fleet_calibration_proof.md"
+    csv_path = out_dir / f"{out_prefix}.csv"
+    json_path = out_dir / f"{out_prefix}.json"
+    md_path = out_dir / f"{out_prefix}.md"
 
     fieldnames = [
         "fleet_size", "method", "day", "seed",
         "service_rate_pct", "completed_requests", "evacuated_requests",
         "empty_vkt_pct", "veh_km_per_pax_km", "loaded_occupancy",
         "mean_wait_s", "p95_wait_s", "mean_ivtt_s", "eff_inveh_speed_m_s",
+        "mean_detour_ratio", "mean_spatial_detour_ratio", "median_spatial_detour_ratio",
+        "pct_shared_trips", "rebalance_vkt_km", "patrol_vkt_km",
         "direct_completed", "transfer_2hop_completed", "fallback_completed",
         "transfer_leg2_stranded", "night_service_rate_pct", "night_empty_vkt_pct",
         "peak_req_rate_s", "littles_law_n_min_24h", "littles_law_n_min_peak",
@@ -423,6 +431,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--stage3-fleet-size", type=int, default=300)
     parser.add_argument("--target-service-pct", type=float, default=90.0)
+    parser.add_argument("--out-prefix", type=str, default="fleet_calibration_proof")
     args = parser.parse_args()
 
     payload = generate_fleet_calibration_proof(
@@ -433,6 +442,7 @@ def main() -> int:
         seed=args.seed,
         target_service_pct=args.target_service_pct,
         stage3_fleet_size=args.stage3_fleet_size,
+        out_prefix=args.out_prefix,
     )
     print(f"[CALIBRATION PROOF] Rows={len(payload['rows'])} | N*={payload['calibrated_fleet_size']}")
     for chk in payload["fleet_checks"]:
